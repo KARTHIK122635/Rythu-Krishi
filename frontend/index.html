@@ -31,7 +31,7 @@
   --phone:#060906; --phone-ink:#EEF3EC; --bubble:#1A251C; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);margin:0}
-.wrap{max-width:1440px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.wrap{max-width:1440px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
 .te{font-family:var(--f-te)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
@@ -56,21 +56,25 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 /* scenario strip */
-.scen{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.scen{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+@media (min-width:900px){.scen{position:sticky;top:8px;z-index:20;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}}
 .scen .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:500}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px}
 
 /* columns */
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
-@media (max-width:1150px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col-out{grid-column:1/-1}}
-@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-.col{display:grid;gap:12px;min-width:0}
-.colhead{display:flex;align-items:baseline;gap:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"in eng out";gap:20px;align-items:start}
+.col-in{grid-area:in}.col-eng{grid-area:eng}.col-out{grid-area:out}
+@media (max-width:1180px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"in out" "eng eng"}}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr);grid-template-areas:"out" "in" "eng"}}
+.col{display:grid;gap:16px;min-width:0;align-content:start}
+.colhead{display:flex;align-items:baseline;gap:10px;min-height:34px}
 .colhead .step{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .colhead h2{font-size:19px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.phonecard{display:grid;gap:12px}
+.phonecard .toast{margin:-4px 0 0}
 .card h3{font-size:15.5px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .sub{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
 
@@ -207,14 +211,13 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
   <section class="scen" aria-label="Demo scenarios">
     <span class="label">Demo scenario</span>
     <div class="chips" id="scenarios"></div>
-    <span class="foot" style="margin-left:auto">Sensor data is simulated. Every decision comes from the Kisan Mitra API, so real ESP32 readings can replace the simulator later.</span>
   </section>
   <div class="banner" id="banner" hidden></div>
 
   <div class="cols">
     <!-- 1 INPUTS -->
-    <section class="col" aria-labelledby="h-in">
-      <div class="colhead"><span class="step">01</span><h2 id="h-in">Field inputs</h2></div>
+    <section class="col col-in" aria-labelledby="h-in">
+      <div class="colhead"><span class="step">01</span><h2 id="h-in">Field &amp; sensors</h2></div>
 
       <div class="card">
         <h3>Soil sensors <span class="pill info" id="pkt">LoRa · −97 dBm</span></h3>
@@ -245,15 +248,21 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         </div>
         <p class="sub" id="stage" style="margin:10px 0 0"></p>
       </div>
+
+      <div class="card">
+        <h3>Sensor Health Monitor <span class="pill info">Cross-probe check</span></h3>
+        <p class="sub">Catches broken or drifting sensors so bad data never becomes bad advice.</p>
+        <div class="health" id="health"></div>
+      </div>
     </section>
 
     <!-- 2 AI ENGINE -->
-    <section class="col" aria-labelledby="h-ai">
-      <div class="colhead"><span class="step">02</span><h2 id="h-ai">AI engine</h2></div>
+    <section class="col col-eng" aria-labelledby="h-ai">
+      <div class="colhead"><span class="step">02</span><h2 id="h-ai">Weather &amp; water</h2></div>
 
       <div class="card" id="wx-card">
         <h3>Weather Forecast <span class="pill info" id="wx-src">Simulated</span></h3>
-        <p class="sub">72-hour temperature and rain. Switch to Live to sync with a real forecast for the village; the soil sensors stay simulated.</p>
+        <p class="sub">72-hour temperature and rain. Live syncs a real forecast; IMD takes the official bulletin. Soil sensors stay simulated.</p>
         <div class="wxbar">
           <div class="seg" role="group" aria-label="Weather source">
             <button type="button" data-wx="sim" aria-pressed="true">Simulated</button>
@@ -261,7 +270,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
             <button type="button" data-wx="imd" aria-pressed="false" title="Enter the official IMD forecast">IMD</button>
           </div>
           <select id="wx-loc" aria-label="Location"><option value="tirupati">Tirupati</option><option value="chittoor">Chittoor</option><option value="madanapalle">Madanapalle</option></select>
-          <select id="wx-prov" aria-label="Forecast provider"><option value="auto">Provider: auto</option><option value="accuweather">AccuWeather</option><option value="open-meteo">Open-Meteo</option></select>
+          <select id="wx-prov" aria-label="Forecast provider"><option value="auto">Auto</option><option value="accuweather">AccuWeather</option><option value="open-meteo">Open-Meteo</option></select>
           <button type="button" class="btn" id="wx-sync" disabled>Sync now</button>
         </div>
         <div class="imdform" id="imd-form" hidden>
@@ -300,30 +309,17 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         <div class="decision" id="dec-water"></div>
         <div class="refline" id="ref-water"></div>
       </div>
-
-      <div class="card">
-        <h3>Nutrient Advisor <span class="pill info">ICAR-style dose caps · XGBoost planned</span></h3>
-        <p class="sub">Compares NPK readings with what this crop needs at this growth stage. Green band = target range (kg/ha, Soil Health Card units).</p>
-        <div class="npk" id="npk"></div>
-        <div class="decision" id="dec-nut"></div>
-        <div class="refline" id="ref-nut"></div>
-      </div>
-
-      <div class="card">
-        <h3>Sensor Health Monitor <span class="pill info">Cross-probe check</span></h3>
-        <p class="sub">Catches broken or drifting sensors so bad data never becomes bad advice.</p>
-        <div class="health" id="health"></div>
-      </div>
     </section>
 
     <!-- 3 OUTPUT -->
     <section class="col col-out" aria-labelledby="h-out">
-      <div class="colhead"><span class="step">03</span><h2 id="h-out">What the farmer gets</h2>
+      <div class="colhead"><span class="step">03</span><h2 id="h-out">Advice for the farmer</h2>
         <div class="seg" role="group" aria-label="Language" style="margin-left:auto">
           <button type="button" data-lang="te" aria-pressed="true">తెలుగు</button>
           <button type="button" data-lang="en" aria-pressed="false">English</button>
         </div>
       </div>
+      <div class="card phonecard">
       <div class="phone">
         <div class="bar-top"><span id="ph-time">10:00</span><span>4G ▪▪▪ · 82%</span></div>
         <div class="app-head">
@@ -337,6 +333,15 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         <div class="label" style="margin-bottom:6px">Same advice as SMS (for basic phones)</div>
         <div class="sms" id="sms"></div>
         <div class="sms-meta" id="sms-meta"></div>
+      </div>
+      </div>
+
+      <div class="card">
+        <h3>Nutrient Advisor <span class="pill info">ICAR-style dose caps · XGBoost planned</span></h3>
+        <p class="sub">Compares NPK readings with what this crop needs at this growth stage. Green band = target range (kg/ha, Soil Health Card units).</p>
+        <div class="npk" id="npk"></div>
+        <div class="decision" id="dec-nut"></div>
+        <div class="refline" id="ref-nut"></div>
       </div>
     </section>
   </div>
@@ -362,7 +367,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
     </section>
   </div>
 
-  <p class="foot">How it works: water use = reference evapotranspiration (Hargreaves) × crop coefficient (FAO-56) + field losses; irrigation is advised when the forecast drops below the crop's refill point within 24 h and no useful rain (8 mm) is due. Fertiliser doses come from the gap to the crop-stage target band, capped per application, and are held back when 15 mm of rain is due within 48 h. Crop parameters are illustrative and Telugu text awaits native-speaker review. Impact: 0.2 kWh per 1,000 L pumped (≈30 m lift), 0.71 kg CO₂ per kWh, 4.2 kg CO₂e per kg urea.</p>
+  <p class="foot">Sensor data is simulated. Every decision comes from the Kisan Mitra API, so real ESP32 readings can replace the simulator later. How it works: water use = reference evapotranspiration (Hargreaves) × crop coefficient (FAO-56) + field losses; irrigation is advised when the forecast drops below the crop's refill point within 24 h and no useful rain (8 mm) is due. Fertiliser doses come from the gap to the crop-stage target band, capped per application, and are held back when 15 mm of rain is due within 48 h. Crop parameters are illustrative and Telugu text awaits native-speaker review. Impact: 0.2 kWh per 1,000 L pumped (≈30 m lift), 0.71 kg CO₂ per kWh, 4.2 kg CO₂e per kg urea.</p>
 </div>
 
 <script>
