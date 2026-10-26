@@ -127,6 +127,13 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
 .day .r{font-family:var(--f-mono);font-size:12.5px;color:var(--water)}
 :disabled{cursor:not-allowed;opacity:.55}
 
+.refline{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 10px;margin-top:10px}
+.refline.live{border-left-color:var(--good);color:var(--ink)}
+.refline a{color:var(--water)}
+.refline.flash{animation:flash 1.4s ease-out}
+@keyframes flash{from{background:var(--good-bg)}to{background:transparent}}
+.msg .ref{font-size:12px;opacity:.9;margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(108,191,115,.14)}
+
 /* phone */
 .phone{background:var(--phone);color:var(--phone-ink);border-radius:30px;padding:14px 12px 16px;max-width:400px;margin:0 auto;width:100%;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
 .phone .bar-top{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;opacity:.75;padding:0 8px 10px}
@@ -273,6 +280,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         </div>
         <div class="facts" id="facts"></div>
         <div class="decision" id="dec-water"></div>
+        <div class="refline" id="ref-water"></div>
       </div>
 
       <div class="card">
@@ -280,6 +288,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         <p class="sub">Compares NPK readings with what this crop needs at this growth stage. Green band = target range (kg/ha, Soil Health Card units).</p>
         <div class="npk" id="npk"></div>
         <div class="decision" id="dec-nut"></div>
+        <div class="refline" id="ref-nut"></div>
       </div>
 
       <div class="card">
@@ -401,7 +410,9 @@ function weatherSeries(){   // 72 hourly points from now, from the live feed or 
 function weatherForRequest(){
   if (!isLive()) return {start:isoLocal(clockAt(S.t)), tmax:[S.tmax,S.tmax,S.tmax], tmin:[S.tmax-9,S.tmax-9,S.tmax-9], rain_mm_hourly: rainHourly()};
   const w = weatherSeries(), win = k => w.temp.slice(k*24, k*24 + 24);
-  return {start:isoLocal(clockAt(S.t)), tmax:[0,1,2].map(k => Math.max(...win(k))), tmin:[0,1,2].map(k => Math.min(...win(k))), rain_mm_hourly:w.rain};
+  const L = S.wx.live;
+  return {source:{name:L.source, location:L.location, fetched_at:L.fetched_at}, start:isoLocal(clockAt(S.t)),
+    tmax:[0,1,2].map(k => Math.max(...win(k))), tmin:[0,1,2].map(k => Math.min(...win(k))), rain_mm_hourly:w.rain};
 }
 function buildRequest(){
   return {
@@ -535,7 +546,8 @@ function renderPhone(D){
       : `<div style="font-size:15.5px">${esc(m.en.text)}</div>`;
     const why = S.lang === "te" ? `<span class="te" lang="te">${esc(m.te.why)}</span><div class="en">${esc(m.en.why)}</div>` : esc(m.en.why);
     const labels = D.advice.buttons[S.lang];
-    return `<div class="msg"><div class="tag" style="color:${tone}"><span class="d" style="background:${tone}"></span>${tag}</div>${main}<div class="why"><b>${S.lang === "te" ? "కారణం" : "Why"}:</b> ${why}</div>
+    const ref = m.reference ? `<div class="ref">&#128225; ${S.lang === "te" ? `<span class="te" lang="te">${esc(m.reference.te)}</span>` : esc(m.reference.en)}</div>` : "";
+    return `<div class="msg"><div class="tag" style="color:${tone}"><span class="d" style="background:${tone}"></span>${tag}</div>${main}<div class="why"><b>${S.lang === "te" ? "కారణం" : "Why"}:</b> ${why}</div>${ref}
       <div class="acts">${m.actionable ? (done ? `<span style="font-size:13px;opacity:.8">✓ ${esc(done)}</span>` : `<button class="ok" data-act="done" data-i="${idx}">${labels.done}</button><button data-act="skip" data-i="${idx}">${labels.skip}</button>`) : ""}
       <button data-act="speak" data-i="${idx}">▶ ${S.lang === "te" ? "వినండి" : "Listen"}</button></div></div>`; }).join("");
   const sms = D.advice.sms[S.lang];
@@ -594,8 +606,20 @@ function renderWeather(){
   document.querySelectorAll("[data-wx]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wx === (live ? "live" : "sim"))));
 }
 
+function renderRefs(D, fresh){
+  const r = D.decision.weather_ref, L = S.wx.live, live = r.live && L;
+  const t = x => new Date(x).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
+  const link = live ? (L.source === "AccuWeather" ? "https://www.accuweather.com/en/in/india-weather" : "https://open-meteo.com") : null;
+  const head = live ? `&#128225; Engine input: <b>live ${esc(L.source)} forecast</b>, ${esc(L.location)}, synced ${t(L.fetched_at)} (<a href="${link}" target="_blank" rel="noopener">source</a>). Soil sensors are simulated.`
+                    : `Engine input: <b>simulated weather</b> from the sliders.`;
+  const peak = r.peak_rain_in_h == null ? "no rain expected" : `peak ${r.peak_rain_mm_h} mm/h in ${r.peak_rain_in_h} h`;
+  const water = `${head}<br>Rain: ${r.rain_24h_mm} mm in 24 h · ${r.rain_48h_mm} mm in 48 h · ${r.rain_72h_mm} mm in 72 h (${peak}). High ${r.tmax_today}°C, reference ET0 ${r.et0_mm_day} mm/day.`;
+  const nut = `${head}<br>Rain in next 48 h: ${r.rain_48h_mm} mm (fertiliser is held at 15 mm or more).`;
+  [["ref-water", water], ["ref-nut", nut]].forEach(([id, html]) => { const e = el(id); e.innerHTML = html; e.className = "refline" + (live ? " live" : "") + (fresh ? " flash" : ""); });
+}
+
 function render(D){
-  renderWeather(); renderClock(); renderInputs(D); renderChart(D); renderDecisionWater(D); renderNut(D); renderHealth(D); renderPhone(D); renderImpact(); renderFeed();
+  renderWeather(); renderRefs(D, S.wx.justSynced); S.wx.justSynced = false; renderClock(); renderInputs(D); renderChart(D); renderDecisionWater(D); renderNut(D); renderHealth(D); renderPhone(D); renderImpact(); renderFeed();
   el("bat").textContent = `Battery ${S.bat.toFixed(2)} V`;
 }
 
@@ -661,7 +685,7 @@ async function syncLive(){
   try {
     const r = await fetch(`/api/weather/live?location=${w.loc}&provider=${w.prov}`);
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
-    w.live = await r.json(); w.mode = "live"; w.err = null;
+    w.live = await r.json(); w.mode = "live"; w.err = null; w.justSynced = true;
     S.startDate = new Date(w.live.start); S.t = 0; S.hist = []; seedHistory();
     S.running = false; el("play").textContent = "Play"; el("play").setAttribute("aria-pressed", "false"); schedule();
     clearInterval(w.syncTimer); w.syncTimer = setInterval(syncLive, 15 * 60e3);

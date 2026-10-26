@@ -45,7 +45,15 @@ class NPKIn(BaseModel):
     K: float
 
 
+class WeatherSource(BaseModel):
+    """Where a live forecast came from, so advice can cite it."""
+    name: str
+    location: str
+    fetched_at: Optional[str] = None
+
+
 class WeatherIn(BaseModel):
+    source: Optional[WeatherSource] = None
     start: datetime
     tmax: List[float] = Field(min_length=1)
     tmin: List[float] = Field(min_length=1)

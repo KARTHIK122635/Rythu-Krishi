@@ -178,3 +178,44 @@ def test_crops_endpoint_lists_four_crops():
     r = client.get("/api/crops").json()
     assert set(r) == {"paddy", "groundnut", "tomato", "maize"}
     assert r["paddy"]["refill_point"] < r["paddy"]["field_capacity"]
+
+
+# --- forecast reference (cited in advice when the weather is live)
+def _post(rain, source=None, scenario="dry_spell"):
+    sc = client.get(f"/api/scenarios/{scenario}").json()["scenario"]
+    w = {**sc["weather"], "rain_mm_hourly": rain}
+    if source:
+        w["source"] = source
+    body = {"field": {"crop": "paddy", "stage": "development", "area_acres": 1, "pump_lpm": 600},
+            "probes": sc["probes"], "npk": sc["npk"], "weather": w}
+    return client.post("/api/advice", json=body).json()
+
+
+SRC = {"name": "Open-Meteo", "location": "Tirupati", "fetched_at": "2026-10-26T11:53:00"}
+
+
+def test_live_forecast_is_cited_in_water_and_fertiliser_messages():
+    rain = [0.0] * 72
+    rain[5] = 12.0
+    out = _post(rain, SRC)
+    refs = {m["domain"]: m["reference"] for m in out["advice"]["messages"] if m["reference"]}
+    assert set(refs) == {"water", "nutrient"}
+    assert "Open-Meteo forecast, Tirupati" in refs["water"]["en"] and "12.0 mm rain in the next 24 h" in refs["water"]["en"]
+    assert "48 h" in refs["nutrient"]["en"] and refs["water"]["te"]
+    assert out["decision"]["weather_ref"]["live"] is True
+
+
+def test_simulated_weather_has_no_forecast_citation():
+    out = _post([0.0] * 72)
+    assert all(m["reference"] is None for m in out["advice"]["messages"])
+    assert out["decision"]["weather_ref"]["live"] is False
+
+
+def test_engine_follows_the_live_forecast():
+    dry = _post([0.0] * 72, SRC)["advice"]["code"]
+    rain = [0.0] * 72
+    rain[6] = 20.0
+    wet = _post(rain, SRC)
+    assert dry == "irrigate_evening" and wet["advice"]["code"] == "wait_rain"
+    ref = wet["decision"]["weather_ref"]
+    assert ref["rain_24h_mm"] == 20.0 and ref["peak_rain_in_h"] == 6

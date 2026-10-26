@@ -28,7 +28,7 @@ export ACCUWEATHER_API_KEY="your-key"
 cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
 ```
 
-Choose *Provider: AccuWeather* in the Weather Forecast card. The AccuWeather code path follows the published API docs and is unit-tested against sample payloads, but has **not been run against a live key**. The free tier gives 12 hourly + 5 daily forecasts, so hours after +12 h are estimated from daily rain totals (the console says so). Without a key, or if AccuWeather fails, it falls back to Open-Meteo and shows a warning. Check current API terms and quotas on their site.
+In Live mode every water and fertiliser message cites the forecast it used (source, location, sync time, rain in 24/48 h, high temperature), in English and Telugu, and the AI engine panels show the same inputs with a link to the source. Choose *Provider: AccuWeather* in the Weather Forecast card. The AccuWeather code path follows the published API docs and is unit-tested against sample payloads, but has **not been run against a live key**. The free tier gives 12 hourly + 5 daily forecasts, so hours after +12 h are estimated from daily rain totals (the console says so). Without a key, or if AccuWeather fails, it falls back to Open-Meteo and shows a warning. Check current API terms and quotas on their site.
 
 Tests:
 

@@ -158,6 +158,24 @@ def _domain_codes(decision: dict) -> List[tuple]:
     return out
 
 
+def _reference(domain: str, ref: dict) -> Optional[Dict[str, str]]:
+    """Cite the live forecast behind a water / fertiliser message (None in simulated mode)."""
+    src = ref.get("source")
+    if not ref.get("live") or not src or domain not in ("water", "nutrient"):
+        return None
+    when = datetime.fromisoformat(src["fetched_at"]).strftime("%-I:%M %p") if src.get("fetched_at") else ""
+    tag_en = f'{src["name"]} forecast, {src["location"]}' + (f", synced {when}" if when else "")
+    tag_te = f'{src["location"]} వాతావరణ అంచనా ({src["name"]})' + (f", {when}" if when else "")
+    if domain == "water":
+        en = (f'{tag_en}: {ref["rain_24h_mm"]} mm rain in the next 24 h, high {ref["tmax_today"]}\u00b0C, '
+              f'crop water use driven by ET0 {ref["et0_mm_day"]} mm/day.')
+        te = (f'{tag_te}: 24 గంటల్లో {ref["rain_24h_mm"]} మి.మీ. వర్షం, గరిష్ఠ ఉష్ణోగ్రత {ref["tmax_today"]}\u00b0C.')
+    else:
+        en = f'{tag_en}: {ref["rain_48h_mm"]} mm rain in the next 48 h (fertiliser is held at 15 mm or more).'
+        te = f'{tag_te}: 48 గంటల్లో {ref["rain_48h_mm"]} మి.మీ. వర్షం.'
+    return {"en": en, "te": te, "source": src["name"]}
+
+
 def build_advice(decision: dict, field: dict) -> dict:
     code = decision["primary"]
     primary = _text(code, decision)
@@ -165,7 +183,8 @@ def build_advice(decision: dict, field: dict) -> dict:
     messages = []
     for domain, c in _domain_codes(decision):
         t = _text(c, decision)
-        messages.append({"domain": domain, "code": c, "actionable": c in ACTIONABLE, "en": t["en"], "te": t["te"]})
+        messages.append({"domain": domain, "code": c, "actionable": c in ACTIONABLE, "en": t["en"], "te": t["te"],
+                         "reference": _reference(domain, decision.get("weather_ref") or {})})
 
     sms = {}
     for lang, head, tail in (("en", "Kisan Mitra:", "Reply 1=Done 2=Skip"), ("te", "కిసాన్ మిత్ర:", "1=అయింది 2=వద్దు")):

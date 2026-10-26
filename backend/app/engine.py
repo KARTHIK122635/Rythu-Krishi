@@ -268,6 +268,26 @@ def advise_nutrients(
 
 # ----------------------------------------------------------------------------- orchestration
 
+def weather_reference(weather: dict, lat_deg: float = 13.63) -> dict:
+    """Summary of the forecast the decision was based on, for citing in advice and the console."""
+    rain = weather["rain_mm_hourly"]
+    peak_h = max(range(len(rain)), key=lambda i: rain[i]) if rain else 0
+    has_peak = bool(rain) and rain[peak_h] > 0
+    start = weather["start"]
+    return {
+        "live": bool(weather.get("source")),
+        "source": weather.get("source"),
+        "rain_24h_mm": round(sum(rain[:24]), 1),
+        "rain_48h_mm": round(sum(rain[:48]), 1),
+        "rain_72h_mm": round(sum(rain[:72]), 1),
+        "peak_rain_mm_h": round(rain[peak_h], 1) if has_peak else 0.0,
+        "peak_rain_in_h": peak_h if has_peak else None,
+        "tmax_today": round(max(weather["tmax"][:1] or [0]), 1),
+        "et0_mm_day": round(hargreaves_et0(weather["tmax"][0], weather["tmin"][0], lat_deg,
+                                           start.timetuple().tm_yday), 1),
+    }
+
+
 def decide(field: dict, probes: List[dict], npk: Optional[dict], weather: dict) -> dict:
     health = check_sensor_health(probes)
     start = weather["start"]
@@ -291,4 +311,5 @@ def decide(field: dict, probes: List[dict], npk: Optional[dict], weather: dict) 
         primary = "wait_rain"
     else:
         primary = "wait"
-    return {"primary": primary, "irrigation": irr, "nutrients": nut, "sensor_health": health}
+    return {"primary": primary, "irrigation": irr, "nutrients": nut, "sensor_health": health,
+            "weather_ref": weather_reference(weather, field.get("latitude", 13.63))}
