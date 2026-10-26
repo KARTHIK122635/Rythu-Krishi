@@ -42,14 +42,6 @@ The JS port (`frontend/km-local.js`) must match the Python engine, which stays t
 .venv/bin/python tools/gen_parity_cases.py /tmp/cases.json && node tools/parity_test.mjs /tmp/cases.json
 ```
 
-**Interactive presentation (8 slides, single file):** `dist/kisan-mitra-presentation.html`, distilled from `Kisan_Mitra_Final_Pitch.pptx`. Arrow keys to move, `O` overview, `C` the full live console, `F` full screen. Slides run the same engine: scenario/slider-driven product tour, three AI-feature tabs, an impact calculator, a payback calculator and a pilot success-criteria checker. Rebuild with:
-
-```bash
-.venv/bin/python tools/build_standalone.py && .venv/bin/python tools/build_presentation.py
-```
-
-Sources live in `presentation/` (`slides.html`, `deck.css`, `deck.js`, and the two illustrations).
-
 Tests:
 
 ```bash
@@ -82,7 +74,7 @@ IMD is the official source, but its APIs (https://api.imd.gov.in) are not open: 
 
 **To automate it:** email IMD's nodal officer for API access (contact in the IMD API note: https://mausam.imd.gov.in/Forecast/marquee_data/API_doc.pdf), then add an IMD provider in `backend/app/weather.py` using the field names in https://api.imd.gov.in/public/api_reference.html. The rest of the console needs no change.
 
-## Honest limitations (read before presenting)
+## Honest limitations
 
 - **Crop and nutrient parameters are illustrative** (`backend/app/crops.py`): Kc, refill points, root depth, nutrient bands and split caps are placeholders that must be validated against FAO-56, ANGRAU / ICAR guidance and the Soil Health Card before any field use.
 - **Telugu text has not been reviewed by a native speaker.** Review `messages.py` before the pilot.
