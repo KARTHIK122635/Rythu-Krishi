@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kisan Mitra - Prototype Demo</title>
+<style>
+  :root {
+    --bg:#f4f7f2; --card:#fff; --ink:#1d2b1f; --muted:#5f7064; --line:#dfe7dc;
+    --green:#2e7d32; --green-d:#1b5e20; --amber:#b26a00; --red:#c62828; --blue:#1565c0;
+    --soft-green:#e8f3e8; --soft-amber:#fff4e0; --soft-red:#fdeaea; --soft-blue:#e7f0fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121a14; --card:#1b261d; --ink:#e7efe8; --muted:#9bb0a0; --line:#2c3b2f;
+      --green:#66bb6a; --green-d:#a5d6a7; --amber:#ffb74d; --red:#ef9a9a; --blue:#90caf9;
+      --soft-green:#1f3a22; --soft-amber:#3b2e14; --soft-red:#3d1f1f; --soft-blue:#1a2d44; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 -apple-system,"Segoe UI",Roboto,"Noto Sans Telugu","Telugu Sangam MN",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:16px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  h1 { font-size:22px; margin:0; }
+  h1 small { display:block; font-size:13px; font-weight:400; color:var(--muted); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+  .banner { background:var(--soft-amber); color:var(--amber); border:1px solid var(--amber); border-radius:8px;
+    padding:6px 10px; font-size:13px; margin-bottom:12px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:8px; padding:7px 12px; }
+  button:hover { border-color:var(--green); }
+  button.active { background:var(--green); color:#fff; border-color:var(--green); }
+  button.active .sub { color:inherit; opacity:.85; }
+  button.primary { background:var(--green); color:#fff; border-color:var(--green); font-weight:600; }
+  button.ghost { background:transparent; }
+  .grid { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .advice { border-left:6px solid var(--green); }
+  .advice.warn { border-left-color:var(--amber); }
+  .advice.bad { border-left-color:var(--red); }
+  .advice .title { font-size:20px; font-weight:700; margin:0 0 4px; }
+  .advice .text { font-size:17px; margin:0 0 8px; }
+  .advice .why { color:var(--muted); margin:0 0 12px; }
+  .advice .why b { color:var(--ink); }
+  .sub { font-size:13px; color:var(--muted); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .ok { background:var(--soft-green); color:var(--green-d); }
+  .low { background:var(--soft-amber); color:var(--amber); }
+  .high { background:var(--soft-blue); color:var(--blue); }
+  .fault { background:var(--soft-red); color:var(--red); }
+  svg text { fill:var(--muted); font-size:11px; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--muted); margin-top:6px; }
+  .legend i { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; padding:5px 4px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  .phone { max-width:300px; margin:0 auto; border:6px solid #333; border-radius:24px; background:#e5ddd5; padding:10px; min-height:150px; }
+  .sms { background:#fff; color:#111; border-radius:12px; padding:8px 10px; font-size:14px; box-shadow:0 1px 2px #0003; }
+  .sms-meta { font-size:11px; color:#666; margin-top:6px; text-align:right; }
+  .impact { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+  .impact div { background:var(--soft-green); border-radius:8px; padding:8px; }
+  .impact b { display:block; font-size:18px; color:var(--green-d); }
+  input[type=range] { width:100%; accent-color:var(--green); }
+  footer { margin:18px 0 6px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kisan Mitra <small>AI-powered soil &amp; water intelligence for small farmers - Team KriSNaY, Apollo University</small></h1>
+    <div class="row">
+      <button id="lang-en" class="active">English</button>
+      <button id="lang-te">తెలుగు</button>
+    </div>
+  </header>
+  <div class="banner">Prototype: sensor and weather data are <b>simulated</b>; the decision engine is rule-based (FAO-56 water balance, ICAR-style dose caps). Telugu text awaits native-speaker review. Impact figures are unvalidated estimates.</div>
+
+  <div class="card">
+    <h2>Demo scenario <span class="sub" id="clock"></span></h2>
+    <div class="row" id="scenarios"></div>
+    <p class="sub" id="scenario-desc" style="margin:8px 0 0"></p>
+    <label class="sub" style="display:block;margin-top:8px"><input type="checkbox" id="live"> Use live 72-h Tirupati forecast (Open-Meteo) instead of the scenario's simulated weather - needs internet</label>
+    <p class="sub" id="live-note" style="margin:4px 0 0"></p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card advice" id="advice">
+        <h2>Today's advice</h2>
+        <p class="title" id="a-title"></p>
+        <p class="text" id="a-text"></p>
+        <p class="why"><b id="why-label">Why:</b> <span id="a-why"></span></p>
+        <div class="row">
+          <button class="primary" id="btn-done"></button>
+          <button id="btn-skip"></button>
+          <button class="ghost" id="btn-voice">&#128266; Listen</button>
+        </div>
+        <p class="sub" id="fb-note" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>72-hour soil-moisture forecast</h2>
+        <div id="chart"></div>
+        <div class="legend">
+          <span><i style="background:#1565c0"></i>No action</span>
+          <span><i style="background:#2e7d32"></i>With advised irrigation</span>
+          <span><i style="background:#c62828"></i>Refill point</span>
+          <span><i style="background:#64b5f6;height:8px"></i>Rain (mm/h)</span>
+        </div>
+        <p class="sub" id="irr-detail" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>SMS view (basic phone)</h2>
+        <div class="phone"><div class="sms" id="sms"></div><div class="sms-meta" id="sms-meta"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Nutrient advisor</h2>
+        <table id="npk"></table>
+        <p class="sub" id="npk-note" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Sensor health</h2>
+        <table id="probes"></table>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h2>Impact estimate (per season)</h2>
+        <label class="sub">Farm size: <b id="acres-val">1</b> acre(s)</label>
+        <input type="range" id="acres" min="1" max="10" step="1" value="1">
+        <div class="impact" id="impact" style="margin-top:8px"></div>
+        <p class="sub" style="margin:6px 0 0">Paddy estimates from the project brief - to be validated in the pilot.</p>
+      </div>
+    </div>
+  </div>
+  <footer>Kisan Mitra v0.1 prototype. Decisions are advisory; a human always confirms (Done / Skip).</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const UI = {
+  en: { why: 'Why:', done: 'Done', skip: 'Skip', listen: '\u{1F50A} Listen', thanks: 'Thanks - recorded as ', sensor: 'Sensor', now: 'Now', reason: 'Status', value: 'Value', band: 'Target band', nutrient: 'Nutrient',
+        N: 'Nitrogen (N)', P: 'Phosphorus (P)', K: 'Potash (K)', low: 'low', ok: 'ok', high: 'high', fault: 'faulty', okp: 'healthy', clock: 'simulated time ',
+        water: 'Water saved', urea: 'Urea avoided', kwh: 'Pumping energy', co2: 'CO₂e avoided', units: { l: ' litres', kg: ' kg', kwh: ' kWh', t: ' t' } },
+  te: { why: 'కారణం:', done: 'అయింది', skip: 'వద్దు', listen: '\u{1F50A} వినండి', thanks: 'నమోదు చేశాము: ', sensor: 'సెన్సార్', now: 'ఇప్పుడు', reason: 'స్థితి', value: 'విలువ', band: 'లక్ష్య పరిధి', nutrient: 'పోషకం',
+        N: 'నత్రజని (N)', P: 'భాస్వరం (P)', K: 'పొటాష్ (K)', low: 'తక్కువ', ok: 'సరిపడా', high: 'ఎక్కువ', fault: 'లోపం', okp: 'బాగుంది', clock: 'అనుకరణ సమయం ',
+        water: 'ఆదా అయిన నీరు', urea: 'ఆదా అయిన యూరియా', kwh: 'విద్యుత్ ఆదా', co2: 'తగ్గిన CO₂e', units: { l: ' లీటర్లు', kg: ' కిలోలు', kwh: ' kWh', t: ' టన్ను' } },
+};
+const REASONS = { missing_data: 'missing data', out_of_range: 'out of range', stuck: 'stuck reading', disagrees_with_other_probes: 'disagrees with other probes' };
+const SEVERITY = { irrigate_now: 'bad', check_sensor: 'warn', no_data: 'bad', fert_hold: 'warn', wait_rain: '', irrigate_evening: 'warn', fert_apply: 'warn', wait: '' };
+
+let lang = 'en', scenarios = [], current = null, data = null, liveWeather = null;
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
+async function load(id) {
+  current = id;
+  document.querySelectorAll('#scenarios button').forEach((b) => b.classList.toggle('active', b.dataset.id === id));
+  $('scenario-desc').textContent = scenarios.find((s) => s.id === id).description;
+  $('live-note').textContent = '';
+  data = await api('/api/scenarios/' + id);
+  if ($('live').checked) {
+    try {
+      liveWeather = await api('/api/weather/live');
+      const sc = data.scenario;
+      data = await api('/api/advice', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ field: { crop: data.field.crop, stage: data.field.stage, area_acres: data.field.area_acres, pump_lpm: data.field.pump_lpm },
+          probes: sc.probes, npk: sc.npk, weather: liveWeather }) });
+      data.scenario = { ...sc, weather: liveWeather };
+      $('live-note').textContent = 'Live forecast loaded: ' + liveWeather.rain_mm_hourly.reduce((a, b) => a + b, 0).toFixed(1) + ' mm rain in the next 72 h (Open-Meteo).';
+    } catch (e) {
+      $('live').checked = false;
+      $('live-note').textContent = 'Live forecast unavailable (' + e.message + ') - using simulated weather.';
+      data = await api('/api/scenarios/' + id);
+    }
+  }
+  render();
+}
+
+function render() {
+  const t = UI[lang], adv = data.advice, a = adv[lang], dec = data.decision;
+  $('a-title').textContent = a.title; $('a-text').textContent = a.text; $('a-why').textContent = a.why;
+  $('why-label').textContent = t.why; $('btn-done').textContent = adv.buttons[lang].done; $('btn-skip').textContent = adv.buttons[lang].skip;
+  $('btn-voice').textContent = t.listen; $('fb-note').textContent = '';
+  $('advice').className = 'card advice ' + (SEVERITY[adv.code] || '');
+  document.documentElement.lang = lang === 'te' ? 'te' : 'en';
+
+  const sms = adv.sms[lang];
+  $('sms').textContent = sms.text;
+  $('sms-meta').textContent = sms.chars + ' chars - ' + sms.segments + ' SMS' + (lang === 'te' ? ' (Telugu uses 70 chars/SMS)' : '');
+  $('clock').textContent = '- ' + t.clock + new Date(data.scenario.weather.start).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+
+  renderChart(dec.irrigation);
+  const i = dec.irrigation;
+  let d = 'Moisture now ' + (i.moisture_now ?? '?') + '% - refill point ' + (i.refill_point ?? '-') + '%. Rain next 24 h: ' + (i.rain_next_24h_mm ?? 0) + ' mm.';
+  if (i.litres) d += ' Advised: ' + i.litres.toLocaleString() + ' L = ' + i.pump_minutes + ' min of pump time (net ' + i.net_mm + ' mm).';
+  $('irr-detail').textContent = d;
+
+  const n = dec.nutrients;
+  $('npk').innerHTML = '<tr><th>' + t.nutrient + '</th><th>' + t.value + ' kg/ha</th><th>' + t.band + '</th><th>' + t.reason + '</th></tr>' +
+    Object.entries(n.status || {}).map(([k, s]) => '<tr><td>' + t[k] + '</td><td>' + s.value + '</td><td>' + s.low + '-' + s.high +
+      '</td><td><span class="pill ' + s.state + '">' + t[s.state] + '</span></td></tr>').join('');
+  $('npk-note').textContent = n.rain_next_48h_mm ? 'Rain next 48 h: ' + n.rain_next_48h_mm + ' mm (fertiliser held at >= 15 mm).' : '';
+
+  const faulty = Object.fromEntries(dec.sensor_health.faulty.map((f) => [f.id, f.reason]));
+  $('probes').innerHTML = '<tr><th>' + t.sensor + '</th><th>' + t.now + ' %</th><th>' + t.reason + '</th></tr>' +
+    data.scenario.probes.map((p) => '<tr><td>' + esc(p.id) + '</td><td>' + p.readings[p.readings.length - 1] + '</td><td>' +
+      (faulty[p.id] ? '<span class="pill fault">' + t.fault + ' - ' + esc(REASONS[faulty[p.id]] || faulty[p.id]) + '</span>' : '<span class="pill ok">' + t.okp + '</span>') + '</td></tr>').join('');
+}
+
+function renderChart(irr) {
+  const W = 640, H = 240, L = 36, R = 8, T = 10, B = 28;
+  const tr = irr.trajectory;
+  if (!tr.length) { $('chart').innerHTML = '<p class="sub">No forecast - sensors unreliable.</p>'; return; }
+  const withI = irr.trajectory_with_irrigation;
+  const all = tr.concat(withI || []).map((p) => p.moisture);
+  const lo = Math.floor(Math.min(...all, irr.refill_point) - 2), hi = Math.ceil(Math.max(...all, irr.refill_point) + 2);
+  const x = (h) => L + (h / 72) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const line = (pts, color, dash) => '<polyline fill="none" stroke="' + color + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="6 4"' : '') +
+    ' points="' + pts.map((p) => x(p.hour) + ',' + y(p.moisture)).join(' ') + '"/>';
+  const maxRain = Math.max(1, ...tr.map((p) => p.rain_mm));
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="72 hour soil moisture forecast">';
+  for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L - 4) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '%</text>';
+  for (let h = 0; h <= 72; h += 12) s += '<text x="' + x(h) + '" y="' + (H - 8) + '" text-anchor="middle">+' + h + 'h</text>';
+  tr.forEach((p) => { if (p.rain_mm > 0) { const bh = (p.rain_mm / maxRain) * 40; s += '<rect x="' + (x(p.hour) - 2.5) + '" y="' + (H - B - bh) + '" width="5" height="' + bh + '" fill="#64b5f6" opacity=".8"/>'; } });
+  s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(irr.refill_point) + '" y2="' + y(irr.refill_point) + '" stroke="#c62828" stroke-dasharray="5 4" stroke-width="1.5"/>';
+  s += line(tr, '#1565c0', false);
+  if (withI) s += line(withI, '#2e7d32', true);
+  if (irr.start_in_hours !== undefined) s += '<circle cx="' + x(irr.start_in_hours) + '" cy="' + y(tr[irr.start_in_hours].moisture) + '" r="5" fill="#2e7d32"/>';
+  $('chart').innerHTML = s + '</svg>';
+}
+
+async function feedback(resp) {
+  try { await api('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ scenario_id: current, advice_code: data.advice.code, response: resp }) });
+    $('fb-note').textContent = UI[lang].thanks + data.advice.buttons[lang][resp]; } catch (e) { $('fb-note').textContent = e.message; }
+}
+
+function speak() {
+  if (!('speechSynthesis' in window)) { $('fb-note').textContent = 'Speech not supported in this browser.'; return; }
+  const a = data.advice[lang];
+  const u = new SpeechSynthesisUtterance(a.text + ' ' + a.why);
+  const want = lang === 'te' ? 'te' : 'en';
+  const v = speechSynthesis.getVoices().find((x) => x.lang.toLowerCase().startsWith(want));
+  if (v) { u.voice = v; u.lang = v.lang; }
+  else if (lang === 'te') { $('fb-note').textContent = 'No Telugu voice on this device - the product uses Bhashini for Telugu speech.'; u.lang = 'te-IN'; }
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+async function loadImpact() {
+  const acres = +$('acres').value; $('acres-val').textContent = acres;
+  const m = await api('/api/impact?acres=' + acres), t = UI[lang], u = t.units;
+  $('impact').innerHTML = [[t.water, (m.water_litres / 100000).toFixed(1) + ' lakh' + u.l], [t.urea, m.urea_kg + u.kg], [t.kwh, m.energy_kwh + u.kwh], [t.co2, m.co2e_t + u.t]]
+    .map(([k, v]) => '<div>' + k + '<b>' + v + '</b></div>').join('');
+}
+
+function setLang(l) {
+  lang = l; $('lang-en').classList.toggle('active', l === 'en'); $('lang-te').classList.toggle('active', l === 'te');
+  if (data) { render(); loadImpact(); }
+}
+
+(async function init() {
+  scenarios = await api('/api/scenarios');
+  $('scenarios').innerHTML = scenarios.map((s) => '<button data-id="' + s.id + '">' + esc(s.label.en) + ' <span class="sub">/ ' + esc(s.label.te) + '</span></button>').join('');
+  $('scenarios').onclick = (e) => { const b = e.target.closest('button'); if (b) load(b.dataset.id); };
+  $('lang-en').onclick = () => setLang('en'); $('lang-te').onclick = () => setLang('te');
+  $('btn-done').onclick = () => feedback('done'); $('btn-skip').onclick = () => feedback('skip'); $('btn-voice').onclick = speak;
+  $('live').onchange = () => load(current); $('acres').oninput = loadImpact;
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  await load(scenarios[0].id); loadImpact();
+})();
+</script>
+</body>
+</html>

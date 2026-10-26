@@ -1,0 +1,141 @@
+"""Kisan Mitra API + demo UI.   Run:  uvicorn app.main:app --reload   (from backend/)"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from . import scenarios
+from .crops import CROPS, STAGES
+from .engine import decide
+from .messages import build_advice
+from .weather import fetch_forecast
+
+ROOT = Path(__file__).resolve().parents[2]
+FRONTEND = ROOT / "frontend"
+FEEDBACK_FILE = ROOT / "data" / "feedback.jsonl"
+
+app = FastAPI(title="Kisan Mitra", version="0.1.0-prototype",
+              description="AI soil & water advisor for small farmers. PROTOTYPE: simulated data, rule-based engine.")
+
+
+class FieldIn(BaseModel):
+    crop: str
+    stage: str
+    area_acres: float = Field(gt=0)
+    pump_lpm: float = Field(gt=0)
+    latitude: float = 13.63
+    irrigation_efficiency: float = Field(0.75, gt=0, le=1)
+
+
+class ProbeIn(BaseModel):
+    id: str
+    readings: List[float] = Field(description="Hourly soil moisture %, oldest first, last = now")
+
+
+class NPKIn(BaseModel):
+    N: float
+    P: float
+    K: float
+
+
+class WeatherIn(BaseModel):
+    start: datetime
+    tmax: List[float] = Field(min_length=1)
+    tmin: List[float] = Field(min_length=1)
+    rain_mm_hourly: List[float] = Field(description="72 hourly rain values, mm")
+
+
+class AdviceRequest(BaseModel):
+    field: FieldIn
+    probes: List[ProbeIn]
+    npk: Optional[NPKIn] = None
+    weather: WeatherIn
+
+
+class Feedback(BaseModel):
+    scenario_id: Optional[str] = None
+    advice_code: str
+    response: str = Field(pattern="^(done|skip)$")
+
+
+def _run(field: dict, probes: list, npk: Optional[dict], weather: dict) -> dict:
+    if field["crop"] not in CROPS:
+        raise HTTPException(422, f"crop must be one of {list(CROPS)}")
+    if field["stage"] not in STAGES:
+        raise HTTPException(422, f"stage must be one of {list(STAGES)}")
+    decision = decide(field, probes, npk, weather)
+    return {"decision": decision, "advice": build_advice(decision, field), "field": field}
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "version": app.version}
+
+
+@app.get("/api/scenarios")
+def list_scenarios():
+    return [{"id": s, "label": scenarios.build(s)["label"], "description": scenarios.build(s)["description"]}
+            for s in scenarios.ORDER]
+
+
+@app.get("/api/scenarios/{scenario_id}")
+def run_scenario(scenario_id: str):
+    try:
+        sc = scenarios.build(scenario_id)
+    except KeyError:
+        raise HTTPException(404, "unknown scenario")
+    w = {**sc["weather"], "start": datetime.fromisoformat(sc["weather"]["start"])}
+    out = _run(sc["field"], sc["probes"], sc["npk"], w)
+    return {"scenario": {k: sc[k] for k in ("id", "label", "description", "probes", "npk", "weather")}, **out}
+
+
+@app.post("/api/advice")
+def advice(req: AdviceRequest):
+    d = req.model_dump()
+    npk = d["npk"]
+    return _run(d["field"], d["probes"], npk, d["weather"])
+
+
+@app.get("/api/weather/live")
+def live_weather(lat: float = 13.6288, lon: float = 79.4192):
+    try:
+        w = fetch_forecast(lat, lon)
+    except Exception as e:  # network down at the demo venue is likely; fail clearly
+        raise HTTPException(503, f"weather service unreachable: {e}")
+    return {**w, "start": w["start"].isoformat()}
+
+
+@app.post("/api/feedback")
+def feedback(fb: Feedback):
+    """Done/Skip responses. Stored locally as JSON lines; used later for model retraining."""
+    FEEDBACK_FILE.parent.mkdir(exist_ok=True)
+    row = {"ts": datetime.now().isoformat(timespec="seconds"), **fb.model_dump()}
+    with FEEDBACK_FILE.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    return {"saved": True}
+
+
+# Per acre, per season, paddy. ESTIMATES from the project brief - to be validated in the pilot.
+IMPACT_PER_ACRE = {"water_litres": 1_460_000, "urea_kg": 25, "energy_kwh": 300, "co2e_t": 0.3}
+
+
+@app.get("/api/impact")
+def impact(acres: float = 1.0, seasons: float = 1.0):
+    k = acres * seasons
+    return {"estimate": True, "basis": "paddy, per acre per season, unvalidated",
+            **{key: round(v * k, 2) for key, v in IMPACT_PER_ACRE.items()}}
+
+
+app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(FRONTEND / "index.html")

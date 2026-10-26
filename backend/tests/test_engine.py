@@ -1,0 +1,154 @@
+from datetime import datetime
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import scenarios
+from app.engine import (advise_irrigation, advise_nutrients, check_sensor_health,
+                        hargreaves_et0)
+from app.main import app
+
+START = datetime(2026, 10, 26, 7, 0)
+TMAX, TMIN = [34.0] * 3, [25.0] * 3
+DRY = [0.0] * 72
+
+
+def irr(moisture, rain=DRY):
+    return advise_irrigation(moisture, "paddy", "development", 1.0, 600.0, START, TMAX, TMIN, rain)
+
+
+def test_et0_in_plausible_range_for_chittoor():
+    assert 3.5 <= hargreaves_et0(34, 25, 13.6, 299) <= 6.5
+
+
+def test_wet_soil_waits():
+    assert irr(38.0)["action"] == "wait"
+
+
+def test_crossing_within_24h_without_rain_irrigates_in_evening():
+    r = irr(34.2)
+    assert r["action"] == "irrigate_evening"
+    assert r["hours_to_refill"] <= 24
+    assert datetime.fromisoformat(r["start_time"]).hour == 18
+    assert r["litres"] > 0 and r["pump_minutes"] > 0
+
+
+def test_useful_rain_blocks_irrigation():
+    rain = [0.0] * 72
+    rain[8] = 8.0
+    assert irr(34.2, rain)["action"] == "wait_rain"
+
+
+def test_light_rain_does_not_block_irrigation():
+    rain = [0.0] * 72
+    rain[8] = 3.0
+    assert irr(33.0, rain)["action"].startswith("irrigate")
+
+
+def test_critical_dry_irrigates_now():
+    r = irr(26.5)
+    assert r["action"] == "irrigate_now"
+    assert r["start_in_hours"] == 0
+
+
+def test_irrigation_depth_is_capped():
+    r = irr(26.5)
+    assert r["net_mm"] <= 50.0
+
+
+def test_no_moisture_means_no_advice():
+    assert irr(None)["action"] == "no_data"
+
+
+# --- nutrients
+def test_low_n_dose_is_capped_to_split_limit():
+    r = advise_nutrients({"N": 100, "P": 22, "K": 180}, "paddy", "development", DRY)
+    d = r["doses"][0]
+    assert r["action"] == "apply" and d["capped"]
+    # 40 kg N/ha / 0.46 * 0.4047 ha/acre ~= 35 kg urea per acre
+    assert d["kg_per_acre"] == 35
+
+
+def test_fertiliser_held_when_heavy_rain_due_in_48h():
+    rain = [0.0] * 72
+    rain[30] = 15.0
+    r = advise_nutrients({"N": 250, "P": 22, "K": 180}, "paddy", "development", rain)
+    assert r["action"] == "hold_rain"
+
+
+def test_rain_after_48h_does_not_hold_fertiliser():
+    rain = [0.0] * 72
+    rain[60] = 40.0
+    r = advise_nutrients({"N": 250, "P": 22, "K": 180}, "paddy", "development", rain)
+    assert r["action"] == "apply"
+
+
+def test_nutrients_in_band_need_nothing():
+    assert advise_nutrients({"N": 320, "P": 22, "K": 180}, "paddy", "mid", DRY)["action"] == "ok"
+
+
+# --- sensor health
+def probes(a, b, c):
+    return [{"id": i, "readings": r} for i, r in zip("ABC", (a, b, c))]
+
+
+GOOD_A = [36.4, 36.3, 36.2, 36.1, 36.0, 35.9]
+GOOD_B = [36.8, 36.7, 36.6, 36.5, 36.4, 36.3]
+
+
+def test_flat_outlier_probe_is_excluded():
+    h = check_sensor_health(probes(GOOD_A, GOOD_B, [3.2] * 6))
+    assert [f["id"] for f in h["faulty"]] == ["C"]
+    assert h["healthy_ids"] == ["A", "B"]
+    assert 35.9 <= h["moisture_now"] <= 36.4
+
+
+def test_out_of_range_probe_is_flagged():
+    h = check_sensor_health(probes(GOOD_A, GOOD_B, [36.0, 36.0, 99.0, 99.0, 99.0, 99.0]))
+    assert h["faulty"][0]["reason"] == "out_of_range"
+
+
+def test_all_probes_bad_gives_insufficient():
+    h = check_sensor_health(probes([0.0] * 6, [0.0] * 6, [0.0] * 6))
+    assert h["status"] == "insufficient" and h["moisture_now"] is None
+
+
+# --- scenarios + API
+EXPECTED = {
+    "normal": "wait",
+    "dry_spell": "irrigate_evening",
+    "rain_coming": "wait_rain",
+    "low_n": "fert_apply",
+    "low_n_heavy_rain": "fert_hold",
+    "faulty_sensor": "check_sensor",
+    "critical_dry": "irrigate_now",
+}
+client = TestClient(app)
+
+
+@pytest.mark.parametrize("sid,code", EXPECTED.items())
+def test_scenario_via_api(sid, code):
+    r = client.get(f"/api/scenarios/{sid}")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["advice"]["code"] == code
+    assert body["advice"]["te"]["text"] and body["advice"]["en"]["why"]
+
+
+def test_all_scenarios_covered():
+    assert set(EXPECTED) == set(scenarios.ORDER)
+
+
+def test_post_advice_roundtrip():
+    sc = client.get("/api/scenarios/dry_spell").json()["scenario"]
+    body = {"field": {"crop": "paddy", "stage": "development", "area_acres": 1, "pump_lpm": 600},
+            "probes": sc["probes"], "npk": sc["npk"], "weather": sc["weather"]}
+    r = client.post("/api/advice", json=body)
+    assert r.status_code == 200 and r.json()["advice"]["code"] == "irrigate_evening"
+
+
+def test_bad_crop_rejected():
+    sc = client.get("/api/scenarios/normal").json()["scenario"]
+    body = {"field": {"crop": "banana", "stage": "mid", "area_acres": 1, "pump_lpm": 600},
+            "probes": sc["probes"], "npk": sc["npk"], "weather": sc["weather"]}
+    assert client.post("/api/advice", json=body).status_code == 422
