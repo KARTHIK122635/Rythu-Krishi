@@ -172,6 +172,11 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
         <button type="button" data-speed="1" aria-pressed="true">1 h / 2 s</button>
         <button type="button" data-speed="4" aria-pressed="false">4×</button>
       </div>
+      <div class="seg" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-pick="auto" aria-pressed="true" title="Follow system setting">Auto</button>
+        <button type="button" data-theme-pick="light" aria-pressed="false">&#9728; Light</button>
+        <button type="button" data-theme-pick="dark" aria-pressed="false">&#9790; Dark</button>
+      </div>
     </div>
   </header>
 
@@ -583,6 +588,12 @@ function onMessageClick(e){
   S.handled[key] = "Done"; toast(msg); clearScenChip(); refresh();
 }
 
+function setTheme(mode){   // auto = follow the system; light / dark force it (CSS keys off data-theme)
+  if (mode === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", mode);
+  document.querySelectorAll("[data-theme-pick]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themePick === mode)));
+  try { localStorage.setItem("km-theme", mode); } catch (e) {}
+}
+
 function speak(text){
   try {
     if (!("speechSynthesis" in window)){ toast("Voice is not available in this browser."); return; }
@@ -612,6 +623,9 @@ async function init(){
   document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => { S.speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); schedule(); }));
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (last) render(last); }));
   el("msgs").addEventListener("click", onMessageClick);
+  document.querySelectorAll("[data-theme-pick]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
+  let saved = "auto"; try { saved = localStorage.getItem("km-theme") || "auto"; } catch (e) {}
+  setTheme(saved);
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
   applyScenario("dry"); schedule();
 }
