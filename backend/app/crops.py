@@ -12,6 +12,9 @@ CROPS = {
     "paddy": {
         "name_en": "Paddy",
         "name_te": "వరి",
+        "season_days": 120,
+        "usual_irrigation_mm": 45.0,   # baseline "usual practice" for impact tracking
+        "usual_urea_kg_acre": 45.0,
         "kc": {"initial": 1.05, "development": 1.10, "mid": 1.20, "late": 0.90},
         "root_depth_mm": 300,
         "field_capacity": 40.0,
@@ -30,6 +33,9 @@ CROPS = {
     "groundnut": {
         "name_en": "Groundnut",
         "name_te": "వేరుశెనగ",
+        "season_days": 110,
+        "usual_irrigation_mm": 50.0,
+        "usual_urea_kg_acre": 20.0,
         "kc": {"initial": 0.45, "development": 0.75, "mid": 1.05, "late": 0.70},
         "root_depth_mm": 500,
         "field_capacity": 28.0,
@@ -44,6 +50,9 @@ CROPS = {
     "tomato": {
         "name_en": "Tomato",
         "name_te": "టమాటా",
+        "season_days": 120,
+        "usual_irrigation_mm": 40.0,
+        "usual_urea_kg_acre": 35.0,
         "kc": {"initial": 0.60, "development": 0.90, "mid": 1.15, "late": 0.80},
         "root_depth_mm": 500,
         "field_capacity": 30.0,
@@ -53,6 +62,23 @@ CROPS = {
         "max_irrigation_mm": 40.0,
         "npk_band": {
             s: {"N": (240, 340), "P": (20, 40), "K": (150, 280)} for s in STAGES
+        },
+    },
+    "maize": {
+        "name_en": "Maize",
+        "name_te": "మొక్కజొన్న",
+        "season_days": 110,
+        "usual_irrigation_mm": 60.0,
+        "usual_urea_kg_acre": 55.0,
+        "kc": {"initial": 0.40, "development": 0.80, "mid": 1.20, "late": 0.60},
+        "root_depth_mm": 600,
+        "field_capacity": 30.0,
+        "refill_point": 21.0,
+        "wilting_point": 13.0,
+        "loss_mm_day": 0.5,
+        "max_irrigation_mm": 50.0,
+        "npk_band": {
+            s: {"N": (220, 320), "P": (20, 40), "K": (130, 230)} for s in STAGES
         },
     },
 }

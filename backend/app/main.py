@@ -79,6 +79,13 @@ def health():
     return {"ok": True, "version": app.version}
 
 
+@app.get("/api/crops")
+def crops():
+    """Crop parameter table (illustrative values) for UIs and sanity checks."""
+    return {k: {**v, "npk_band": {st: {n: list(b) for n, b in bands.items()} for st, bands in v["npk_band"].items()}}
+            for k, v in CROPS.items()}
+
+
 @app.get("/api/scenarios")
 def list_scenarios():
     return [{"id": s, "label": scenarios.build(s)["label"], "description": scenarios.build(s)["description"]}

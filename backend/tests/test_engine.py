@@ -152,3 +152,29 @@ def test_bad_crop_rejected():
     body = {"field": {"crop": "banana", "stage": "mid", "area_acres": 1, "pump_lpm": 600},
             "probes": sc["probes"], "npk": sc["npk"], "weather": sc["weather"]}
     assert client.post("/api/advice", json=body).status_code == 422
+
+
+# --- phone messages + crops
+def test_phone_messages_cover_water_fertiliser_and_device():
+    body = client.get("/api/scenarios/faulty_sensor").json()
+    domains = [m["domain"] for m in body["advice"]["messages"]]
+    assert domains == ["water", "nutrient", "device"]
+    assert body["advice"]["messages"][2]["code"] == "check_sensor"
+
+
+def test_only_actionable_messages_get_buttons():
+    body = client.get("/api/scenarios/normal").json()
+    assert not any(m["actionable"] for m in body["advice"]["messages"])
+    body = client.get("/api/scenarios/low_n_heavy_rain").json()
+    assert [m["code"] for m in body["advice"]["messages"] if m["actionable"]] == ["fert_hold"]
+
+
+def test_sms_reports_segments():
+    sms = client.get("/api/scenarios/dry_spell").json()["advice"]["sms"]
+    assert sms["en"]["segments"] >= 1 and sms["te"]["chars"] > 0
+
+
+def test_crops_endpoint_lists_four_crops():
+    r = client.get("/api/crops").json()
+    assert set(r) == {"paddy", "groundnut", "tomato", "maize"}
+    assert r["paddy"]["refill_point"] < r["paddy"]["field_capacity"]

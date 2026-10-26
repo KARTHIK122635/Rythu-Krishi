@@ -170,8 +170,11 @@ def advise_irrigation(
     critical = c["wilting_point"] + 0.3 * (refill - c["wilting_point"])
     rain_24 = round(sum(rain_mm_hourly[:IRRIGATE_LOOKAHEAD_H]), 1)
     first_cross = next((p["hour"] for p in traj if p["moisture"] < refill), None)
+    et0_today = hargreaves_et0(tmax[0], tmin[0], lat_deg, start.timetuple().tm_yday)
     base = {
         "moisture_now": moisture_now,
+        "field_capacity": c["field_capacity"],
+        "water_use_mm_day": round(et0_today * c["kc"][stage] + c["loss_mm_day"], 1),
         "refill_point": refill,
         "critical_point": round(critical, 1),
         "rain_next_24h_mm": rain_24,

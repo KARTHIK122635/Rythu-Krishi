@@ -2,12 +2,18 @@
 
 Telugu is simple, spoken-style. ALL TELUGU STRINGS NEED REVIEW BY A NATIVE SPEAKER
 (ideally a farmer or KVK extension officer) before any field use.
+
+build_advice() returns:
+  code      primary action code (one clear action)
+  en / te   {title, text, why} for the primary action
+  messages  one message per domain: water, nutrient, device (what the phone shows)
+  sms       combined SMS for basic phones, with character and segment counts
 """
 from __future__ import annotations
 
 import math
 from datetime import datetime
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 PRODUCT_NAMES = {
     "urea": {"en": "Urea", "te": "యూరియా"},
@@ -22,62 +28,76 @@ NUTRIENT_NAMES = {
 BUTTONS = {"en": {"done": "Done", "skip": "Skip"}, "te": {"done": "అయింది", "skip": "వద్దు"}}
 DAY_TE = {0: "ఈ సాయంత్రం", 1: "రేపు సాయంత్రం"}
 DAY_EN = {0: "this evening", 1: "tomorrow evening"}
+# Messages the farmer can act on (get Done / Skip buttons)
+ACTIONABLE = {"irrigate_now", "irrigate_evening", "wait_rain", "fert_apply", "fert_hold"}
 
 
 def _clock(iso: str) -> str:
     return datetime.fromisoformat(iso).strftime("%-I:%M %p")
 
 
-def _sms(lang: str, text: str, why: str) -> dict:
-    body = f"Kisan Mitra: {text} {why}" if lang == "en" else f"కిసాన్ మిత్ర: {text} కారణం: {why}"
+def _sms_stats(lang: str, body: str) -> dict:
     # GSM-7 for English (160 / 153), UCS-2 for Telugu (70 / 67).
     single, multi = (160, 153) if lang == "en" else (70, 67)
     n = len(body)
     return {"text": body, "chars": n, "segments": 1 if n <= single else math.ceil(n / multi)}
 
 
-def build_advice(decision: dict, field: dict) -> dict:
-    """Return {code, en:{title,text,why}, te:{...}, sms:{en,te}, buttons}."""
-    code = decision["primary"]
+def _moisture_why(irr: dict) -> Dict[str, str]:
+    m, r = irr.get("moisture_now"), irr.get("refill_point")
+    if m is None:
+        return {"en": "", "te": ""}
+    return {"en": f" Moisture {m:.1f}% (refill point {r:.0f}%).",
+            "te": f" తేమ {m:.1f}% (కనీసం {r:.0f}% ఉండాలి)."}
+
+
+def _text(code: str, decision: dict) -> Dict[str, Dict[str, str]]:
+    """{en:{title,text,why}, te:{...}} for one action code."""
     irr, nut, health = decision["irrigation"], decision["nutrients"], decision["sensor_health"]
-    en: Dict[str, str]
-    te: Dict[str, str]
+    mw = _moisture_why(irr)
 
     if code in ("irrigate_now", "irrigate_evening"):
         m, l = irr["pump_minutes"], f'{irr["litres"]:,}'
         if code == "irrigate_now":
             en = {"title": "Irrigate now",
                   "text": f"Irrigate now. Run the pump for {m} minutes ({l} litres).",
-                  "why": "Soil moisture is very low and no useful rain is due."}
+                  "why": "Soil moisture is very low and no useful rain is due." + mw["en"]}
             te = {"title": "ఇప్పుడే నీరు పెట్టండి",
                   "text": f"ఇప్పుడే నీరు పెట్టండి. పంపు {m} నిమిషాలు నడపండి ({l} లీటర్లు).",
-                  "why": "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు."}
+                  "why": "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు." + mw["te"]}
         else:
             off = irr["start_day_offset"]
             t = _clock(irr["start_time"])
             h = irr["hours_to_refill"]
             en = {"title": f"Irrigate {DAY_EN[off]}",
                   "text": f"Irrigate {DAY_EN[off]} at {t}. Run the pump for {m} minutes ({l} litres).",
-                  "why": f"Soil moisture will drop below the safe level in about {h} hours and no useful rain is due."}
+                  "why": f"Soil moisture will drop below the safe level in about {h} hours and no useful rain is due." + mw["en"]}
             te = {"title": f"{DAY_TE[off]} నీరు పెట్టండి",
                   "text": f"{DAY_TE[off]} {t} కి నీరు పెట్టండి. పంపు {m} నిమిషాలు నడపండి ({l} లీటర్లు).",
-                  "why": f"సుమారు {h} గంటల్లో నేలలో తేమ తగ్గిపోతుంది, వర్షం రాదు."}
+                  "why": f"సుమారు {h} గంటల్లో నేలలో తేమ తగ్గిపోతుంది, వర్షం రాదు." + mw["te"]}
     elif code == "wait_rain":
         mm = irr["rain_next_24h_mm"]
         en = {"title": "Do not irrigate - rain coming",
-              "text": "Do not irrigate now. Rain is coming.",
-              "why": f"About {mm} mm of rain is due in the next 24 hours."}
+              "text": "Do not irrigate today. Rain is coming.",
+              "why": f"About {mm} mm of rain is due in the next 24 hours and will refill the soil." + mw["en"]}
         te = {"title": "నీరు పెట్టకండి - వర్షం వస్తుంది",
-              "text": "ఇప్పుడు నీరు పెట్టకండి. వర్షం వస్తుంది.",
-              "why": f"24 గంటల్లో సుమారు {mm} మి.మీ. వర్షం వస్తుంది."}
+              "text": "ఈ రోజు నీరు పెట్టకండి. వర్షం వస్తుంది.",
+              "why": f"24 గంటల్లో సుమారు {mm} మి.మీ. వర్షం వస్తుంది, నేలకు నీరు అందుతుంది." + mw["te"]}
+    elif code == "water_ok":
+        en = {"title": "No water needed",
+              "text": "No water needed today. Soil moisture is enough.",
+              "why": "Moisture stays above the refill point for the next 24 hours." + mw["en"]}
+        te = {"title": "నీరు అవసరం లేదు",
+              "text": "ఈ రోజు నీరు అవసరం లేదు. నేలలో తేమ సరిపోతుంది.",
+              "why": "రేపటి వరకు తేమ సరిపోతుంది." + mw["te"]}
     elif code == "check_sensor":
         ids = ", ".join(f["id"] for f in health["faulty"])
         en = {"title": "Check sensor",
               "text": f"Sensor {ids} is not working properly. Please check it.",
-              "why": "Its readings do not match the other sensors, so we ignored it."}
+              "why": "Its readings do not match the other sensors, so advice uses the healthy ones only."}
         te = {"title": "సెన్సార్ చూడండి",
               "text": f"సెన్సార్ {ids} సరిగా పనిచేయడం లేదు. దయచేసి సెన్సార్ చూడండి.",
-              "why": "ఈ సెన్సార్ రీడింగ్ మిగతా వాటితో సరిపోలడం లేదు, అందుకే దాన్ని లెక్కలోకి తీసుకోలేదు."}
+              "why": "ఈ సెన్సార్ రీడింగ్ మిగతా వాటితో సరిపోలడం లేదు, అందుకే సలహా మిగతా సెన్సార్ల ఆధారంగా ఇచ్చాము."}
     elif code == "no_data":
         en = {"title": "Sensors not working",
               "text": "We cannot give advice now. Please check your sensors.",
@@ -93,30 +113,70 @@ def build_advice(decision: dict, field: dict) -> dict:
         capped = any(d["capped"] for d in nut["doses"])
         en = {"title": "Apply fertiliser",
               "text": f"Apply {items_en} per acre.",
-              "why": f"Soil {low_en} is low." + (" Dose is limited to a safe amount; repeat after 2-3 weeks if advised." if capped else "")}
+              "why": f"Soil {low_en} is low." + (" Dose is limited to a safe amount per application; repeat in 2-3 weeks if advised." if capped else "")}
         te = {"title": "ఎరువు వేయండి",
               "text": f"ఎకరాకు {items_te} వేయండి.",
               "why": f"నేలలో {low_te} తక్కువగా ఉంది." + (" ఒకేసారి ఎక్కువ వేయకూడదు, 2-3 వారాల తర్వాత మళ్ళీ చెబుతాము." if capped else "")}
     elif code == "fert_hold":
         mm = nut["rain_next_48h_mm"]
         en = {"title": "Hold fertiliser - heavy rain coming",
-              "text": "Do not apply fertiliser now.",
-              "why": f"About {mm} mm of rain is due within 48 hours. It would wash the fertiliser away."}
+              "text": "Apply fertiliser after the rain. If applied now it will wash away.",
+              "why": f"About {mm} mm of rain is due within 48 hours. Holding saves money and keeps nitrogen out of the water."}
         te = {"title": "ఎరువు వేయకండి - భారీ వర్షం వస్తుంది",
-              "text": "ఎరువు ఇప్పుడు వేయకండి.",
-              "why": f"48 గంటల్లో సుమారు {mm} మి.మీ. వర్షం వస్తుంది. ఎరువు కొట్టుకుపోతుంది."}
-    else:  # wait
+              "text": "ఎరువు వర్షం తర్వాత వేయండి. ఇప్పుడు వేస్తే కొట్టుకుపోతుంది.",
+              "why": f"48 గంటల్లో సుమారు {mm} మి.మీ. వర్షం వస్తుంది."}
+    elif code == "fert_ok":
+        en = {"title": "No fertiliser needed",
+              "text": "No fertiliser needed now. Nutrients are in range.",
+              "why": "Nitrogen, phosphorus and potash are all inside the target range."}
+        te = {"title": "ఎరువు అవసరం లేదు",
+              "text": "ఇప్పుడు ఎరువు అవసరం లేదు. పోషకాలు సరిపడా ఉన్నాయి.",
+              "why": "నత్రజని, భాస్వరం, పొటాష్ అన్నీ సరిపడా ఉన్నాయి."}
+    else:  # "wait": everything fine
         en = {"title": "All good - no action needed",
               "text": "No irrigation or fertiliser needed today.",
-              "why": "Soil moisture is enough for the next 24 hours and nutrients are in range."}
+              "why": "Soil moisture is enough for the next 24 hours and nutrients are in range." + mw["en"]}
         te = {"title": "అంతా బాగుంది - ఏమీ చేయక్కర్లేదు",
               "text": "ఈ రోజు నీరు, ఎరువు ఏమీ అవసరం లేదు.",
-              "why": "రేపటి వరకు నేలలో తేమ సరిపోతుంది, పోషకాలు సరిగ్గా ఉన్నాయి."}
+              "why": "రేపటి వరకు నేలలో తేమ సరిపోతుంది, పోషకాలు సరిగ్గా ఉన్నాయి." + mw["te"]}
+    return {"en": en, "te": te}
+
+
+def _domain_codes(decision: dict) -> List[tuple]:
+    """[(domain, code)] for the messages the phone shows, in display order."""
+    irr, nut, health = decision["irrigation"], decision["nutrients"], decision["sensor_health"]
+    out = []
+    if health["status"] != "insufficient":
+        out.append(("water", {"irrigate_now": "irrigate_now", "irrigate_evening": "irrigate_evening",
+                              "wait_rain": "wait_rain"}.get(irr["action"], "water_ok")))
+    if nut["action"] != "no_data":
+        out.append(("nutrient", {"apply": "fert_apply", "hold_rain": "fert_hold"}.get(nut["action"], "fert_ok")))
+    if health["status"] == "insufficient":
+        out.append(("device", "no_data"))
+    elif health["status"] == "fault_found":
+        out.append(("device", "check_sensor"))
+    return out
+
+
+def build_advice(decision: dict, field: dict) -> dict:
+    code = decision["primary"]
+    primary = _text(code, decision)
+
+    messages = []
+    for domain, c in _domain_codes(decision):
+        t = _text(c, decision)
+        messages.append({"domain": domain, "code": c, "actionable": c in ACTIONABLE, "en": t["en"], "te": t["te"]})
+
+    sms = {}
+    for lang, head, tail in (("en", "Kisan Mitra:", "Reply 1=Done 2=Skip"), ("te", "కిసాన్ మిత్ర:", "1=అయింది 2=వద్దు")):
+        body = " ".join([head] + [m[lang]["text"] for m in messages] + [tail])
+        sms[lang] = _sms_stats(lang, body)
 
     return {
         "code": code,
-        "en": en,
-        "te": te,
-        "sms": {"en": _sms("en", en["text"], en["why"]), "te": _sms("te", te["text"], te["why"])},
+        "en": primary["en"],
+        "te": primary["te"],
+        "messages": messages,
+        "sms": sms,
         "buttons": BUTTONS,
     }

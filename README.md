@@ -18,7 +18,7 @@ cd backend
 ../.venv/bin/uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000 - pick one of the 7 scenarios, switch English / తెలుగు, press Listen (browser speech), Done / Skip (saved to `data/feedback.jsonl`).
+Open http://localhost:8000 - the **Field Console**: field inputs (sliders, simulated probes) -> AI engine (72 h forecast, nutrient advisor, sensor health) -> what the farmer gets (Telugu/English phone view and SMS). The simulated clock advances 1 hour every 2 s; pick one of the 7 scenarios, drag any slider, switch English / తెలుగు, press Listen (browser speech), Done / Skip (logged to `data/feedback.jsonl`). Every slider change is sent to `POST /api/advice`, so the browser holds no decision logic.
 API docs: http://localhost:8000/docs
 
 Tests:
@@ -36,16 +36,17 @@ cd backend && ../.venv/bin/python -m pytest -q
 | Sensor health monitor | `engine.py` | Range, stuck-reading and cross-probe outlier checks. Faulty probe excluded; farmer gets a "check sensor" alert. If no probe is trustworthy, no advice is issued. |
 | Telugu / English messages | `backend/app/messages.py` | Action + reason, SMS text with segment count (Telugu = 70 chars/SMS). |
 | Weather | `backend/app/weather.py` | Optional live 72 h forecast from Open-Meteo (no key). |
-| Demo UI | `frontend/index.html` | Scenario picker, 72 h forecast chart, SMS phone view, nutrient and sensor panels, impact estimate. |
+| Field Console UI | `frontend/index.html` | Three-column console: inputs, AI engine, farmer phone/SMS; impact tracker and simulated LoRa data feed. |
 
 Scenarios: Normal, Dry spell, Rain coming, Low N, Low N + heavy rain, Faulty sensor, Critical dry.
 
-API: `GET /api/scenarios`, `GET /api/scenarios/{id}`, `POST /api/advice`, `GET /api/weather/live`, `POST /api/feedback`, `GET /api/impact`.
+API: `GET /api/crops`, `GET /api/scenarios` and `/api/scenarios/{id}` (fixtures used by the tests), `POST /api/advice`, `GET /api/weather/live`, `POST /api/feedback`, `GET /api/impact`.
 
 ## Honest limitations (read before presenting)
 
 - **Crop and nutrient parameters are illustrative** (`backend/app/crops.py`): Kc, refill points, root depth, nutrient bands and split caps are placeholders that must be validated against FAO-56, ANGRAU / ICAR guidance and the Soil Health Card before any field use.
 - **Telugu text has not been reviewed by a native speaker.** Review `messages.py` before the pilot.
+- Crops: paddy, groundnut, tomato, maize (all parameters illustrative).
 - **Paddy** is modelled with a soil-moisture refill point (alternate wetting and drying style), a simplification of flooded-field practice.
 - **Impact figures** (water ~14.6 lakh L, urea ~25 kg, ~300 kWh, ~0.3 t CO2e per acre per season) come from the project brief and are **unvalidated estimates**.
 - Sensor ingestion from ESP32/LoRa nodes, SMS gateway (DLT), Bhashini voice, database, authentication and the LSTM / XGBoost models are **planned, not built**.
