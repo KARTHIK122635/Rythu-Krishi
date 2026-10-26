@@ -110,9 +110,6 @@ body:hover .toolbar{opacity:1}
 .ovgrid button{background:#fff;border:0;border-radius:14px;padding:14px 16px;text-align:left;font-size:16px;font-weight:600;color:var(--ink);min-height:84px}
 .ovgrid button small{display:block;color:var(--brand);font-weight:700;margin-bottom:4px}
 .ovgrid button.cur{outline:4px solid var(--gold)}
-.notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#fff;color:#222;padding:14px 28px 18px;font-size:17px;line-height:1.5;z-index:25;display:none;border-top:5px solid var(--brand);white-space:pre-wrap}
-.notes.on{display:block}
-.notes b{color:var(--brand-d)}
 .cframe{position:fixed;inset:3vh 3vw;z-index:40;background:#fff;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
 .cframe.on{display:flex}
 .cframe header{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--brand);color:#fff;font-size:16px;font-weight:700}

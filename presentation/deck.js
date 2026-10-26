@@ -10,7 +10,7 @@ const fmtL = l => l >= 1e7 ? (l / 1e7).toFixed(l >= 1e8 ? 0 : 1).replace(/\.0$/,
 const rs = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
 /* ================= navigation ================= */
-const stage = $("#stage"), slides = $$(".slide"), notesEl = $("#notes");
+const stage = $("#stage"), slides = $$(".slide");
 let cur = 0;
 const fit = () => { stage.style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
 addEventListener("resize", fit); fit();
@@ -22,7 +22,6 @@ function go(n, fromHash) {
   $("#progress").style.width = ((n + 1) / slides.length * 100) + "%";
   $("#pg").textContent = `${n + 1} / ${slides.length}`;
   $("#chrome").style.display = (n === 0 || n === slides.length - 1) ? "none" : "flex";
-  notesEl.innerHTML = `<b>Slide ${n + 1}: ${esc(slides[n].dataset.title)}</b>\n${esc((window.__NOTES || [])[n] || "")}`;
   if (!fromHash) history.replaceState(null, "", "#" + (n + 1));
   if (enterHooks[n]) enterHooks[n]();
 }
@@ -46,13 +45,12 @@ addEventListener("keydown", e => {
   if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
   else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
   else if (k === "Home") go(0); else if (k === "End") go(slides.length - 1);
-  else if (k === "n" || k === "N") toggle(notesEl);
   else if (k === "o" || k === "O") toggle($("#overview"));
   else if (k === "c" || k === "C") openConsole();
   else if (k === "f" || k === "F") toggleFull();
 });
 $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
-$("#tb-ov").onclick = () => toggle($("#overview")); $("#tb-notes").onclick = () => toggle(notesEl);
+$("#tb-ov").onclick = () => toggle($("#overview"));
 $("#tb-console").onclick = openConsole; $("#tb-full").onclick = toggleFull; $("#cclose").onclick = () => toggle($("#cframe"), false);
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto]"); if (g) go(+g.dataset.goto - 1);

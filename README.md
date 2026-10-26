@@ -42,13 +42,13 @@ The JS port (`frontend/km-local.js`) must match the Python engine, which stays t
 .venv/bin/python tools/gen_parity_cases.py /tmp/cases.json && node tools/parity_test.mjs /tmp/cases.json
 ```
 
-**Interactive presentation (8 slides, single file):** `dist/kisan-mitra-presentation.html`, distilled from `Kisan_Mitra_Final_Pitch.pptx`. Arrow keys to move, `O` overview, `N` speaker notes, `C` the full live console, `F` full screen. Slides run the same engine: scenario/slider-driven product tour, three AI-feature tabs, an impact calculator, a payback calculator and a pilot success-criteria checker. Rebuild with:
+**Interactive presentation (8 slides, single file):** `dist/kisan-mitra-presentation.html`, distilled from `Kisan_Mitra_Final_Pitch.pptx`. Arrow keys to move, `O` overview, `C` the full live console, `F` full screen. Slides run the same engine: scenario/slider-driven product tour, three AI-feature tabs, an impact calculator, a payback calculator and a pilot success-criteria checker. Rebuild with:
 
 ```bash
 .venv/bin/python tools/build_standalone.py && .venv/bin/python tools/build_presentation.py
 ```
 
-Sources live in `presentation/` (`slides.html`, `deck.css`, `deck.js`, the two illustrations, and the original deck's speaker notes).
+Sources live in `presentation/` (`slides.html`, `deck.css`, `deck.js`, and the two illustrations).
 
 Tests:
 
