@@ -763,7 +763,7 @@ window.fetch = (input, init) => {
   const url = typeof input === "string" ? input : (input && input.url) || "";
   return url.startsWith("/api/") ? route(url, init) : window.__kmRealFetch(input, init);
 };
-window.KMLocal = {decide, buildAdvice, forecastFromImd, classifyRain, pyRound, _route: route};
+window.KMLocal = {decide, buildAdvice, forecastFromImd, classifyRain, pyRound, CROPS, RAIN_CLASSES, _route: route};
 })();
 
 </script>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kisan Mitra: Interactive Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600&display=swap">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="stage" id="stage">
+<!--__SLIDES__-->
+<div class="chrome" id="chrome"><span>Kisan Mitra · KriSNaY · Apollo University</span><span id="pg"></span></div>
+<div id="toast" role="status" aria-live="polite" style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:#272525;color:#fff;font-size:26px;padding:12px 28px;border-radius:16px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:1400px;text-align:center;z-index:5"></div>
+</div>
+<button class="navbtn" id="prev" aria-label="Previous slide">‹</button>
+<button class="navbtn" id="next" aria-label="Next slide">›</button>
+<div class="toolbar">
+  <button id="tb-ov" title="Overview (O)">Overview</button><button id="tb-notes" title="Speaker notes (N)">Notes</button>
+  <button id="tb-console" title="Full live console (C)">Live console</button><button id="tb-full" title="Full screen (F)">Full screen</button>
+</div>
+<div class="overlay" id="overview" role="dialog" aria-label="Slide overview"><div class="ovgrid" id="ovgrid"></div></div>
+<div class="notes" id="notes" aria-live="polite"></div>
+<div class="cframe" id="cframe" role="dialog" aria-label="Kisan Mitra Field Console">
+  <header><span>Kisan Mitra Field Console (runs offline inside this file)</span><button id="cclose">Close (Esc)</button></header>
+  <iframe id="cif" title="Kisan Mitra Field Console"></iframe>
+</div>
+<script>
+/*__KMLOCAL__*/
+</script>
+<script>
+window.__NOTES = /*__NOTES__*/ [];
+window.__CONSOLE = /*__CONSOLE__*/ "";
+</script>
+<script>
+/*__DECKJS__*/
+</script>
+</body>
+</html>

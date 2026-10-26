@@ -1,0 +1,195 @@
+<!-- 1 COVER -->
+<section class="slide cover" data-title="Kisan Mitra">
+  <div class="l">
+    <p class="label">Sustainable Development track</p>
+    <h1>Kisan Mitra</h1>
+    <p class="lead">AI-Powered Soil &amp; Water Intelligence for Small Farmers</p>
+    <p style="font-size:34px;margin:0"><b>Presented by:</b> KriSNaY · Apollo University</p>
+    <div class="team"><span>Kavya Chevuru</span><span>Nidiginthi Yeshwanth</span><span>Jasthi Naveen</span><span>Karthik</span><span>Jayanth</span></div>
+    <p class="hint" style="margin-top:12px">→ next · N notes · O overview · C live console · F full screen</p>
+  </div>
+  <img src="__IMG_COVER__" alt="Illustration of a farmer holding a tablet in a wheat field">
+</section>
+
+<!-- 2 CHALLENGE + SOLUTION -->
+<section class="slide" data-title="The Challenge and Our Solution">
+  <header class="hd"><h2>The Challenge and Our Solution</h2><p>Traditional farming wastes water and fertiliser. Kisan Mitra reads the field, decides, and tells the farmer in Telugu.</p></header>
+  <div class="body">
+    <div class="row" style="flex:1;min-height:0">
+      <div class="col" style="flex:1;gap:14px;min-width:0">
+        <div class="label">The challenge · tap a card for how it is sourced</div>
+        <div class="row">
+          <button class="card pick grow" data-stat="0" aria-pressed="false" style="padding:16px 22px"><div class="label">30–40%</div><h3 style="margin:0;font-size:28px">more water than the crop needs</h3></button>
+          <button class="card pick grow" data-stat="1" aria-pressed="false" style="padding:16px 22px"><div class="label">20–25%</div><h3 style="margin:0;font-size:28px">soil fertility lost in a decade</h3></button>
+        </div>
+        <div class="row">
+          <button class="card pick grow" data-stat="2" aria-pressed="false" style="padding:16px 22px"><div class="label">Up to 30%</div><h3 style="margin:0;font-size:28px">higher input costs</h3></button>
+          <button class="card pick grow" data-stat="3" aria-pressed="false" style="padding:16px 22px"><div class="label">Siloed</div><h3 style="margin:0;font-size:28px">soil, water and weather data</h3></button>
+        </div>
+        <div class="detail" id="statDetail" style="font-size:24px;min-height:178px"></div>
+        <div class="card brand" style="padding:18px 26px;display:flex;flex-direction:column;gap:6px">
+          <div class="row" style="align-items:center;gap:24px"><div style="font-size:92px;font-weight:800;line-height:1" id="big86">86%</div><p style="font-size:26px;line-height:1.3">of India’s farmers are small or marginal, farming under 2 hectares. Source: Agriculture Census 2015–16.</p></div>
+          <div class="ctl" style="padding:0"><label for="acres2" style="color:#fff">Water over-used on your paddy farm</label><output id="acres2v" style="color:#fff"></output><input type="range" id="acres2" min="0.5" max="5" step="0.5" value="1" style="accent-color:#E9B04F"></div>
+          <p style="font-size:26px"><b id="waste2">14.6 lakh litres</b> a season at 30% over-use (illustrative, 1,200 mm on paddy)</p>
+        </div>
+      </div>
+      <div class="col" style="flex:1;gap:14px;min-width:0">
+        <div class="label">Our solution</div>
+        <div class="card" style="padding:12px 24px"><div class="row" style="align-items:center;gap:14px"><div class="num" style="width:40px;height:40px;font-size:22px">1</div><h3 style="margin:0">It reads</h3></div><ul style="margin-top:6px;gap:3px"><li style="font-size:24px;line-height:1.25">Soil moisture and NPK from any low-cost sensor</li><li style="font-size:24px;line-height:1.25">72-hour weather forecast for the village</li><li style="font-size:24px;line-height:1.25">Crop, growth stage and Soil Health Card values</li></ul></div>
+        <div class="card" style="padding:12px 24px"><div class="row" style="align-items:center;gap:14px"><div class="num" style="width:40px;height:40px;font-size:22px">2</div><h3 style="margin:0">It decides</h3></div><ul style="margin-top:6px;gap:3px"><li style="font-size:24px;line-height:1.25">When to irrigate, and exactly how much</li><li style="font-size:24px;line-height:1.25">Which fertiliser, how much, and when (or wait for rain)</li><li style="font-size:24px;line-height:1.25">Whether the sensor data can be trusted</li></ul></div>
+        <div class="card" style="padding:12px 24px"><div class="row" style="align-items:center;gap:14px"><div class="num" style="width:40px;height:40px;font-size:22px">3</div><h3 style="margin:0">The farmer gets</h3></div><ul style="margin-top:6px;gap:3px"><li style="font-size:24px;line-height:1.25">One clear action in Telugu: voice, SMS or app</li><li style="font-size:24px;line-height:1.25">The reason behind every tip</li><li style="font-size:24px;line-height:1.25">Water, urea and CO₂e savings tracked</li></ul></div>
+        <div class="card soft" style="padding:12px 24px"><p style="font-size:24px;line-height:1.3"><b>Software first.</b> The AI runs with any low-cost sensor, and even without one, using weather, crop and Soil Health Card data. A ₹9,100 solar sensor node is an optional upgrade, not the product.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ARCHITECTURE + AI ENGINE -->
+<section class="slide" data-title="Architecture and the AI Engine">
+  <header class="hd"><h2>How It Works: Architecture and the AI Engine</h2><p>Five layers from raw data to a farmer’s action. Tap any item to see what exists today.</p></header>
+  <div class="body">
+    <div class="row" id="arch" style="flex:1;min-height:0"></div>
+    <div class="detail" id="archDetail" style="min-height:118px"></div>
+    <div class="card soft" style="padding:12px 26px"><p style="font-size:25px">↺ <b>Feedback loop:</b> farmer taps Done or Skip and logs yield → anonymised data retrains the AI every season · <b>Human in the loop:</b> the AI advises, the farmer decides.</p></div>
+    <div class="row">
+      <div class="card grow" style="padding:14px 24px"><p style="font-size:24px;line-height:1.3"><b>Prototype (built, demo-ready):</b> the full decision engine in a browser: simulated sensors, 72-h forecast chart, NPK advisor, anomaly checks, Telugu/English advice, SMS view, impact tracker.</p></div>
+      <div class="card grow" style="padding:14px 24px"><p style="font-size:24px;line-height:1.3"><b>Production stack (planned):</b> Python FastAPI · XGBoost / TensorFlow (LSTM) · PostgreSQL + TimescaleDB · React PWA · Bhashini speech · SMS gateway · LoRa/GSM device API</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PRODUCT TOUR -->
+<section class="slide" data-title="Product Tour: the Field Console">
+  <header class="hd"><h2>Product Tour: Kisan Mitra Field Console</h2><p>Inputs, the AI’s decision and the farmer’s advice on one screen: exact action, the reason, SMS for basic phones, Done / Skip feedback</p></header>
+  <div class="body">
+    <div class="row" style="align-items:center"><div class="chips grow" id="scen6"></div><button class="btn primary" data-console>Open the full console (C)</button></div>
+    <div class="row" style="flex:1;min-height:0">
+      <div class="card col" style="width:500px;gap:6px"><div class="row" style="align-items:center"><div class="num" style="width:44px;height:44px;font-size:24px">01</div><h3 style="margin:0">Field inputs</h3></div>
+        <div class="probes" id="probes6"></div>
+        <div class="ctl"><label for="m6">Soil moisture</label><output id="m6v"></output><input type="range" id="m6" min="8" max="45" step="0.1"></div>
+        <div class="ctl"><label for="n6">Nitrogen (N)</label><output id="n6v"></output><input type="range" id="n6" min="100" max="500" step="1"></div>
+        <div class="ctl"><label for="r6">Rain expected</label><output id="r6v"></output><input type="range" id="r6" min="0" max="60" step="1"></div>
+        <label class="tg"><input type="checkbox" id="f6"> Simulate a faulty probe (P2)</label>
+      </div>
+      <div class="card col grow" style="gap:8px"><div class="row" style="align-items:center"><div class="num" style="width:44px;height:44px;font-size:24px">02</div><h3 style="margin:0">AI engine</h3></div>
+        <svg id="chart6" viewBox="0 0 560 280" width="100%" style="height:300px"></svg>
+        <div class="legend"><span><i style="background:var(--water);opacity:.7"></i>Forecast, no action</span><span><i style="background:var(--brand)"></i>With advice</span><span><i style="background:var(--good)"></i>Refill point</span><span><i style="background:var(--bad)"></i>Stress</span></div>
+        <div class="dec info" id="dec6"></div>
+      </div>
+      <div class="card col" style="width:600px;align-items:center;gap:10px"><div class="row" style="align-items:center;width:100%;gap:10px"><div class="num" style="width:44px;height:44px;font-size:24px">03</div><h3 style="margin:0;flex:1;font-size:30px">Farmer’s phone</h3><div class="seg" id="lang6"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="en" aria-pressed="false">English</button><button data-l="sms" aria-pressed="false">SMS</button></div></div>
+        <div id="phone6" style="width:100%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 AI FEATURES IN ACTION -->
+<section class="slide" data-title="AI Features in Action">
+  <header class="hd"><h2>The AI in Action: Three Features</h2><p>Right amount, right time, and never trust a broken sensor. Pick a feature, then play with it.</p></header>
+  <div class="body">
+    <div class="row" style="align-items:center"><div class="seg" id="tabs5"><button data-p="irr" aria-pressed="true">1 · Irrigation Forecaster</button><button data-p="nut" aria-pressed="false">2 · Nutrient Advisor</button><button data-p="sen" aria-pressed="false">3 · Sensor Health</button></div></div>
+    <div class="panel" id="p5-irr" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px">
+      <div class="row" style="flex:1;min-height:0">
+        <div class="card col grow" style="gap:6px;padding:18px 26px"><h3 style="margin:0">Dry spell</h3><svg id="chart7a" viewBox="0 0 560 280" width="100%" style="height:270px"></svg><div class="dec warn" id="dec7a"></div></div>
+        <div class="card col grow" style="gap:6px;padding:18px 26px"><h3 style="margin:0">Rain coming</h3><svg id="chart7b" viewBox="0 0 560 280" width="100%" style="height:270px"></svg><div class="dec info" id="dec7b"></div></div>
+      </div>
+      <div class="card soft row" style="align-items:center;gap:40px;padding:14px 28px">
+        <div style="width:600px"><div class="ctl" style="padding:0"><label for="r7">Rain due in 5 hours (right chart)</label><output id="r7v"></output><input type="range" id="r7" min="0" max="40" step="1" value="24"></div></div>
+        <p style="font-size:25px;line-height:1.35;flex:1"><b>How it decides:</b> crop water use (FAO-56) + 72-h rain forecast. Irrigate only if moisture will cross the refill point within 24 h and no useful rain (8 mm or more) is due.</p>
+      </div>
+    </div>
+    <div class="panel" id="p5-nut" style="flex:1;min-height:0;display:none;flex-direction:row;gap:24px">
+      <div class="card col grow" style="gap:8px;flex:1.3"><h3 style="margin:0">Low nitrogen → targeted dose. Heavy rain due → wait.</h3>
+        <div class="npk" id="npk8"></div>
+        <div class="ctl"><label for="n8">Nitrogen in soil</label><output id="n8v"></output><input type="range" id="n8" min="100" max="500" step="1"></div>
+        <div class="ctl"><label for="r8">Rain due in the next 48 h</label><output id="r8v"></output><input type="range" id="r8" min="0" max="60" step="1"></div>
+        <div class="dec info" id="dec8n"></div>
+      </div>
+      <div class="card soft col grow"><div class="label">Why it matters</div><ul style="margin-top:6px"><li>Fertiliser before heavy rain washes nitrogen into streams. Kisan Mitra waits.</li><li>Doses are capped at ICAR split limits, so it never over-applies.</li><li>The wait rule triggers at 15 mm of rain in 48 h.</li></ul></div>
+    </div>
+    <div class="panel" id="p5-sen" style="flex:1;min-height:0;display:none;flex-direction:row;gap:24px">
+      <div class="card col grow" style="gap:10px;flex:1.3"><h3 style="margin:0">Faulty probe → flagged and excluded</h3>
+        <div class="probes" id="probes8"></div>
+        <label class="tg"><input type="checkbox" id="f8"> Break probe P2 (reads about 2%)</label>
+        <div class="dec info" id="dec8s"></div>
+      </div>
+      <div class="card soft col grow"><div class="label">Why it matters</div><ul style="margin-top:6px"><li>A broken probe reading 2% is ignored, so the farmer is never told to flood a wet field.</li><li>The farmer gets a plain “check sensor” alert instead of bad advice.</li><li>With no trustworthy probe, the system gives no advice at all.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 IMPACT + SDGs -->
+<section class="slide" data-title="Impact and the SDGs">
+  <header class="hd"><h2>Impact: More Crop With Fewer Resources</h2><p>Per acre, per season, compared with usual practice. Change the assumptions; tap a goal for how we measure it.</p></header>
+  <div class="body">
+    <div class="row" style="flex:1;min-height:0">
+      <div class="card col" style="width:620px;gap:0;padding:20px 28px"><div class="label">Assumptions (paddy)</div>
+        <div class="ctl"><label for="w12">Water saved vs usual</label><output id="w12v"></output><input type="range" id="w12" min="10" max="50" step="1" value="30"></div>
+        <div class="ctl"><label for="mm12">Irrigation per season</label><output id="mm12v"></output><input type="range" id="mm12" min="800" max="1600" step="50" value="1200"></div>
+        <div class="ctl"><label for="lift12">Borewell lift</label><output id="lift12v"></output><input type="range" id="lift12" min="10" max="60" step="5" value="30"></div>
+        <div class="ctl"><label for="eff12">Pump efficiency</label><output id="eff12v"></output><input type="range" id="eff12" min="30" max="60" step="5" value="40"></div>
+        <div class="ctl"><label for="urea12">Urea avoided per acre</label><output id="urea12v"></output><input type="range" id="urea12" min="0" max="50" step="1" value="25"></div>
+        <button class="btn" id="reset12" style="align-self:flex-start;margin-top:8px;font-size:24px;padding:6px 18px">Reset to the deck’s values</button>
+      </div>
+      <div class="col grow" style="gap:14px">
+        <div class="row"><div class="kpi grow"><div class="v" id="k12w">–</div><div class="k">water saved</div></div><div class="kpi grow"><div class="v" id="k12u">–</div><div class="k">urea avoided</div></div></div>
+        <div class="row"><div class="kpi grow"><div class="v" id="k12e">–</div><div class="k">pumping energy saved</div></div><div class="kpi grow"><div class="v" id="k12c">–</div><div class="k">CO₂e avoided</div></div></div>
+        <div class="card brand" style="padding:16px 26px"><div class="ctl" style="padding:0"><label for="farms12" style="color:#fff">At scale: farms</label><output id="farms12v" style="color:#fff"></output><input type="range" id="farms12" min="10" max="5000" step="10" value="1000" style="accent-color:#E9B04F"></div>
+          <p style="font-size:30px;margin-top:4px;line-height:1.3" id="scale12"></p></div>
+        <p class="hint">Illustrative estimate for paddy, one acre per farm. Working in the speaker notes (N). The pilot will replace these with measurements.</p>
+      </div>
+    </div>
+    <div class="chips" id="sdgChips"></div>
+    <div class="detail" id="sdgDetail" style="height:112px;padding:10px 24px;font-size:25px;overflow:hidden"><b>Seven UN Sustainable Development Goals.</b> Tap a goal to see what it means for Kisan Mitra and how we would measure it.</div>
+  </div>
+</section>
+
+<!-- 7 BUSINESS CASE + FEASIBILITY -->
+<section class="slide" data-title="Business Case and Feasibility">
+  <header class="hd"><h2>Business Case: Pays for Itself in 1–2 Seasons</h2><p>Optional sensor kit, about ₹9,100 per field. Share the NPK probe, switch the pump type, then check feasibility.</p></header>
+  <div class="body">
+    <div class="row" style="flex:1;min-height:0">
+      <div class="card col" style="width:720px;gap:8px;padding:18px 28px"><div class="label">Kit cost per field</div>
+        <div class="bars" id="cost13" style="gap:8px"></div>
+        <div class="ctl" style="padding:2px 0"><label for="share13">Farms sharing one NPK probe</label><output id="share13v"></output><input type="range" id="share13" min="1" max="10" step="1" value="1"></div>
+        <div class="kpi" style="padding:10px 22px"><div class="v" id="total13" style="font-size:48px">–</div><div class="k">kit cost per farm</div></div>
+      </div>
+      <div class="card col grow" style="gap:6px;padding:18px 28px"><div class="row" style="align-items:center;gap:12px"><div class="label grow">Savings per acre, per season</div><div class="seg" id="pump13"><button data-p="diesel" aria-pressed="true">Diesel pump</button><button data-p="free" aria-pressed="false">Free power</button></div></div>
+        <p style="font-size:26px;line-height:1.3" id="sav13"></p>
+        <svg id="chart13" viewBox="0 0 560 250" width="100%" style="height:250px"></svg>
+        <div class="dec good" id="pay13"></div>
+      </div>
+    </div>
+    <div class="label">Feasibility, assessed on five fronts for a half-acre to 2-acre farm in Chittoor</div>
+    <div class="chips" id="feasChips"></div>
+    <div class="detail" id="feasDetail" style="min-height:96px;padding:10px 24px"></div>
+  </div>
+</section>
+
+<!-- 8 SCALE + VALIDATION + THANK YOU -->
+<section class="slide" data-title="Scale, Validation and Thank You">
+  <header class="hd"><h2>Path to Scale and How We Will Prove It</h2><p>Built to plug into what already exists. Tap a stage; enter pilot results to test the success criteria.</p></header>
+  <div class="body" style="gap:14px">
+    <div class="row" style="align-items:stretch;gap:14px">
+      <button class="card pick grow" data-stage="0" aria-pressed="true" style="padding:14px 22px"><div class="label">Pilot</div><h3 style="margin:0;font-size:30px">10 farms near Tirupati</h3><p id="stageT0" style="font-size:24px;margin-top:4px"></p></button>
+      <div style="font-size:50px;color:var(--brand);align-self:center">→</div>
+      <button class="card pick grow" data-stage="1" aria-pressed="false" style="padding:14px 22px"><div class="label">District</div><h3 style="margin:0;font-size:30px">1,000 farms via FPOs, Chittoor</h3><p id="stageT1" style="font-size:24px;margin-top:4px"></p></button>
+      <div style="font-size:50px;color:var(--brand);align-self:center">→</div>
+      <button class="card pick grow" data-stage="2" aria-pressed="false" style="padding:14px 22px"><div class="label">State</div><h3 style="margin:0;font-size:30px">Andhra Pradesh with scheme partners</h3><p style="font-size:24px;margin-top:4px">Farm target to be agreed with partners</p></button>
+    </div>
+    <div class="card soft row" style="gap:28px;padding:12px 24px"><p class="grow" style="font-size:24px;line-height:1.3"><b>Schemes:</b> PM-KUSUM (solar pumps) · PMKSY ‘Per Drop More Crop’ (device subsidies) · Soil Health Card (calibration)</p><p class="grow" style="font-size:24px;line-height:1.3"><b>Share via FPOs:</b> one NPK probe per ~5 farms cuts the kit from ~₹9,100 to ~₹5,100; pay-per-season rental</p><p class="grow" style="font-size:24px;line-height:1.3"><b>Reach everyone:</b> SMS and Telugu voice, women farmers and self-help groups, village volunteers</p></div>
+    <div class="row" style="flex:1;min-height:0">
+      <div class="col grow" style="gap:10px"><div class="label">How we will prove it</div>
+        <div class="row" style="gap:12px"><div class="card grow" style="padding:12px 18px"><b style="font-size:26px">1 · Set-up</b><p style="font-size:24px;line-height:1.3">2 Kisan Mitra plots + 1 control plot (same crop, same farm) near Tirupati</p></div><div class="card grow" style="padding:12px 18px"><b style="font-size:26px">2 · Duration</b><p style="font-size:24px;line-height:1.3">One full crop season</p></div></div>
+        <div class="row" style="gap:12px"><div class="card grow" style="padding:12px 18px"><b style="font-size:26px">3 · Measure</b><p style="font-size:24px;line-height:1.3">Water (flow meter), fertiliser, yield, sensor vs lab NPK</p></div><div class="card grow" style="padding:12px 18px"><b style="font-size:26px">4 · Success</b><p style="font-size:24px;line-height:1.3">≥25% water saving and ≥15% less fertiliser, no yield loss</p></div></div>
+      </div>
+      <div class="card col soft" style="width:760px;gap:0;padding:12px 24px"><div class="label">Success-criteria checker</div>
+        <div class="ctl" style="padding:0"><label for="w16">Water saving vs control</label><output id="w16v"></output><input type="range" id="w16" min="0" max="50" step="1" value="0"></div>
+        <div class="ctl" style="padding:0"><label for="f16">Fertiliser saving vs control</label><output id="f16v"></output><input type="range" id="f16" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl" style="padding:0"><label for="y16">Yield change vs control</label><output id="y16v"></output><input type="range" id="y16" min="-15" max="15" step="1" value="0"></div>
+        <div class="dec info" id="verdict16" style="margin-top:6px;padding:8px 18px;font-size:24px"></div>
+      </div>
+    </div>
+    <div class="card brand row" style="align-items:center;gap:28px;padding:12px 28px"><div class="grow"><p style="font-size:34px;font-weight:800">Thank you · Every drop measured, every acre healthier.</p><p style="font-size:24px;opacity:.92">Next: pest &amp; disease alerts · crop-rotation advice · automatic irrigation · carbon credits</p></div><button class="btn" data-console style="font-size:28px">Try the live demo</button><button class="btn" data-goto="1" style="font-size:28px">Back to start</button></div>
+  </div>
+</section>

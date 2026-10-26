@@ -25,12 +25,18 @@ def crops_payload() -> dict:
             for k, v in CROPS.items()}
 
 
-def build() -> Path:
+def km_local_js() -> str:
+    """frontend/km-local.js with the crop table and IMD classes injected."""
     js = (ROOT / "frontend" / "km-local.js").read_text()
     for marker, value in (("/*__CROPS__*/ null", crops_payload()), ("/*__RAIN_CLASSES__*/ null", RAIN_CLASSES)):
         assert marker in js, marker
         js = js.replace(marker, json.dumps(value, ensure_ascii=False))
     assert "</script" not in js
+    return js
+
+
+def build() -> Path:
+    js = km_local_js()
     html = (ROOT / "frontend" / "index.html").read_text()
     first = html.index("<script>")
     html = html[:first] + "<script>\n" + js + "\n</script>\n" + html[first:]
