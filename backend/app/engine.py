@@ -13,6 +13,7 @@ import statistics
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 
+from .imd import classify_rain
 from .crops import ACRE_M2, CROPS, HA_PER_ACRE, PRODUCTS, SPLIT_CAP_KG_HA
 
 USEFUL_RAIN_MM = 8.0        # in the next 24 h -> skip irrigation
@@ -280,6 +281,7 @@ def weather_reference(weather: dict, lat_deg: float = 13.63) -> dict:
         "rain_24h_mm": round(sum(rain[:24]), 1),
         "rain_48h_mm": round(sum(rain[:48]), 1),
         "rain_72h_mm": round(sum(rain[:72]), 1),
+        "rain_24h_imd_class": classify_rain(sum(rain[:24]))["label"],   # IMD 24-h rainfall category
         "peak_rain_mm_h": round(rain[peak_h], 1) if has_peak else 0.0,
         "peak_rain_in_h": peak_h if has_peak else None,
         "tmax_today": round(max(weather["tmax"][:1] or [0]), 1),
@@ -296,7 +298,9 @@ def decide(field: dict, probes: List[dict], npk: Optional[dict], weather: dict) 
         field["pump_lpm"], start, weather["tmax"], weather["tmin"], weather["rain_mm_hourly"],
         field.get("latitude", 13.63), field.get("irrigation_efficiency", 0.75),
     )
-    nut = advise_nutrients(npk, field["crop"], field["stage"], weather["rain_mm_hourly"])
+    # Fertiliser wash-off is judged on the cautious (upper-bound) rain when the source only gives a range (IMD).
+    nut = advise_nutrients(npk, field["crop"], field["stage"],
+                           weather.get("rain_upper_mm_hourly") or weather["rain_mm_hourly"])
 
     # One clear primary action, in priority order.
     if health["status"] == "insufficient":

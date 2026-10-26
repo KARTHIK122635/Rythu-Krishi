@@ -15,6 +15,7 @@ from . import scenarios
 from .crops import CROPS, STAGES
 from .engine import decide
 from .messages import build_advice
+from .imd import RAIN_CLASSES, SOURCE_NAME, forecast_from_imd
 from .weather import LOCATIONS, accuweather_configured, fetch_forecast
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +56,7 @@ class WeatherSource(BaseModel):
 class WeatherIn(BaseModel):
     source: Optional[WeatherSource] = None
     start: datetime
+    rain_upper_mm_hourly: Optional[List[float]] = Field(None, description="Upper-bound rain where the source gives a range (IMD categories)")
     tmax: List[float] = Field(min_length=1)
     tmin: List[float] = Field(min_length=1)
     rain_mm_hourly: List[float] = Field(description="72 hourly rain values, mm")
@@ -129,6 +131,36 @@ def live_weather(location: str = "tirupati", provider: str = "auto"):
         return fetch_forecast(location, provider)
     except Exception as e:  # network down at the demo venue is likely; fail clearly
         raise HTTPException(503, f"weather service unreachable: {e}")
+
+
+class ImdDay(BaseModel):
+    tmax: float
+    tmin: float
+    rain_category: str
+
+
+class ImdForecastIn(BaseModel):
+    location: str = "tirupati"
+    days: List[ImdDay] = Field(min_length=1, max_length=5)
+    issued_on: Optional[str] = Field(None, description="Bulletin date, e.g. 2026-10-26")
+
+
+@app.get("/api/imd/rain-classes")
+def imd_rain_classes():
+    """IMD 24-hour rainfall categories (verify on mausam.imd.gov.in)."""
+    return {"classes": RAIN_CLASSES, "source": "India Meteorological Department"}
+
+
+@app.post("/api/weather/imd")
+def imd_forecast(req: ImdForecastIn):
+    """Turn values read from an IMD district forecast / agromet advisory into the engine's forecast format."""
+    if req.location not in LOCATIONS:
+        raise HTTPException(422, f"location must be one of {list(LOCATIONS)}")
+    start = datetime.now().replace(minute=0, second=0, microsecond=0)
+    try:
+        return forecast_from_imd(req.location, [d.model_dump() for d in req.days], start, req.issued_on)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
 
 
 @app.get("/api/weather/locations")

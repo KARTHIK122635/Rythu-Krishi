@@ -164,11 +164,12 @@ def _reference(domain: str, ref: dict) -> Optional[Dict[str, str]]:
     if not ref.get("live") or not src or domain not in ("water", "nutrient"):
         return None
     when = datetime.fromisoformat(src["fetched_at"]).strftime("%-I:%M %p") if src.get("fetched_at") else ""
-    tag_en = f'{src["name"]} forecast, {src["location"]}' + (f", synced {when}" if when else "")
+    label = src["name"] if "forecast" in src["name"].lower() else f'{src["name"]} forecast'
+    tag_en = f'{label}, {src["location"]}' + (f", synced {when}" if when else "")
     tag_te = f'{src["location"]} వాతావరణ అంచనా ({src["name"]})' + (f", {when}" if when else "")
     if domain == "water":
         en = (f'{tag_en}: {ref["rain_24h_mm"]} mm rain in the next 24 h, high {ref["tmax_today"]}\u00b0C, '
-              f'crop water use driven by ET0 {ref["et0_mm_day"]} mm/day.')
+              f'crop water use driven by ET0 {ref["et0_mm_day"]} mm/day. IMD rain category (24 h): {ref["rain_24h_imd_class"]}.')
         te = (f'{tag_te}: 24 గంటల్లో {ref["rain_24h_mm"]} మి.మీ. వర్షం, గరిష్ఠ ఉష్ణోగ్రత {ref["tmax_today"]}\u00b0C.')
     else:
         en = f'{tag_en}: {ref["rain_48h_mm"]} mm rain in the next 48 h (fertiliser is held at 15 mm or more).'

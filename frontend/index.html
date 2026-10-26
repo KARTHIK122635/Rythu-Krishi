@@ -127,6 +127,11 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
 .day .r{font-family:var(--f-mono);font-size:12.5px;color:var(--water)}
 :disabled{cursor:not-allowed;opacity:.55}
 
+.imdform{background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0 8px}
+.imdform a{color:var(--water)}
+.imdrow{display:grid;grid-template-columns:70px repeat(2,minmax(0,64px)) minmax(0,1fr);gap:6px;align-items:center;margin:4px 0;font-size:13px}
+.imdrow input,.imdrow select,.imdform input[type=date]{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 6px;color:var(--ink);font-size:13px;min-width:0;width:100%}
+.imdhead{display:grid;grid-template-columns:70px repeat(2,minmax(0,64px)) minmax(0,1fr);gap:6px;font-size:11.5px;color:var(--muted)}
 .refline{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 10px;margin-top:10px}
 .refline.live{border-left-color:var(--good);color:var(--ink)}
 .refline a{color:var(--water)}
@@ -253,10 +258,23 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
           <div class="seg" role="group" aria-label="Weather source">
             <button type="button" data-wx="sim" aria-pressed="true">Simulated</button>
             <button type="button" data-wx="live" aria-pressed="false">Live</button>
+            <button type="button" data-wx="imd" aria-pressed="false" title="Enter the official IMD forecast">IMD</button>
           </div>
           <select id="wx-loc" aria-label="Location"><option value="tirupati">Tirupati</option><option value="chittoor">Chittoor</option><option value="madanapalle">Madanapalle</option></select>
           <select id="wx-prov" aria-label="Forecast provider"><option value="auto">Provider: auto</option><option value="accuweather">AccuWeather</option><option value="open-meteo">Open-Meteo</option></select>
           <button type="button" class="btn" id="wx-sync" disabled>Sync now</button>
+        </div>
+        <div class="imdform" id="imd-form" hidden>
+          <p class="sub" style="margin:0 0 6px">Enter the values from the <b>India Meteorological Department</b> district forecast
+            (<a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">mausam.imd.gov.in</a> &rarr; Forecast &rarr; District-wise) or your KVK / District Agromet Unit advisory (issued Tuesdays and Fridays).
+            The values below are placeholders until you replace them.</p>
+          <div class="imdhead"><span></span><span>Max °C</span><span>Min °C</span><span>IMD rain category (24 h)</span></div>
+          <div id="imd-rows"></div>
+          <div class="row" style="margin-top:8px;align-items:center">
+            <label class="sub" style="margin:0">Bulletin issued on <input type="date" id="imd-date"></label>
+            <button type="button" class="btn primary" id="imd-apply">Apply IMD forecast</button>
+          </div>
+          <p class="sub" style="margin:6px 0 0">IMD gives rain as a category, not mm. Irrigation uses the category's lower bound, the fertiliser-wash-off hold uses the upper bound (the cautious choice for each). Rain is spread evenly across each day.</p>
         </div>
         <div class="wxstatus" id="wx-status"></div>
         <svg class="chart" id="wx-chart" viewBox="0 0 640 230" role="img" aria-label="72 hour temperature and rain forecast"></svg>
@@ -377,7 +395,7 @@ const S = {
   hist:[],         // [{t, v}] true moisture, one per simulated hour
   feed:[], bat:3.98,
   running:true, speed:1, lang:"te",
-  wx:{mode:"sim", live:null, loc:"tirupati", prov:"auto", syncTimer:null, err:null},
+  wx:{mode:"sim", ui:"sim", live:null, loc:"tirupati", prov:"auto", syncTimer:null, err:null},
   saved:{w:0,u:0}, fbDone:0, fbSkip:0, handled:{},
 };
 let last = null;          // last API response (fresh for current inputs) or null while a request is in flight
@@ -393,7 +411,7 @@ function probeReadings(){
   const vals = S.hist.slice(-5).map(p => ({t:p.t, v:p.v})).concat([{t:S.t, v:S.theta}]);
   return [0,1,2].map(i => ({id:"P" + (i+1), readings: vals.map(p => +((S.fault && i === 1) ? 2.0 + Math.abs(nz(p.t, i)) : p.v + OFF[i] + nz(p.t, i)).toFixed(2))}));
 }
-const isLive = () => S.wx.mode === "live" && S.wx.live;
+const isLive = () => S.wx.mode !== "sim" && !!S.wx.live;   // live feed or IMD entry
 const liveSlice = (key) => { const a = S.wx.live[key], o = S.t, out = a.slice(o, o + 72); while (out.length < 72) out.push(key === "temp_c_hourly" ? out[out.length-1] ?? 25 : 0); return out; };
 function rainHourly(){
   if (isLive()) return liveSlice("rain_mm_hourly");
@@ -411,7 +429,8 @@ function weatherForRequest(){
   if (!isLive()) return {start:isoLocal(clockAt(S.t)), tmax:[S.tmax,S.tmax,S.tmax], tmin:[S.tmax-9,S.tmax-9,S.tmax-9], rain_mm_hourly: rainHourly()};
   const w = weatherSeries(), win = k => w.temp.slice(k*24, k*24 + 24);
   const L = S.wx.live;
-  return {source:{name:L.source, location:L.location, fetched_at:L.fetched_at}, start:isoLocal(clockAt(S.t)),
+  return {source:{name:L.source, location:L.location, fetched_at:S.wx.mode === "imd" ? null : L.fetched_at}, start:isoLocal(clockAt(S.t)),
+    rain_upper_mm_hourly: L.rain_upper_mm_hourly ? liveSlice("rain_upper_mm_hourly") : undefined,
     tmax:[0,1,2].map(k => Math.max(...win(k))), tmin:[0,1,2].map(k => Math.min(...win(k))), rain_mm_hourly:w.rain};
 }
 function buildRequest(){
@@ -565,6 +584,7 @@ function renderImpact(){
 const renderFeed = () => { el("feed").textContent = S.feed.slice(-40).reverse().join("\n"); };
 const renderClock = () => { el("clock").textContent = clockAt(S.t).toLocaleString("en-IN", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 
+const imdCat = d => { const key = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, f = S.wx.live.daily.find(x => x.date === key); return f ? f.imd_category : "beyond bulletin"; };
 const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function renderWeather(){
   const w = weatherSeries(), svg = el("wx-chart"), W = 640, H = 230, L = 38, R = 40, T = 14, B = 34, live = isLive();
@@ -590,31 +610,37 @@ function renderWeather(){
   // day tiles (calendar days within the 72 h window)
   const days = {};
   w.temp.forEach((v, h) => { const d = clockAt(S.t + h), k = d.toDateString(); (days[k] = days[k] || {d, t:[], r:0, p:0}); days[k].t.push(v); days[k].r += w.rain[h]; if (w.prob) days[k].p = Math.max(days[k].p, w.prob[h]); });
-  el("wx-days").innerHTML = Object.values(days).slice(0, 3).map((x, i) => `<div class="day"><div class="k">${i === 0 ? "Today (rest)" : WD[x.d.getDay()] + " " + x.d.getDate()}</div><div class="v">${Math.round(Math.max(...x.t))}° / ${Math.round(Math.min(...x.t))}°</div><div class="r">${x.r.toFixed(1)} mm${w.prob ? " · " + Math.round(x.p) + "%" : ""}</div></div>`).join("");
+  el("wx-days").innerHTML = Object.values(days).slice(0, 3).map((x, i) => `<div class="day"><div class="k">${i === 0 ? "Today (rest)" : WD[x.d.getDay()] + " " + x.d.getDate()}</div><div class="v">${Math.round(Math.max(...x.t))}° / ${Math.round(Math.min(...x.t))}°</div><div class="r">${x.r.toFixed(1)} mm${w.prob ? " · " + Math.round(x.p) + "%" : ""}</div>${S.wx.mode === "imd" ? `<div class="k">${esc(imdCat(x.d))}</div>` : ""}</div>`).join("");
 
-  const L2 = S.wx.live, src = el("wx-src"), st = el("wx-status");
-  src.className = "pill " + (live ? "good" : "info"); src.textContent = live ? L2.source + " · live" : "Simulated";
+  const L2 = S.wx.live, src = el("wx-src"), st = el("wx-status"), imd = S.wx.mode === "imd";
+  src.className = "pill " + (live ? "good" : "info"); src.textContent = live ? (imd ? "IMD · entered" : L2.source + " · live") : "Simulated";
   const t = x => new Date(x).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
-  if (live){
+  if (live && imd){
+    st.className = "wxstatus";
+    st.textContent = `${L2.location} · official IMD forecast entered by the user${L2.issued_on ? " (bulletin " + L2.issued_on + ")" : ""} · rain spread evenly over each day.`;
+  } else if (live){
     st.className = "wxstatus" + (L2.warning ? " warn" : "");
     st.textContent = `${L2.location} · synced ${t(L2.fetched_at)} · forecast from ${t(L2.start)}` + (L2.approximate_after_hours ? ` · hours after +${L2.approximate_after_hours} h are estimated from daily totals` : "") + (L2.warning ? ` · ${L2.warning}` : "") + " · Re-syncs every 15 min.";
   } else {
     st.className = "wxstatus" + (S.wx.err ? " warn" : "");
     st.textContent = S.wx.err ? S.wx.err : "Simulated weather from the temperature and rain sliders.";
   }
-  el("wx-sync").disabled = !live; el("wx-loc").disabled = false;
-  document.querySelectorAll("[data-wx]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wx === (live ? "live" : "sim"))));
+  el("wx-sync").disabled = S.wx.mode !== "live"; el("wx-loc").disabled = false;
+  el("imd-form").hidden = S.wx.ui !== "imd";
+  document.querySelectorAll("[data-wx]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wx === S.wx.ui)));
 }
 
 function renderRefs(D, fresh){
   const r = D.decision.weather_ref, L = S.wx.live, live = r.live && L;
   const t = x => new Date(x).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
   const link = live ? (L.source === "AccuWeather" ? "https://www.accuweather.com/en/in/india-weather" : "https://open-meteo.com") : null;
-  const head = live ? `&#128225; Engine input: <b>live ${esc(L.source)} forecast</b>, ${esc(L.location)}, synced ${t(L.fetched_at)} (<a href="${link}" target="_blank" rel="noopener">source</a>). Soil sensors are simulated.`
+  const imd = S.wx.mode === "imd";
+  const head = live && imd ? `&#128225; Engine input: <b>official IMD forecast</b> for ${esc(L.location)}${L.issued_on ? ", bulletin of " + esc(L.issued_on) : ""}, entered manually (<a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">mausam.imd.gov.in</a>). Soil sensors are simulated.`
+             : live ? `&#128225; Engine input: <b>live ${esc(L.source)} forecast</b>, ${esc(L.location)}, synced ${t(L.fetched_at)} (<a href="${link}" target="_blank" rel="noopener">source</a>). Soil sensors are simulated.`
                     : `Engine input: <b>simulated weather</b> from the sliders.`;
   const peak = r.peak_rain_in_h == null ? "no rain expected" : `peak ${r.peak_rain_mm_h} mm/h in ${r.peak_rain_in_h} h`;
-  const water = `${head}<br>Rain: ${r.rain_24h_mm} mm in 24 h · ${r.rain_48h_mm} mm in 48 h · ${r.rain_72h_mm} mm in 72 h (${peak}). High ${r.tmax_today}°C, reference ET0 ${r.et0_mm_day} mm/day.`;
-  const nut = `${head}<br>Rain in next 48 h: ${r.rain_48h_mm} mm (fertiliser is held at 15 mm or more).`;
+  const water = `${head}<br>IMD rain category, next 24 h: <b>${esc(r.rain_24h_imd_class)}</b>. Rain: ${r.rain_24h_mm} mm in 24 h · ${r.rain_48h_mm} mm in 48 h · ${r.rain_72h_mm} mm in 72 h (${peak}). High ${r.tmax_today}°C, reference ET0 ${r.et0_mm_day} mm/day.`;
+  const nut = `${head}<br>Rain in next 48 h: ${r.rain_48h_mm} mm${imd ? " (upper bound of the IMD category is used for this check)" : ""} (fertiliser is held at 15 mm or more).`;
   [["ref-water", water], ["ref-nut", nut]].forEach(([id, html]) => { const e = el(id); e.innerHTML = html; e.className = "refline" + (live ? " live" : "") + (fresh ? " flash" : ""); });
 }
 
@@ -639,7 +665,8 @@ function tick(){
   S.N = Math.max(100, S.N - 0.4 - rainAt(S.t) * 0.4); S.P = Math.max(2, S.P - 0.03); S.K = Math.max(40, S.K - 0.12);
   S.bat = Math.max(3.3, Math.min(4.15, S.bat + (isDay() ? 0.012 : -0.006)));
   if (S.t % 24 === 0) S.day = Math.min(CROPS[S.crop].season_days, S.day + 1);
-  if (isLive() && S.t >= 24) { syncLive(); return; }   // forecast window used up: pull a fresh one
+  if (S.wx.mode === "live" && S.t >= 24) { syncLive(); return; }   // forecast window used up: pull a fresh one
+  if (S.wx.mode === "imd" && S.t >= 24) { S.running = false; el("play").textContent = "Play"; schedule(); toast("The entered IMD forecast window is used up. Enter the latest bulletin."); }
   if (S.rain && S.t >= S.rain.at + S.rain.dur) S.rain = null;
   S.hist = S.hist.filter(p => p.t >= S.t - 30);
   S.feed.push(packet()); refresh();
@@ -685,19 +712,32 @@ async function syncLive(){
   try {
     const r = await fetch(`/api/weather/live?location=${w.loc}&provider=${w.prov}`);
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
-    w.live = await r.json(); w.mode = "live"; w.err = null; w.justSynced = true;
+    w.live = await r.json(); w.mode = "live"; w.ui = "live"; w.err = null; w.justSynced = true;
     S.startDate = new Date(w.live.start); S.t = 0; S.hist = []; seedHistory();
     S.running = false; el("play").textContent = "Play"; el("play").setAttribute("aria-pressed", "false"); schedule();
     clearInterval(w.syncTimer); w.syncTimer = setInterval(syncLive, 15 * 60e3);
   } catch (e) {
-    if (!w.live) { w.mode = "sim"; w.err = "Live forecast unavailable (" + e.message + "). Staying on simulated weather."; }
+    w.ui = w.mode;
+    if (!w.live) { w.mode = "sim"; w.ui = "sim"; w.err = "Live forecast unavailable (" + e.message + "). Staying on simulated weather."; }
     else w.err = "Re-sync failed (" + e.message + "); keeping the last forecast.";
     toast(w.err);
   }
   refresh();
 }
+async function applyImd(){
+  const w = S.wx, days = [...document.querySelectorAll("#imd-rows .imdrow")].map(r => ({tmax:+r.querySelector(".i-max").value, tmin:+r.querySelector(".i-min").value, rain_category:r.querySelector(".i-cat").value}));
+  try {
+    const r = await fetch("/api/weather/imd", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({location:w.loc, days, issued_on:el("imd-date").value || null})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+    w.live = await r.json(); w.mode = "imd"; w.ui = "imd"; w.err = null; w.justSynced = true; clearInterval(w.syncTimer);
+    S.startDate = new Date(w.live.start); S.t = 0; S.hist = []; seedHistory();
+    S.running = false; el("play").textContent = "Play"; el("play").setAttribute("aria-pressed", "false"); schedule();
+    toast("IMD forecast applied. The engine now uses it.");
+  } catch (e) { toast("Could not apply: " + (typeof e.message === "string" ? e.message : "check the values")); return; }
+  refresh();
+}
 function useSimulated(){
-  const w = S.wx; w.mode = "sim"; w.live = null; w.err = null; clearInterval(w.syncTimer);
+  const w = S.wx; w.mode = "sim"; w.ui = "sim"; w.live = null; w.err = null; clearInterval(w.syncTimer);
   S.startDate = new Date(); S.startDate.setHours(10, 0, 0, 0); S.t = 0; S.hist = [];
   S.running = true; el("play").textContent = "Pause"; el("play").setAttribute("aria-pressed", "true"); schedule();
   applyScenario(activeScen);
@@ -763,7 +803,15 @@ async function init(){
   document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => { S.speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); schedule(); }));
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (last) render(last); }));
   el("msgs").addEventListener("click", onMessageClick);
-  document.querySelectorAll("[data-wx]").forEach(b => b.addEventListener("click", () => { if (b.dataset.wx === "live") syncLive(); else useSimulated(); }));
+  document.querySelectorAll("[data-wx]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.wx === "live") syncLive();
+    else if (b.dataset.wx === "imd") { S.wx.ui = "imd"; if (last) renderWeather(); }
+    else useSimulated();
+  }));
+  el("imd-apply").addEventListener("click", applyImd);
+  const cats = (await (await fetch("/api/imd/rain-classes")).json()).classes;
+  el("imd-rows").innerHTML = ["Today", "Day +1", "Day +2", "Day +3"].map(l => `<div class="imdrow"><span>${l}</span><input class="i-max" type="number" step="0.5" value="33" aria-label="${l} max temperature"><input class="i-min" type="number" step="0.5" value="24" aria-label="${l} min temperature"><select class="i-cat" aria-label="${l} IMD rain category">${cats.map(c => `<option value="${c.id}">${c.label} (${c.id === "none" ? "0" : c.lo + "-" + c.hi} mm)</option>`).join("")}</select></div>`).join("");
+  el("imd-date").value = new Date().toISOString().slice(0, 10);
   el("wx-loc").addEventListener("change", e => { S.wx.loc = e.target.value; if (S.wx.mode === "live") syncLive(); });
   el("wx-prov").addEventListener("change", e => { S.wx.prov = e.target.value; if (S.wx.mode === "live") syncLive(); });
   el("wx-sync").addEventListener("click", syncLive);

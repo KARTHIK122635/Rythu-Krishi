@@ -51,6 +51,17 @@ Scenarios: Normal, Dry spell, Rain coming, Low N, Low N + heavy rain, Faulty sen
 
 API: `GET /api/crops`, `GET /api/scenarios` and `/api/scenarios/{id}` (fixtures used by the tests), `POST /api/advice`, `GET /api/weather/live` and `/api/weather/locations`, `POST /api/feedback`, `GET /api/impact`.
 
+## India Meteorological Department (IMD) data
+
+IMD is the official source, but its APIs (https://api.imd.gov.in) are not open: IMD's own API note says organisations must follow IMD's terms and contact its nodal officer, and access uses JWT credentials and IP whitelisting. Without credentials the endpoints return 401, so **no automatic IMD feed is wired in**, and the web pages are not scraped. What the console does today:
+
+- **IMD tab** in the Weather Forecast card: type in the district forecast from https://mausam.imd.gov.in (Forecast -> District-wise) or the KVK / District Agromet Unit advisory (issued Tuesdays and Fridays): max/min temperature and IMD's rain category for up to 4 days. The whole engine then runs on it and cites "official IMD forecast ... bulletin of <date>".
+- **IMD rainfall categories** (very light 0.1-2.4 mm, light 2.5-15.5, moderate 15.6-64.4, heavy 64.5-115.5, very heavy 115.6-204.4, extremely heavy above that, per 24 h) label the rain in the engine panel. Verify the thresholds on the IMD site.
+- Because IMD gives a category, not mm, irrigation uses the category's **lower** bound (never skip watering on rain that may not come) and the fertiliser-wash-off hold uses the **upper** bound (never fertilise ahead of possibly heavy rain). Rain is spread evenly over each day.
+- API: `POST /api/weather/imd`, `GET /api/imd/rain-classes`.
+
+**To automate it:** email IMD's nodal officer for API access (contact in the IMD API note: https://mausam.imd.gov.in/Forecast/marquee_data/API_doc.pdf), then add an IMD provider in `backend/app/weather.py` using the field names in https://api.imd.gov.in/public/api_reference.html. The rest of the console needs no change.
+
 ## Honest limitations (read before presenting)
 
 - **Crop and nutrient parameters are illustrative** (`backend/app/crops.py`): Kc, refill points, root depth, nutrient bands and split caps are placeholders that must be validated against FAO-56, ANGRAU / ICAR guidance and the Soil Health Card before any field use.
