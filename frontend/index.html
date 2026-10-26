@@ -115,6 +115,18 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
 .decision.good{background:var(--good-bg)}.decision.warn{background:var(--warn-bg)}.decision.bad{background:var(--bad-bg)}.decision.info{background:var(--water-soft)}
 .decision strong{display:block;font-family:var(--f-display);font-size:16px;margin-bottom:2px}
 
+/* weather module */
+.wxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.wxbar select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 8px;color:var(--ink);font-size:13.5px}
+.wxstatus{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.wxstatus.warn{color:var(--warn)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.day{background:var(--soft);border-radius:10px;padding:8px 10px}
+.day .k{font-size:11.5px;color:var(--muted)}
+.day .v{font-family:var(--f-mono);font-size:14px;font-weight:500}
+.day .r{font-family:var(--f-mono);font-size:12.5px;color:var(--water)}
+:disabled{cursor:not-allowed;opacity:.55}
+
 /* phone */
 .phone{background:var(--phone);color:var(--phone-ink);border-radius:30px;padding:14px 12px 16px;max-width:400px;margin:0 auto;width:100%;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
 .phone .bar-top{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;opacity:.75;padding:0 8px 10px}
@@ -227,6 +239,27 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
     <section class="col" aria-labelledby="h-ai">
       <div class="colhead"><span class="step">02</span><h2 id="h-ai">AI engine</h2></div>
 
+      <div class="card" id="wx-card">
+        <h3>Weather Forecast <span class="pill info" id="wx-src">Simulated</span></h3>
+        <p class="sub">72-hour temperature and rain. Switch to Live to sync with a real forecast for the village; the soil sensors stay simulated.</p>
+        <div class="wxbar">
+          <div class="seg" role="group" aria-label="Weather source">
+            <button type="button" data-wx="sim" aria-pressed="true">Simulated</button>
+            <button type="button" data-wx="live" aria-pressed="false">Live</button>
+          </div>
+          <select id="wx-loc" aria-label="Location"><option value="tirupati">Tirupati</option><option value="chittoor">Chittoor</option><option value="madanapalle">Madanapalle</option></select>
+          <select id="wx-prov" aria-label="Forecast provider"><option value="auto">Provider: auto</option><option value="accuweather">AccuWeather</option><option value="open-meteo">Open-Meteo</option></select>
+          <button type="button" class="btn" id="wx-sync" disabled>Sync now</button>
+        </div>
+        <div class="wxstatus" id="wx-status"></div>
+        <svg class="chart" id="wx-chart" viewBox="0 0 640 230" role="img" aria-label="72 hour temperature and rain forecast"></svg>
+        <div class="legend">
+          <span><i style="background:var(--soil)"></i>Temperature (°C)</span>
+          <span><i style="background:var(--water);height:9px;opacity:.55"></i>Rain (mm/h)</span>
+        </div>
+        <div class="days" id="wx-days"></div>
+      </div>
+
       <div class="card">
         <h3>Irrigation Forecaster <span class="pill info">FAO-56 water balance · LSTM planned</span></h3>
         <p class="sub">Predicts soil moisture for the next 72 hours from crop water use and the rain forecast.</p>
@@ -335,6 +368,7 @@ const S = {
   hist:[],         // [{t, v}] true moisture, one per simulated hour
   feed:[], bat:3.98,
   running:true, speed:1, lang:"te",
+  wx:{mode:"sim", live:null, loc:"tirupati", prov:"auto", syncTimer:null, err:null},
   saved:{w:0,u:0}, fbDone:0, fbSkip:0, handled:{},
 };
 let last = null;          // last API response (fresh for current inputs) or null while a request is in flight
@@ -350,16 +384,30 @@ function probeReadings(){
   const vals = S.hist.slice(-5).map(p => ({t:p.t, v:p.v})).concat([{t:S.t, v:S.theta}]);
   return [0,1,2].map(i => ({id:"P" + (i+1), readings: vals.map(p => +((S.fault && i === 1) ? 2.0 + Math.abs(nz(p.t, i)) : p.v + OFF[i] + nz(p.t, i)).toFixed(2))}));
 }
+const isLive = () => S.wx.mode === "live" && S.wx.live;
+const liveSlice = (key) => { const a = S.wx.live[key], o = S.t, out = a.slice(o, o + 72); while (out.length < 72) out.push(key === "temp_c_hourly" ? out[out.length-1] ?? 25 : 0); return out; };
 function rainHourly(){
+  if (isLive()) return liveSlice("rain_mm_hourly");
   const out = new Array(72).fill(0), r = S.rain; if (!r) return out;
   for (let h = 0; h < 72; h++){ const a = S.t + h; if (a >= r.at && a < r.at + r.dur) out[h] = r.mm / r.dur; }
   return out;
+}
+function simTemp(abs){ const hod = clockAt(abs).getHours(), tmin = S.tmax - 9; return tmin + (S.tmax - tmin) * Math.max(0, Math.sin(Math.PI * (hod - 6) / 14)); }
+function weatherSeries(){   // 72 hourly points from now, from the live feed or from the sliders
+  const rain = rainHourly(), temp = isLive() ? liveSlice("temp_c_hourly") : Array.from({length:72}, (_, h) => simTemp(S.t + h));
+  const prob = isLive() && S.wx.live.precip_prob ? liveSlice("precip_prob") : null;
+  return {temp, rain, prob};
+}
+function weatherForRequest(){
+  if (!isLive()) return {start:isoLocal(clockAt(S.t)), tmax:[S.tmax,S.tmax,S.tmax], tmin:[S.tmax-9,S.tmax-9,S.tmax-9], rain_mm_hourly: rainHourly()};
+  const w = weatherSeries(), win = k => w.temp.slice(k*24, k*24 + 24);
+  return {start:isoLocal(clockAt(S.t)), tmax:[0,1,2].map(k => Math.max(...win(k))), tmin:[0,1,2].map(k => Math.min(...win(k))), rain_mm_hourly:w.rain};
 }
 function buildRequest(){
   return {
     field:{crop:S.crop, stage:STAGE_KEYS[stageIdx(S.crop, S.day)], area_acres:S.area, pump_lpm:S.flow * 60, latitude:13.63},
     probes: probeReadings(), npk:{N:S.N, P:S.P, K:S.K},
-    weather:{start:isoLocal(clockAt(S.t)), tmax:[S.tmax,S.tmax,S.tmax], tmin:[S.tmax-9,S.tmax-9,S.tmax-9], rain_mm_hourly: rainHourly()},
+    weather: weatherForRequest(),
   };
 }
 async function refresh(){
@@ -390,7 +438,10 @@ function renderInputs(D){
   set("t", S.tmax, S.tmax.toFixed(1) + " °C");
   const rm = S.rain && S.rain.at + S.rain.dur > S.t ? S.rain.mm : 0, rh = S.rain ? Math.max(1, S.rain.at - S.t) : 24;
   set("r", rm, rm ? rm + " mm" : "None"); set("rh", rh, rm ? (S.rain.at <= S.t ? "Raining now" : rh + " h") : "–");
-  el("in-rh").disabled = !rm; el("in-fault").checked = S.fault;
+  const live = isLive();
+  el("in-rh").disabled = live || !rm; el("in-t").disabled = live; el("in-r").disabled = live;
+  if (live){ el("o-t").textContent = "live"; el("o-r").textContent = "live"; el("o-rh").textContent = "live"; }
+  el("in-fault").checked = S.fault;
   el("stage").textContent = `${c.name_en} · ${STAGE_NAMES[st]} stage · crop coefficient ${c.kc[STAGE_KEYS[st]]} · roots ~${c.root_depth_mm/10} cm`;
   el("in-day").value = String(Math.min(Math.floor(c.season_days/5)*5, Math.round(S.day/5)*5));
 }
@@ -464,7 +515,7 @@ function renderNut(D){
   dec.className = "decision " + cls; dec.innerHTML = html;
 }
 
-const isDay = () => { const hod = (10 + S.t) % 24; return hod >= 7 && hod < 18; };
+const isDay = () => { const hod = clockAt(S.t).getHours(); return hod >= 7 && hod < 18; };
 function renderHealth(D){
   const sh = D.decision.sensor_health, probes = probeReadings();
   el("health").innerHTML = probes.map(p => { const f = sensorOf(D, p.id), v = p.readings[p.readings.length-1];
@@ -502,8 +553,49 @@ function renderImpact(){
 const renderFeed = () => { el("feed").textContent = S.feed.slice(-40).reverse().join("\n"); };
 const renderClock = () => { el("clock").textContent = clockAt(S.t).toLocaleString("en-IN", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); };
 
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function renderWeather(){
+  const w = weatherSeries(), svg = el("wx-chart"), W = 640, H = 230, L = 38, R = 40, T = 14, B = 34, live = isLive();
+  const tmin = Math.floor(Math.min(...w.temp) - 1), tmax = Math.ceil(Math.max(...w.temp) + 1), rmax = Math.max(4, Math.ceil(Math.max(...w.rain)));
+  const X = h => L + h / 72 * (W - L - R), YT = v => T + (1 - (v - tmin) / (tmax - tmin)) * (H - T - B), YR = v => (H - B) - v / rmax * (H - T - B) * 0.55;
+  const mono = `font-family="IBM Plex Mono, monospace"`;
+  let g = "";
+  for (let v = Math.ceil(tmin/2)*2; v <= tmax; v += 2) g += `<line x1="${L}" x2="${W-R}" y1="${YT(v)}" y2="${YT(v)}" stroke="var(--line)"/><text x="${L-6}" y="${YT(v)+4}" text-anchor="end" font-size="11" fill="var(--soil)" ${mono}>${v}°</text>`;
+  for (let v = 0; v <= rmax; v += Math.max(1, Math.round(rmax/3))) g += `<text x="${W-R+6}" y="${YR(v)+4}" font-size="11" fill="var(--water)" ${mono}>${v}</text>`;
+  g += `<text x="${W-R+6}" y="${T+2}" font-size="10.5" fill="var(--water)">mm/h</text>`;
+  // midnight lines + day labels
+  for (let h = 0; h <= 72; h++){ const d = clockAt(S.t + h); if (d.getHours() === 0 && h > 0) g += `<line x1="${X(h)}" x2="${X(h)}" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/><text x="${X(h)+4}" y="${H-B+14}" font-size="11" fill="var(--muted)">${WD[d.getDay()]} ${d.getDate()}</text>`; }
+  for (let h = 0; h <= 72; h += 12){ const d = clockAt(S.t + h); g += `<text x="${X(h)}" y="${H-6}" text-anchor="${h===72?"end":h===0?"start":"middle"}" font-size="11" fill="var(--muted)" ${mono}>${h===0?"now":pad(d.getHours())+":00"}</text>`; }
+  const bw = Math.max(2, (W-L-R)/72 - 1);
+  w.rain.forEach((r, h) => { if (r > 0){ const y = YR(r); g += `<rect x="${X(h)}" y="${y}" width="${bw}" height="${H-B-y}" fill="var(--water)" opacity=".5"/>`; } });
+  g += `<path d="${w.temp.map((v,h) => (h?"L":"M")+X(h).toFixed(1)+","+YT(v).toFixed(1)).join("")}" fill="none" stroke="var(--soil)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g += `<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const hi = w.temp.indexOf(Math.max(...w.temp)); g += `<circle cx="${X(hi)}" cy="${YT(w.temp[hi])}" r="4" fill="var(--soil)"/><text x="${X(hi)}" y="${YT(w.temp[hi])-8}" text-anchor="middle" font-size="11" fill="var(--soil)" font-weight="600">${w.temp[hi].toFixed(0)}°</text>`;
+  // hover titles, one invisible column per hour
+  w.temp.forEach((v, h) => { const d = clockAt(S.t + h); g += `<rect x="${X(h)-0.5}" y="${T}" width="${bw+1}" height="${H-T-B}" fill="transparent"><title>${WD[d.getDay()]} ${pad(d.getHours())}:00 · ${v.toFixed(1)} °C · ${w.rain[h].toFixed(1)} mm${w.prob ? " · " + Math.round(w.prob[h]) + "% chance" : ""}</title></rect>`; });
+  svg.innerHTML = g;
+
+  // day tiles (calendar days within the 72 h window)
+  const days = {};
+  w.temp.forEach((v, h) => { const d = clockAt(S.t + h), k = d.toDateString(); (days[k] = days[k] || {d, t:[], r:0, p:0}); days[k].t.push(v); days[k].r += w.rain[h]; if (w.prob) days[k].p = Math.max(days[k].p, w.prob[h]); });
+  el("wx-days").innerHTML = Object.values(days).slice(0, 3).map((x, i) => `<div class="day"><div class="k">${i === 0 ? "Today (rest)" : WD[x.d.getDay()] + " " + x.d.getDate()}</div><div class="v">${Math.round(Math.max(...x.t))}° / ${Math.round(Math.min(...x.t))}°</div><div class="r">${x.r.toFixed(1)} mm${w.prob ? " · " + Math.round(x.p) + "%" : ""}</div></div>`).join("");
+
+  const L2 = S.wx.live, src = el("wx-src"), st = el("wx-status");
+  src.className = "pill " + (live ? "good" : "info"); src.textContent = live ? L2.source + " · live" : "Simulated";
+  const t = x => new Date(x).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
+  if (live){
+    st.className = "wxstatus" + (L2.warning ? " warn" : "");
+    st.textContent = `${L2.location} · synced ${t(L2.fetched_at)} · forecast from ${t(L2.start)}` + (L2.approximate_after_hours ? ` · hours after +${L2.approximate_after_hours} h are estimated from daily totals` : "") + (L2.warning ? ` · ${L2.warning}` : "") + " · Re-syncs every 15 min.";
+  } else {
+    st.className = "wxstatus" + (S.wx.err ? " warn" : "");
+    st.textContent = S.wx.err ? S.wx.err : "Simulated weather from the temperature and rain sliders.";
+  }
+  el("wx-sync").disabled = !live; el("wx-loc").disabled = false;
+  document.querySelectorAll("[data-wx]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wx === (live ? "live" : "sim"))));
+}
+
 function render(D){
-  renderClock(); renderInputs(D); renderChart(D); renderDecisionWater(D); renderNut(D); renderHealth(D); renderPhone(D); renderImpact(); renderFeed();
+  renderWeather(); renderClock(); renderInputs(D); renderChart(D); renderDecisionWater(D); renderNut(D); renderHealth(D); renderPhone(D); renderImpact(); renderFeed();
   el("bat").textContent = `Battery ${S.bat.toFixed(2)} V`;
 }
 
@@ -513,7 +605,7 @@ function packet(){
   return JSON.stringify({node:"KM-01", ts:`${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
     m:ps.map(p => p.readings[p.readings.length-1]), n:Math.round(S.N), p:Math.round(S.P), k:Math.round(S.K), bat:+S.bat.toFixed(2), rssi:-90 - Math.round(Math.abs(nz(S.t, 5)) * 20)});
 }
-function rainAt(h){ const r = S.rain; return r && h >= r.at && h < r.at + r.dur ? r.mm / r.dur : 0; }
+function rainAt(h){ if (isLive()) return S.wx.live.rain_mm_hourly[h] || 0; const r = S.rain; return r && h >= r.at && h < r.at + r.dur ? r.mm / r.dur : 0; }
 function tick(){
   if (!last) return;                      // wait for a fresh engine response for the current inputs
   const traj = last.decision.irrigation.trajectory;
@@ -523,13 +615,14 @@ function tick(){
   S.N = Math.max(100, S.N - 0.4 - rainAt(S.t) * 0.4); S.P = Math.max(2, S.P - 0.03); S.K = Math.max(40, S.K - 0.12);
   S.bat = Math.max(3.3, Math.min(4.15, S.bat + (isDay() ? 0.012 : -0.006)));
   if (S.t % 24 === 0) S.day = Math.min(CROPS[S.crop].season_days, S.day + 1);
+  if (isLive() && S.t >= 24) { syncLive(); return; }   // forecast window used up: pull a fresh one
   if (S.rain && S.t >= S.rain.at + S.rain.dur) S.rain = null;
   S.hist = S.hist.filter(p => p.t >= S.t - 30);
   S.feed.push(packet()); refresh();
 }
 function seedHistory(){   // plausible past 24 h: drying fastest in daylight
   let th = S.theta; const back = [];
-  for (let i = 0; i < 24; i++){ const hod = (((10 + S.t - i) % 24) + 24) % 24; th += 0.05 + 0.5 * Math.max(0, Math.sin(Math.PI * (hod - 6) / 12)) * 0.5; back.push({t:S.t - i - 1, v:Math.min(46, th)}); }
+  for (let i = 0; i < 24; i++){ const hod = clockAt(S.t - i).getHours(); th += 0.05 + 0.5 * Math.max(0, Math.sin(Math.PI * (hod - 6) / 12)) * 0.5; back.push({t:S.t - i - 1, v:Math.min(46, th)}); }
   S.hist = back.reverse(); S.feed = [packet()];
 }
 let timer = null;
@@ -562,6 +655,29 @@ let toastT; function toast(t){ el("toast").textContent = t; clearTimeout(toastT)
 const post = (path, body) => fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}).catch(() => {});
 
 function fillDays(){ const c = CROPS[S.crop]; el("in-day").innerHTML = Array.from({length:Math.floor(c.season_days/5)+1}, (_, i) => i*5).map(d => `<option value="${d}">Day ${d} · ${STAGE_NAMES[stageIdx(S.crop,d)]}</option>`).join(""); }
+
+async function syncLive(){
+  const w = S.wx; el("wx-sync").disabled = true; el("wx-status").textContent = "Syncing live forecast...";
+  try {
+    const r = await fetch(`/api/weather/live?location=${w.loc}&provider=${w.prov}`);
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+    w.live = await r.json(); w.mode = "live"; w.err = null;
+    S.startDate = new Date(w.live.start); S.t = 0; S.hist = []; seedHistory();
+    S.running = false; el("play").textContent = "Play"; el("play").setAttribute("aria-pressed", "false"); schedule();
+    clearInterval(w.syncTimer); w.syncTimer = setInterval(syncLive, 15 * 60e3);
+  } catch (e) {
+    if (!w.live) { w.mode = "sim"; w.err = "Live forecast unavailable (" + e.message + "). Staying on simulated weather."; }
+    else w.err = "Re-sync failed (" + e.message + "); keeping the last forecast.";
+    toast(w.err);
+  }
+  refresh();
+}
+function useSimulated(){
+  const w = S.wx; w.mode = "sim"; w.live = null; w.err = null; clearInterval(w.syncTimer);
+  S.startDate = new Date(); S.startDate.setHours(10, 0, 0, 0); S.t = 0; S.hist = [];
+  S.running = true; el("play").textContent = "Pause"; el("play").setAttribute("aria-pressed", "true"); schedule();
+  applyScenario(activeScen);
+}
 
 function onMessageClick(e){
   const b = e.target.closest("button"); if (!b || !last) return;
@@ -623,6 +739,10 @@ async function init(){
   document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => { S.speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); schedule(); }));
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (last) render(last); }));
   el("msgs").addEventListener("click", onMessageClick);
+  document.querySelectorAll("[data-wx]").forEach(b => b.addEventListener("click", () => { if (b.dataset.wx === "live") syncLive(); else useSimulated(); }));
+  el("wx-loc").addEventListener("change", e => { S.wx.loc = e.target.value; if (S.wx.mode === "live") syncLive(); });
+  el("wx-prov").addEventListener("change", e => { S.wx.prov = e.target.value; if (S.wx.mode === "live") syncLive(); });
+  el("wx-sync").addEventListener("click", syncLive);
   document.querySelectorAll("[data-theme-pick]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
   let saved = "auto"; try { saved = localStorage.getItem("km-theme") || "auto"; } catch (e) {}
   setTheme(saved);

@@ -21,6 +21,15 @@ cd backend
 Open http://localhost:8000 - the **Field Console**: field inputs (sliders, simulated probes) -> AI engine (72 h forecast, nutrient advisor, sensor health) -> what the farmer gets (Telugu/English phone view and SMS). The simulated clock advances 1 hour every 2 s; pick one of the 7 scenarios, drag any slider, switch English / తెలుగు, press Listen (browser speech), Done / Skip (logged to `data/feedback.jsonl`). Every slider change is sent to `POST /api/advice`, so the browser holds no decision logic.
 API docs: http://localhost:8000/docs
 
+**AccuWeather (optional).** accuweather.com web pages cannot be scraped (their terms forbid it), so the console uses their official API. Get a key at https://developer.accuweather.com, then start the server with it:
+
+```bash
+export ACCUWEATHER_API_KEY="your-key"
+cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
+```
+
+Choose *Provider: AccuWeather* in the Weather Forecast card. The AccuWeather code path follows the published API docs and is unit-tested against sample payloads, but has **not been run against a live key**. The free tier gives 12 hourly + 5 daily forecasts, so hours after +12 h are estimated from daily rain totals (the console says so). Without a key, or if AccuWeather fails, it falls back to Open-Meteo and shows a warning. Check current API terms and quotas on their site.
+
 Tests:
 
 ```bash
@@ -35,12 +44,12 @@ cd backend && ../.venv/bin/python -m pytest -q
 | Nutrient advisor | `engine.py` | Compares N/P/K (kg/ha, Soil Health Card style) with the crop-stage band. Urea / DAP / MOP dose, capped per application. Holds fertiliser if >= 15 mm rain due within 48 h. |
 | Sensor health monitor | `engine.py` | Range, stuck-reading and cross-probe outlier checks. Faulty probe excluded; farmer gets a "check sensor" alert. If no probe is trustworthy, no advice is issued. |
 | Telugu / English messages | `backend/app/messages.py` | Action + reason, SMS text with segment count (Telugu = 70 chars/SMS). |
-| Weather | `backend/app/weather.py` | Optional live 72 h forecast from Open-Meteo (no key). |
+| Weather forecast | `backend/app/weather.py` | Live 96 h hourly forecast + daily summary for Tirupati / Chittoor / Madanapalle. **Open-Meteo** by default (free, no key); **AccuWeather** official API when `ACCUWEATHER_API_KEY` is set. Console has a Simulated / Live switch, a temperature + rain graph, and re-syncs every 15 min. |
 | Field Console UI | `frontend/index.html` | Three-column console: inputs, AI engine, farmer phone/SMS; impact tracker and simulated LoRa data feed. |
 
 Scenarios: Normal, Dry spell, Rain coming, Low N, Low N + heavy rain, Faulty sensor, Critical dry.
 
-API: `GET /api/crops`, `GET /api/scenarios` and `/api/scenarios/{id}` (fixtures used by the tests), `POST /api/advice`, `GET /api/weather/live`, `POST /api/feedback`, `GET /api/impact`.
+API: `GET /api/crops`, `GET /api/scenarios` and `/api/scenarios/{id}` (fixtures used by the tests), `POST /api/advice`, `GET /api/weather/live` and `/api/weather/locations`, `POST /api/feedback`, `GET /api/impact`.
 
 ## Honest limitations (read before presenting)
 

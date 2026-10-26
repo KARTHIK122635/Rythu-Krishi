@@ -15,7 +15,7 @@ from . import scenarios
 from .crops import CROPS, STAGES
 from .engine import decide
 from .messages import build_advice
-from .weather import fetch_forecast
+from .weather import LOCATIONS, accuweather_configured, fetch_forecast
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
@@ -111,12 +111,22 @@ def advice(req: AdviceRequest):
 
 
 @app.get("/api/weather/live")
-def live_weather(lat: float = 13.6288, lon: float = 79.4192):
+def live_weather(location: str = "tirupati", provider: str = "auto"):
+    """Real-time 72-96 h forecast. provider: auto | accuweather | open-meteo (see app/weather.py)."""
+    if location not in LOCATIONS:
+        raise HTTPException(422, f"location must be one of {list(LOCATIONS)}")
+    if provider not in ("auto", "accuweather", "open-meteo"):
+        raise HTTPException(422, "provider must be auto, accuweather or open-meteo")
     try:
-        w = fetch_forecast(lat, lon)
+        return fetch_forecast(location, provider)
     except Exception as e:  # network down at the demo venue is likely; fail clearly
         raise HTTPException(503, f"weather service unreachable: {e}")
-    return {**w, "start": w["start"].isoformat()}
+
+
+@app.get("/api/weather/locations")
+def weather_locations():
+    return {"locations": [{"id": k, **v} for k, v in LOCATIONS.items()],
+            "accuweather_configured": accuweather_configured()}
 
 
 @app.post("/api/feedback")
