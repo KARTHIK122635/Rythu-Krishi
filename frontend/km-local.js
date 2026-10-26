@@ -217,8 +217,13 @@ function textFor(code, d) {
   if (code === "irrigate_now" || code === "irrigate_evening") {
     const m = irr.pump_minutes, l = irr.litres.toLocaleString("en-US");
     if (code === "irrigate_now") {
-      en = {title: "Irrigate now", text: `Irrigate now. Run the pump for ${m} minutes (${l} litres).`, why: "Soil moisture is very low and no useful rain is due." + mw.en};
-      te = {title: "ఇప్పుడే నీరు పెట్టండి", text: `ఇప్పుడే నీరు పెట్టండి. పంపు ${m} నిమిషాలు నడపండి (${l} లీటర్లు).`, why: "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు." + mw.te};
+      const hh = irr.hours_to_refill;
+      let whyEn, whyTe;
+      if (irr.moisture_now <= irr.critical_point) { whyEn = "Soil moisture is very low and no useful rain is due."; whyTe = "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు."; }
+      else if (!hh) { whyEn = "Soil moisture is already below the safe level and no useful rain is due."; whyTe = "నేలలో తేమ సురక్షిత స్థాయి కంటే తగ్గింది, వర్షం రాదు."; }
+      else { whyEn = `Soil moisture will drop below the safe level in about ${hh} hours, before the evening, and no useful rain is due.`; whyTe = `సుమారు ${hh} గంటల్లో నేలలో తేమ తగ్గిపోతుంది, సాయంత్రం వరకు ఆగలేము, వర్షం రాదు.`; }
+      en = {title: "Irrigate now", text: `Irrigate now. Run the pump for ${m} minutes (${l} litres).`, why: whyEn + mw.en};
+      te = {title: "ఇప్పుడే నీరు పెట్టండి", text: `ఇప్పుడే నీరు పెట్టండి. పంపు ${m} నిమిషాలు నడపండి (${l} లీటర్లు).`, why: whyTe + mw.te};
     } else {
       const off = irr.start_day_offset, t = clockIso(irr.start_time), h = irr.hours_to_refill;
       en = {title: `Irrigate ${DAY_EN[off]}`, text: `Irrigate ${DAY_EN[off]} at ${t}. Run the pump for ${m} minutes (${l} litres).`, why: `Soil moisture will drop below the safe level in about ${h} hours and no useful rain is due.` + mw.en};

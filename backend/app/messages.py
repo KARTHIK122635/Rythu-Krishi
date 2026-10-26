@@ -59,12 +59,22 @@ def _text(code: str, decision: dict) -> Dict[str, Dict[str, str]]:
     if code in ("irrigate_now", "irrigate_evening"):
         m, l = irr["pump_minutes"], f'{irr["litres"]:,}'
         if code == "irrigate_now":
+            h = irr["hours_to_refill"]
+            if irr["moisture_now"] <= irr["critical_point"]:
+                why_en, why_te = ("Soil moisture is very low and no useful rain is due.",
+                                  "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు.")
+            elif not h:
+                why_en, why_te = ("Soil moisture is already below the safe level and no useful rain is due.",
+                                  "నేలలో తేమ సురక్షిత స్థాయి కంటే తగ్గింది, వర్షం రాదు.")
+            else:   # crossing soon, and no 18:00 slot fits before it
+                why_en, why_te = (f"Soil moisture will drop below the safe level in about {h} hours, before the evening, and no useful rain is due.",
+                                  f"సుమారు {h} గంటల్లో నేలలో తేమ తగ్గిపోతుంది, సాయంత్రం వరకు ఆగలేము, వర్షం రాదు.")
             en = {"title": "Irrigate now",
                   "text": f"Irrigate now. Run the pump for {m} minutes ({l} litres).",
-                  "why": "Soil moisture is very low and no useful rain is due." + mw["en"]}
+                  "why": why_en + mw["en"]}
             te = {"title": "ఇప్పుడే నీరు పెట్టండి",
                   "text": f"ఇప్పుడే నీరు పెట్టండి. పంపు {m} నిమిషాలు నడపండి ({l} లీటర్లు).",
-                  "why": "నేలలో తేమ బాగా తగ్గింది, వర్షం రాదు." + mw["te"]}
+                  "why": why_te + mw["te"]}
         else:
             off = irr["start_day_offset"]
             t = _clock(irr["start_time"])

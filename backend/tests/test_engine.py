@@ -219,3 +219,15 @@ def test_engine_follows_the_live_forecast():
     assert dry == "irrigate_evening" and wet["advice"]["code"] == "wait_rain"
     ref = wet["decision"]["weather_ref"]
     assert ref["rain_24h_mm"] == 20.0 and ref["peak_rain_in_h"] == 6
+
+
+def test_irrigate_now_reason_matches_how_dry_the_soil_is():
+    crit = client.get("/api/scenarios/critical_dry").json()["advice"]["messages"][0]
+    assert crit["code"] == "irrigate_now" and "very low" in crit["en"]["why"]
+    # a mildly dry soil that cannot wait for the 18:00 slot must not be described as "very low"
+    sc = client.get("/api/scenarios/dry_spell").json()["scenario"]
+    w = {**sc["weather"], "start": sc["weather"]["start"][:11] + "19:00:00"}
+    body = {"field": {"crop": "paddy", "stage": "development", "area_acres": 1, "pump_lpm": 600},
+            "probes": sc["probes"], "npk": sc["npk"], "weather": w}
+    msg = client.post("/api/advice", json=body).json()["advice"]["messages"][0]
+    assert msg["code"] == "irrigate_now" and "very low" not in msg["en"]["why"]
