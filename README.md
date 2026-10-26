@@ -30,6 +30,18 @@ cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
 
 In Live mode every water and fertiliser message cites the forecast it used (source, location, sync time, rain in 24/48 h, high temperature), in English and Telugu, and the AI engine panels show the same inputs with a link to the source. Choose *Provider: AccuWeather* in the Weather Forecast card. The AccuWeather code path follows the published API docs and is unit-tested against sample payloads, but has **not been run against a live key**. The free tier gives 12 hourly + 5 daily forecasts, so hours after +12 h are estimated from daily rain totals (the console says so). Without a key, or if AccuWeather fails, it falls back to Open-Meteo and shows a warning. Check current API terms and quotas on their site.
 
+**Single-file version (no server needed):** `dist/kisan-mitra-console.html` is the whole console plus an in-browser JavaScript port of the engine. Double-click it, or send it to anyone; only the optional Live forecast needs internet (AccuWeather needs the Python server and a key, so the file falls back to Open-Meteo). Rebuild it after any change to the engine or UI:
+
+```bash
+.venv/bin/python tools/build_standalone.py
+```
+
+The JS port (`frontend/km-local.js`) must match the Python engine, which stays the source of truth. Check with the parity test (randomised requests through both engines, outputs compared exactly):
+
+```bash
+.venv/bin/python tools/gen_parity_cases.py /tmp/cases.json && node tools/parity_test.mjs /tmp/cases.json
+```
+
 Tests:
 
 ```bash
