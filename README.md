@@ -1,6 +1,6 @@
 # Kisan Mitra - AI-Powered Soil & Water Intelligence for Small Farmers
 
-Team **KriSNaY** (Kavya Chevuru, Nidiginthi Yeshwanth, Jasthi Naveen, Karthik, Jayanth) - Apollo University, Chittoor / Tirupati, Andhra Pradesh.
+Team **KriSNaY** (Kavya Chevuru, Nidiginthi Yeshwanth, Jasthi Naveen, Karthik, R. Sriroop Reddy) - Apollo University, Chittoor / Tirupati, Andhra Pradesh.
 SDGs 2, 6, 12, 13, 15 (plus 7, 1/10).
 
 An advisor that **reads** field and weather data, **decides** what to do about water and fertiliser, and **tells** the farmer one clear action in Telugu (voice, SMS or app), always with the reason and Done/Skip feedback.
