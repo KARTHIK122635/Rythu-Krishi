@@ -121,7 +121,7 @@ body:hover .toolbar{opacity:1}
 .cover img,.closing img{width:760px;height:100%;object-fit:cover}
 .cover h1,.closing h1{margin:0;font-size:150px;line-height:1;font-weight:800;letter-spacing:-3px;color:var(--brand-d)}
 .cover .lead{font-size:46px;line-height:1.25;margin:0;color:var(--ink)}
-.team{display:flex;flex-wrap:wrap;gap:10px}.team span{background:var(--soft);border-radius:999px;padding:6px 20px;font-size:26px;font-weight:600;color:var(--brand-d)}
+.team{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.team span{background:var(--soft);border-radius:999px;padding:5px 22px;font-size:26px;font-weight:600;color:var(--brand-d)}
 .sdg{border-radius:20px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;gap:6px;border:0}
 .sdg b{font-size:30px}.sdg span{font-size:24px;opacity:.95}.sdg p{font-size:26px;line-height:1.35;margin:0}
 .stepcard{display:flex;gap:18px;align-items:flex-start}
