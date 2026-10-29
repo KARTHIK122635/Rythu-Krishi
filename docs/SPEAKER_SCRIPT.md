@@ -10,7 +10,7 @@ Team KriSNaY, Apollo University. About 7 to 8 minutes for the 8 slides, plus 2 t
 
 ## Slide 1: Cover (20 s)
 
-**Say:** "Good morning. We are Team KriSNaY from Apollo University: Kavya, Yeswanth, Naveen, Karthik and Sriroop. Our project is Kisan Mitra, an AI advisor for soil and water, for small farmers in Chittoor and Tirupati."
+**Say:** "Good morning. We are Team KriSNaY from Apollo University: Kavya, Yeswanth, Anandha, Naveen and Sriroop. Our project is Kisan Mitra, an AI advisor for soil and water, for small farmers in Chittoor and Tirupati."
 
 **Do:** nothing. Wait for the audience, then press right arrow.
 
