@@ -94,7 +94,7 @@
       </div>
       <div class="card soft row" style="align-items:center;gap:40px;padding:14px 28px">
         <div style="width:600px"><div class="ctl" style="padding:0"><label for="r7">Rain due in 5 hours (right chart)</label><output id="r7v"></output><input type="range" id="r7" min="0" max="40" step="1" value="24"></div></div>
-        <p style="font-size:25px;line-height:1.35;flex:1"><b>How it advises:</b> crop water use (FAO-56) + 72-h rain forecast. Irrigate only if moisture will cross the refill point within 24 h and no useful rain (8 mm or more) is due.</p>
+        <p style="font-size:25px;line-height:1.35;flex:1"><b>How it advises:</b> crop water use (FAO-56) + 72-h rain forecast. Irrigate only if moisture will cross the refill point within 24 h and no useful rain (8 mm or more) is due.<br><span class="fm">Litres = (target − moisture) ÷ 100 × root depth (mm) ÷ 0.75 × acres × 4,046.86, with target = field capacity − 2 · Pump minutes = litres ÷ pump L/min</span></p>
       </div>
     </div>
     <div class="panel" id="p5-nut" style="flex:1;min-height:0;display:none;flex-direction:row;gap:24px">
@@ -104,7 +104,7 @@
         <div class="ctl"><label for="r8">Rain due in the next 48 h</label><output id="r8v"></output><input type="range" id="r8" min="0" max="60" step="1"></div>
         <div class="dec info" id="dec8n"></div>
       </div>
-      <div class="card soft col grow"><div class="label">Why it matters</div><ul style="margin-top:6px"><li>Fertiliser before heavy rain washes nitrogen into streams. Kisan Mitra waits.</li><li>Doses are capped at ICAR split limits, so it never over-applies.</li><li>The wait rule triggers at 15 mm of rain in 48 h.</li></ul></div>
+      <div class="card soft col grow"><div class="label">Why it matters</div><ul style="margin-top:6px"><li>Fertiliser before heavy rain washes nitrogen into streams. Kisan Mitra waits.</li><li>Doses are capped at ICAR split limits, so it never over-applies.</li><li>The wait rule triggers at 15 mm of rain in 48 h.</li></ul><p class="fm" style="margin:8px 0 0">Dose (kg/ha) = min(band middle − reading, cap) ÷ 0.46 for urea · cap N 40 kg/ha · × 0.4047 gives kg per acre</p></div>
     </div>
     <div class="panel" id="p5-sen" style="flex:1;min-height:0;display:none;flex-direction:row;gap:24px">
       <div class="card col grow" style="gap:10px;flex:1.3"><h3 style="margin:0">Faulty probe → flagged and excluded</h3>
@@ -125,10 +125,10 @@
       <div class="sdgmap"><img src="__IMG_SDG__" alt="Climate-smart agriculture linked to seven UN Sustainable Development Goals: 1 and 10, 2, 6, 7, 12, 13 and 15"><div id="sdgChips"></div></div>
       <div class="col" style="flex:1;min-width:0;gap:10px">
         <div class="kg">
-          <div class="kpi"><div class="v" id="k12w">–</div><div class="k">water saved</div></div>
-          <div class="kpi"><div class="v" id="k12u">–</div><div class="k">urea avoided</div></div>
-          <div class="kpi"><div class="v" id="k12e">–</div><div class="k">pumping energy saved</div></div>
-          <div class="kpi"><div class="v" id="k12c">–</div><div class="k">CO₂e avoided</div></div>
+          <div class="kpi"><div class="v" id="k12w">–</div><div class="k">water saved</div><div class="fm" id="f12w"></div></div>
+          <div class="kpi"><div class="v" id="k12u">–</div><div class="k">urea avoided</div><div class="fm" id="f12u"></div></div>
+          <div class="kpi"><div class="v" id="k12e">–</div><div class="k">pumping energy saved</div><div class="fm" id="f12e"></div></div>
+          <div class="kpi"><div class="v" id="k12c">–</div><div class="k">CO₂e avoided</div><div class="fm" id="f12c"></div></div>
         </div>
         <div class="card" style="padding:10px 20px 12px;gap:0"><div class="label" style="font-size:20px">Assumptions (paddy, one acre)</div>
           <div class="ag">
@@ -142,7 +142,7 @@
           <p class="hint" style="font-size:19px;margin:4px 0 0">Illustrative estimate. The pilot will replace these with measurements.</p>
         </div>
         <div class="card brand" style="padding:10px 20px"><div class="ctl" style="padding:0"><label for="farms12" style="color:#fff;font-size:23px">At scale: farms</label><output id="farms12v" style="color:#fff;font-size:23px"></output><input type="range" id="farms12" min="10" max="5000" step="10" value="1000" style="accent-color:#E9B04F"></div>
-          <p style="font-size:24px;margin-top:2px;line-height:1.25" id="scale12"></p></div>
+          <p style="font-size:24px;margin-top:2px;line-height:1.25" id="scale12"></p><div class="fm" id="f12s" style="color:#E3E6FA"></div></div>
         <div class="detail" id="sdgDetail" style="flex:1;min-height:0;padding:10px 22px;font-size:27px;line-height:1.3;overflow:hidden;display:flex;flex-direction:column;justify-content:center"><div><b>Seven UN Sustainable Development Goals.</b> Tap a goal circle in the picture to see what it means for Kisan Mitra and how we would measure it.</div></div>
       </div>
     </div>

@@ -149,5 +149,6 @@ body:hover .toolbar{opacity:1}
 .itm:hover{background:var(--soft)}.itm[aria-pressed="true"]{background:var(--soft);box-shadow:0 0 0 2px var(--brand) inset;font-weight:600}
 .probes{grid-template-columns:repeat(3,minmax(0,1fr))}.probe{padding:10px 6px}.probe b{font-size:34px}
 
+.fm{font:600 17px/1.25 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:-.2px}
 .kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kg .kpi{padding:8px 18px}.kg .kpi .v{font-size:40px}.kg .kpi .k{font-size:21px}
 .ag{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.ag .ctl{padding:3px 0}.ag .ctl label,.ag .ctl output{font-size:21px}.ag .ctl input[type=range]{height:22px}

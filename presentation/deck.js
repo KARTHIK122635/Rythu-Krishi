@@ -256,6 +256,12 @@ function impact() {
   Object.assign(IMP, {L, urea, kwh, co2});
   $("#w12v").textContent = Math.round(pct * 100) + "%"; $("#mm12v").textContent = mm + " mm"; $("#lift12v").textContent = lift + " m"; $("#eff12v").textContent = Math.round(eff * 100) + "%"; $("#urea12v").textContent = urea + " kg"; $("#farms12v").textContent = fmt(farms);
   $("#k12w").textContent = "~" + fmtL(L).replace(" litres", " L"); $("#k12u").textContent = "~" + urea + " kg"; $("#k12e").textContent = "~" + fmt(Math.round(kwh / 10) * 10) + " kWh"; $("#k12c").textContent = "~" + (co2 / 1000).toFixed(1) + " t";
+  const ACREF = ACRE.toLocaleString("en-US", {minimumFractionDigits: 2});
+  $("#f12w").textContent = `${fmt(mm)} mm × ${ACREF} × ${Math.round(pct * 100)}%`;
+  $("#f12u").textContent = "your assumption, kg per acre";
+  $("#f12e").textContent = `${fmtL(L).replace(" litres", " L")} × 9.81 × ${lift} m ÷ ${Math.round(eff * 100)}% ÷ 3.6 million`;
+  $("#f12c").textContent = `${fmt(Math.round(kwh))} kWh × 0.71 + ${urea} kg × 4.16`;
+  $("#f12s").textContent = `per-acre result × ${fmt(farms)} farms`;
   $("#scale12").innerHTML = `<b>~${fmtL(L * farms).replace(" litres", " L")}</b> of water and <b>~${fmt(co2 * farms / 1000)} t CO₂e</b> saved every season`;
   stages();
 }
