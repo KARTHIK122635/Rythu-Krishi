@@ -39,7 +39,7 @@ button{cursor:pointer}
 .seg button{border:0;background:transparent;padding:8px 20px;font-size:26px;font-weight:700;color:var(--brand-d)}
 .seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
-.sdgmap{position:relative;align-self:flex-start;aspect-ratio:1374/1145;max-height:100%;border-radius:22px;overflow:hidden;border:2px solid var(--line)}
+.sdgmap{position:relative;flex:none;height:100%;aspect-ratio:1300/1105;border-radius:22px;overflow:hidden;border:2px solid var(--line)}
 .sdgmap img{display:block;width:100%;height:100%;object-fit:cover}
 #sdgChips{position:absolute;inset:0}
 .sdgh{position:absolute;border-radius:50%;background:transparent;border:0;padding:0;transform:translate(-50%,-50%);cursor:pointer}
@@ -148,3 +148,6 @@ body:hover .toolbar{opacity:1}
 .itm{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:5px 8px;font-size:24px;line-height:1.25;color:var(--ink)}
 .itm:hover{background:var(--soft)}.itm[aria-pressed="true"]{background:var(--soft);box-shadow:0 0 0 2px var(--brand) inset;font-weight:600}
 .probes{grid-template-columns:repeat(3,minmax(0,1fr))}.probe{padding:10px 6px}.probe b{font-size:34px}
+
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kg .kpi{padding:8px 18px}.kg .kpi .v{font-size:40px}.kg .kpi .k{font-size:21px}
+.ag{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.ag .ctl{padding:3px 0}.ag .ctl label,.ag .ctl output{font-size:21px}.ag .ctl input[type=range]{height:22px}

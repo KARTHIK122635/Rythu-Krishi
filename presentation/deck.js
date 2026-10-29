@@ -270,9 +270,9 @@ const SDG = [
   ["SDG 7", "Clean Energy", "Every sensor node runs off-grid on solar power.", "Share of nodes on solar; grid kWh avoided.", "#FCC30B"],
   ["SDG 1 & 10", "Fair Access", "Lower input costs and Telugu voice/SMS advice for those usually left out.", "Input cost per acre; share of farmers reached by SMS or voice.", "#E5243B"],
 ];
-const SDG_POS = [[685, 155, 155], [1030, 245, 160], [1162, 592, 158], [995, 937, 160], [377, 937, 158], [203, 590, 157], [342, 248, 160]];   // circle centre and radius in the 1374 x 1145 picture, same order as SDG
-$("#sdgChips").innerHTML = SDG.map((s, i) => { const [x, y, r] = SDG_POS[i]; return `<button class="sdgh" data-sdg="${i}" aria-pressed="false" aria-label="${s[0]} ${s[1]}" style="left:${x / 13.74}%;top:${y / 11.45}%;width:${r * 2 / 13.74}%;height:${r * 2 / 11.45}%"></button>`; }).join("");
-$("#sdgChips").onclick = e => { const b = e.target.closest("[data-sdg]"); if (!b) return; $$("[data-sdg]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); const s = SDG[+b.dataset.sdg]; $("#sdgDetail").innerHTML = `<b>${s[0]} · ${s[1]}:</b> ${s[2]} <b>How we would measure it:</b> ${s[3]}`; };
+const SDG_POS = [[650, 155, 155], [995, 245, 160], [1127, 592, 158], [960, 937, 160], [342, 937, 158], [168, 590, 157], [307, 248, 160]];   // circle centre and radius in the 1300 x 1105 picture, same order as SDG
+$("#sdgChips").innerHTML = SDG.map((s, i) => { const [x, y, r] = SDG_POS[i]; return `<button class="sdgh" data-sdg="${i}" aria-pressed="false" aria-label="${s[0]} ${s[1]}" style="left:${x / 13}%;top:${y / 11.05}%;width:${r * 2 / 13}%;height:${r * 2 / 11.05}%"></button>`; }).join("");
+$("#sdgChips").onclick = e => { const b = e.target.closest("[data-sdg]"); if (!b) return; $$("[data-sdg]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); const s = SDG[+b.dataset.sdg]; $("#sdgDetail").innerHTML = `<div><b>${s[0]} · ${s[1]}:</b> ${s[2]} <b>How we would measure it:</b> ${s[3]}</div>`; };
 
 /* ================= slide 7: business case + feasibility ================= */
 const COST = [["NPK sensor", 5000], ["Solar panel + battery", 2000], ["LoRa / GSM module", 900], ["ESP32 controller", 600], ["DHT22 air sensor", 350], ["Moisture probes ×3", 250]];
