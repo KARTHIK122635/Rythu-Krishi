@@ -270,7 +270,16 @@ const SDG = [
   ["SDG 7", "Clean Energy", "Every sensor node runs off-grid on solar power.", "Share of nodes on solar; grid kWh avoided.", "#FCC30B"],
   ["SDG 1 & 10", "Fair Access", "Lower input costs and Telugu voice/SMS advice for those usually left out.", "Input cost per acre; share of farmers reached by SMS or voice.", "#E5243B"],
 ];
-$("#sdgChips").innerHTML = SDG.map((s, i) => `<button class="chipb" data-sdg="${i}" aria-pressed="false" style="border-left:14px solid ${s[4]}">${s[0]} · ${s[1]}</button>`).join("");
+const SDG_ICON = {
+  "SDG 2": '<path d="M24 44V16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="9" rx="3.4" ry="5.6" fill="#fff"/><path d="M24 22c-6-1-9-5-9-9 6 1 9 4 9 9zM24 22c6-1 9-5 9-9-6 1-9 4-9 9zM24 31c-6-1-9-5-9-9 6 1 9 4 9 9zM24 31c6-1 9-5 9-9-6 1-9 4-9 9zM24 40c-6-1-9-5-9-9 6 1 9 4 9 9zM24 40c6-1 9-5 9-9-6 1-9 4-9 9z" fill="#fff"/>',
+  "SDG 6": '<path d="M24 4C24 4 10 20 10 30a14 14 0 0 0 28 0C38 20 24 4 24 4z" fill="#fff"/><path d="M17 31a7 7 0 0 0 7 7" stroke="#26BDE2" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  "SDG 12": '<path d="M38 24a14 14 0 1 1-4.4-10.2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 6v13H27z" fill="#fff"/>',
+  "SDG 13": '<circle cx="24" cy="24" r="16" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="24" cy="24" rx="7" ry="16" stroke="#fff" stroke-width="3" fill="none"/><path d="M8 24h32M11 15h26M11 33h26" stroke="#fff" stroke-width="2.5" fill="none"/>',
+  "SDG 15": '<rect x="21.5" y="28" width="5" height="15" rx="1.5" fill="#fff"/><circle cx="24" cy="17" r="10" fill="#fff"/><circle cx="15" cy="26" r="7.5" fill="#fff"/><circle cx="33" cy="26" r="7.5" fill="#fff"/>',
+  "SDG 7": '<circle cx="24" cy="24" r="8.5" fill="#fff"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M9.9 9.9l5 5M33.1 33.1l5 5M9.9 38.1l5-5M33.1 14.9l5-5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+  "SDG 1 & 10": '<circle cx="15" cy="14" r="5.5" fill="#fff"/><circle cx="33" cy="14" r="5.5" fill="#fff"/><path d="M5 40c0-9 4-14 10-14s10 5 10 14zM23 40c0-9 4-14 10-14s10 5 10 14z" fill="#fff"/>'
+};
+$("#sdgChips").innerHTML = SDG.map((s, i) => `<button class="sdgc" data-sdg="${i}" aria-pressed="false" aria-label="${s[0]} ${s[1]}"><span class="sdgdot" style="background:${s[4]}"><svg viewBox="0 0 48 48" aria-hidden="true">${SDG_ICON[s[0]]}</svg></span><span class="sdgt"><b>${s[0]}</b>${s[1]}</span></button>`).join("");
 $("#sdgChips").onclick = e => { const b = e.target.closest("[data-sdg]"); if (!b) return; $$("[data-sdg]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); const s = SDG[+b.dataset.sdg]; $("#sdgDetail").innerHTML = `<b>${s[0]} · ${s[1]}:</b> ${s[2]} <b>How we would measure it:</b> ${s[3]}`; };
 
 /* ================= slide 7: business case + feasibility ================= */
