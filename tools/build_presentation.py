@@ -32,6 +32,7 @@ def build() -> Path:
         build_standalone.build()
     slides = (P / "slides.html").read_text()
     slides = slides.replace("__IMG_COVER__", data_uri(P / "assets" / "cover.jpg"))
+    slides = slides.replace("__IMG_SDG__", data_uri(P / "assets" / "sdg.jpg"))
     html = (P / "deck.html").read_text()
     parts = {
         "/*__CSS__*/": (P / "deck.css").read_text(),

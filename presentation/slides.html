@@ -119,27 +119,29 @@
 
 <!-- 6 IMPACT + SDGs -->
 <section class="slide" data-title="Impact and the SDGs">
-  <header class="hd"><h2>Impact: More Crop With Fewer Resources</h2><p>Per acre, per season, compared with usual practice. Change the assumptions; tap a goal for how we measure it.</p></header>
+  <header class="hd"><h2>Impact: More Crop With Fewer Resources</h2><p>Per acre, per season, compared with usual practice. Change the assumptions; tap a goal circle for how we measure it.</p></header>
   <div class="body">
-    <div class="row" style="flex:1;min-height:0">
-      <div class="card col" style="width:620px;gap:0;padding:20px 28px"><div class="label">Assumptions (paddy)</div>
+    <div class="row" style="flex:1;min-height:0;gap:20px">
+      <div class="card col" style="width:470px;gap:0;padding:16px 24px"><div class="label">Assumptions (paddy)</div>
         <div class="ctl"><label for="w12">Water saved vs usual</label><output id="w12v"></output><input type="range" id="w12" min="10" max="50" step="1" value="30"></div>
         <div class="ctl"><label for="mm12">Irrigation per season</label><output id="mm12v"></output><input type="range" id="mm12" min="800" max="1600" step="50" value="1200"></div>
         <div class="ctl"><label for="lift12">Borewell lift</label><output id="lift12v"></output><input type="range" id="lift12" min="10" max="60" step="5" value="30"></div>
         <div class="ctl"><label for="eff12">Pump efficiency</label><output id="eff12v"></output><input type="range" id="eff12" min="30" max="60" step="5" value="40"></div>
         <div class="ctl"><label for="urea12">Urea avoided per acre</label><output id="urea12v"></output><input type="range" id="urea12" min="0" max="50" step="1" value="25"></div>
-        <button class="btn" id="reset12" style="align-self:flex-start;margin-top:8px;font-size:24px;padding:6px 18px">Reset to the deck’s values</button>
+        <button class="btn" id="reset12" style="align-self:flex-start;margin-top:8px;font-size:22px;padding:5px 16px">Reset to the deck’s values</button>
+        <p class="hint" style="font-size:20px;margin:8px 0 0">Illustrative estimate for paddy, one acre per farm. The pilot will replace these with measurements.</p>
       </div>
-      <div class="col grow" style="gap:14px">
-        <div class="row"><div class="kpi grow"><div class="v" id="k12w">–</div><div class="k">water saved</div></div><div class="kpi grow"><div class="v" id="k12u">–</div><div class="k">urea avoided</div></div></div>
-        <div class="row"><div class="kpi grow"><div class="v" id="k12e">–</div><div class="k">pumping energy saved</div></div><div class="kpi grow"><div class="v" id="k12c">–</div><div class="k">CO₂e avoided</div></div></div>
-        <div class="card brand" style="padding:16px 26px"><div class="ctl" style="padding:0"><label for="farms12" style="color:#fff">At scale: farms</label><output id="farms12v" style="color:#fff"></output><input type="range" id="farms12" min="10" max="5000" step="10" value="1000" style="accent-color:#E9B04F"></div>
-          <p style="font-size:30px;margin-top:4px;line-height:1.3" id="scale12"></p></div>
-        <p class="hint">Illustrative estimate for paddy, one acre per farm. The pilot will replace these with measurements.</p>
+      <div class="col" style="width:430px;gap:10px">
+        <div class="kpi" style="padding:10px 22px"><div class="v" id="k12w" style="font-size:46px">–</div><div class="k" style="font-size:24px">water saved</div></div>
+        <div class="kpi" style="padding:10px 22px"><div class="v" id="k12u" style="font-size:46px">–</div><div class="k" style="font-size:24px">urea avoided</div></div>
+        <div class="kpi" style="padding:10px 22px"><div class="v" id="k12e" style="font-size:46px">–</div><div class="k" style="font-size:24px">pumping energy saved</div></div>
+        <div class="kpi" style="padding:10px 22px"><div class="v" id="k12c" style="font-size:46px">–</div><div class="k" style="font-size:24px">CO₂e avoided</div></div>
+        <div class="card brand grow" style="padding:12px 22px;justify-content:center"><div class="ctl" style="padding:0"><label for="farms12" style="color:#fff">At scale: farms</label><output id="farms12v" style="color:#fff"></output><input type="range" id="farms12" min="10" max="5000" step="10" value="1000" style="accent-color:#E9B04F"></div>
+          <p style="font-size:25px;margin-top:2px;line-height:1.25" id="scale12"></p></div>
       </div>
+      <div class="sdgmap" style="flex:1;min-width:0"><img src="__IMG_SDG__" alt="Climate-smart agriculture linked to seven UN Sustainable Development Goals: 1 and 10, 2, 6, 7, 12, 13 and 15"><div id="sdgChips"></div></div>
     </div>
-    <div class="chips" id="sdgChips"></div>
-    <div class="detail" id="sdgDetail" style="height:112px;padding:10px 24px;font-size:25px;overflow:hidden"><b>Seven UN Sustainable Development Goals.</b> Tap a goal to see what it means for Kisan Mitra and how we would measure it.</div>
+    <div class="detail" id="sdgDetail" style="height:100px;padding:8px 24px;font-size:24px;overflow:hidden"><b>Seven UN Sustainable Development Goals.</b> Tap a goal circle in the picture to see what it means for Kisan Mitra and how we would measure it.</div>
   </div>
 </section>
 
