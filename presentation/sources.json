@@ -2,15 +2,13 @@
   "checked": "30 Oct 2026",
   "statuses": {
     "ok": "Opened and confirmed",
-    "part": "Partly confirmed",
-    "ptr": "Pointer only, not opened",
-    "est": "Our estimate, no published source"
+    "est": "Our estimate, or a claim we have not sourced"
   },
   "method": [
-    "Publisher: is it the body that owns the data (a government ministry, the UN, FAO, IPCC, a standards body, a peer-reviewed or industry-validated paper)? News sites and aggregators are not used as sources.",
-    "Opened: did we open the document itself and find the figure, with its date or version? If not, the status says so.",
+    "Publisher: is it the body that owns the data (a government ministry, the UN, FAO, IPCC, a peer-reviewed or industry-validated paper)? News sites and aggregators are not used as sources.",
+    "Opened: we opened the document itself and found the figure, with its date or version. A source we could not open is not listed.",
     "Cross-check: is the figure consistent with a second source? Where two sources differ, both are shown.",
-    "Status: every source and every estimate carries one of four labels, so a pointer or a guess is never presented as a confirmed fact."
+    "Anything we could not confirm is not presented as sourced: it is listed below as our estimate or an unverified claim."
   ],
   "sources": [
     {
@@ -45,25 +43,25 @@
       "slides": [
         2
       ],
-      "title": "Raising Agricultural Productivity and Making Farming Remunerative for Farmers",
+      "title": "Raising Agricultural Productivity and Making Farming Remunerative for Farmers (An Occasional Paper)",
       "publisher": "NITI Aayog, Government of India",
-      "date": "PDF uploaded Nov 2022",
+      "date": "16 Dec 2015",
       "url": "https://www.niti.gov.in/sites/default/files/2022-11/Raising-Agricultural-Productivity-and-Making-Farming-Remunerative-for-Farmers.pdf",
-      "backs": "Context for water over-use: India uses 2 to 3 times the water per tonne of grain used in China, Brazil or the USA, and irrigation takes about 84% of available water.",
-      "checked": "Opened the PDF and found both statements. This supports the direction of our water claim, not the 30 to 40% figure (see E1)."
+      "backs": "Slide 2 challenge cards: India uses 2 to 3 times the water per tonne of grain used in China, Brazil or the USA (Hoekstra and Chapagain 2008); irrigation takes about 84% of available water; the Central Groundwater Board rated 16.2% of 6,607 assessment units over-exploited, plus 14% critical or semi-critical; and an NIAP study puts Andhra Pradesh among six states using proportionately more nitrogen than the best mix.",
+      "checked": "Opened the PDF and found each statement. The paper is from a NITI Aayog task force and says it does not represent the views of the Government of India or NITI Aayog. The data are from 2015 and earlier, so newer figures may differ; we have not opened later Central Groundwater Board assessments."
     },
     {
       "id": "S4",
-      "status": "ptr",
+      "status": "ok",
       "slides": [
         2
       ],
-      "title": "Alternate Wetting and Drying (AWD) in rice",
-      "publisher": "International Rice Research Institute (IRRI) Rice Knowledge Bank",
-      "date": "n/a",
-      "url": "http://www.knowledgebank.irri.org/training/fact-sheets/water-management/saving-water-alternate-wetting-drying-awd",
-      "backs": "AWD can cut irrigation water in rice by up to about 30% without a yield penalty.",
-      "checked": "Found through IRRI's own pages in search results, but our attempt to open the fact sheet failed, so we have not read it. Open it before quoting."
+      "title": "Categorisation of Farmers",
+      "publisher": "Press Information Bureau, Ministry of Agriculture & Farmers Welfare",
+      "date": "5 Feb 2019",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1562687",
+      "backs": "Agriculture Census size classes: marginal below 1 hectare, small 1 to 2 hectares, so small plus marginal means under 2 hectares.",
+      "checked": "Opened the release and read the size-class table."
     },
     {
       "id": "S5",
@@ -77,25 +75,11 @@
       "publisher": "FAO, Rome. Allen, Pereira, Raes and Smith",
       "date": "1998",
       "url": "https://www.fao.org/4/x0490e/x0490e00.htm",
-      "backs": "The crop-water method behind the irrigation forecaster: reference evapotranspiration, crop coefficients Kc, and the soil water balance.",
-      "checked": "Opened the FAO page: title, authors, year and series confirmed. The chapter on reference evapotranspiration presents the Hargreaves equation as an alternative when only temperature data exist. Our crop values follow this pattern but are illustrative (E2)."
+      "backs": "The crop-water method behind the irrigation forecaster: reference evapotranspiration, crop coefficients Kc, the soil water balance, and the temperature-based Hargreaves equation (Eq. 52) for ET0 when only temperature data exist.",
+      "checked": "Opened the FAO pages: title, authors, year and series confirmed. The chapter on meteorological data presents the Hargreaves equation (Equation 52) as an alternative when only temperature data exist, which is how we estimate ET0. Our crop values follow this pattern but are illustrative (E2)."
     },
     {
       "id": "S6",
-      "status": "part",
-      "slides": [
-        3,
-        5
-      ],
-      "title": "Reference crop evapotranspiration from temperature",
-      "publisher": "Hargreaves GH and Samani ZA, Applied Engineering in Agriculture 1(2): 96-99",
-      "date": "1985",
-      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
-      "backs": "The Hargreaves-Samani temperature equation we use for ET0.",
-      "checked": "Citation details agree across several search results, and FAO-56 (S5) presents the same equation. We have not opened the 1985 paper, and no DOI was confirmed. The link goes to the FAO chapter that reproduces the equation."
-    },
-    {
-      "id": "S7",
       "status": "ok",
       "slides": [
         3
@@ -108,7 +92,7 @@
       "checked": "Opened IMD's PDF and compared each range with our table: all six match, measured at 0830 hrs IST. IMD's API (api.imd.gov.in) needs credentials, so no live IMD feed is connected."
     },
     {
-      "id": "S8",
+      "id": "S7",
       "status": "ok",
       "slides": [
         3
@@ -121,7 +105,7 @@
       "checked": "Opened the terms page and read the non-commercial condition, the licence and the limits. A commercial rollout would need their paid plan. Open-Meteo is a community service, not a government source; the IMD tab is the official alternative."
     },
     {
-      "id": "S9",
+      "id": "S8",
       "status": "ok",
       "slides": [
         6
@@ -134,7 +118,7 @@
       "checked": "Opened CEA's own PDFs. Weighted average by release: v19 (Dec 2023, FY 2022-23) 0.716; v20 (Dec 2024, FY 2023-24) 0.727; v21 (Nov 2025, FY 2024-25) 0.710; v22 (Aug 2026, FY 2025-26) 0.675. The factor falls each year as renewables grow, so check for a newer release. CEA lists a combined margin (0.705 in v22) for CDM-style project baselines; we use the average for a simple footprint estimate."
     },
     {
-      "id": "S10",
+      "id": "S9",
       "status": "ok",
       "slides": [
         6
@@ -147,7 +131,7 @@
       "checked": "Opened the chapter and read Table 11.1 and the urea section (default factor 0.20). The 2019 Refinement revised some factors; we use the 2006 values."
     },
     {
-      "id": "S11",
+      "id": "S10",
       "status": "ok",
       "slides": [
         6
@@ -160,7 +144,7 @@
       "checked": "Opened the paper and read Table 10, which says its regional data are validated by DNV GL. Our 4.16 kg CO2e per kg urea is 2.007 plus 2.154 for field N2O (1% of the nitrogen, urea 46% N, x 44/28, x GWP 298 from IPCC AR4). With the newer GWP of 273 it is 3.98; for continuously flooded paddy (EF 0.003) about 2.65. So 4.16 is the upper end for paddy. The GWP values are standard IPCC figures we did not open."
     },
     {
-      "id": "S12",
+      "id": "S11",
       "status": "ok",
       "slides": [
         5,
@@ -174,7 +158,7 @@
       "checked": "Opened the PDF and read the introduction. Our nutrient bands and dose caps are illustrative and are not taken from the card (E2)."
     },
     {
-      "id": "S13",
+      "id": "S12",
       "status": "ok",
       "slides": [
         7,
@@ -188,7 +172,7 @@
       "checked": "Opened the guidelines and read Component B. Targets and subsidy rules have been revised since 2019, so check the live portal (pmkusum.mnre.gov.in) before quoting numbers."
     },
     {
-      "id": "S14",
+      "id": "S13",
       "status": "ok",
       "slides": [
         7,
@@ -202,7 +186,7 @@
       "checked": "Opened the backgrounder and read the PDMC assistance rates. It also includes farmer case stories with large savings; we do not use those as evidence."
     },
     {
-      "id": "S15",
+      "id": "S14",
       "status": "ok",
       "slides": [
         6
@@ -213,55 +197,14 @@
       "url": "https://sdgs.un.org/goals",
       "backs": "The goals we map to: SDG 1, 2, 6, 7, 10, 12, 13 and 15.",
       "checked": "Opened the UN goals page. The illustration on slide 6 is our own picture, not the official UN icons."
-    },
-    {
-      "id": "S16",
-      "status": "ptr",
-      "slides": [
-        4
-      ],
-      "title": "3GPP TS 23.038, Alphabets and language-specific information (SMS encoding)",
-      "publisher": "3GPP",
-      "date": "n/a",
-      "url": "https://www.3gpp.org/dynareport/23038.htm",
-      "backs": "SMS length: 160 characters in the GSM 7-bit alphabet, 70 in UCS-2 (used for Telugu).",
-      "checked": "Standard figures, widely documented, but we did not open the specification. Check before quoting."
-    },
-    {
-      "id": "S17",
-      "status": "ptr",
-      "slides": [
-        8
-      ],
-      "title": "Bhashini, National Language Translation Mission",
-      "publisher": "Government of India",
-      "date": "n/a",
-      "url": "https://bhashini.gov.in/",
-      "backs": "Planned Telugu voice and translation. Not built.",
-      "checked": "The site is reachable, but its content loads by script and we did not review its services or terms."
-    },
-    {
-      "id": "S18",
-      "status": "ptr",
-      "slides": [
-        8
-      ],
-      "title": "Digital Personal Data Protection Act, 2023",
-      "publisher": "Government of India (Ministry of Electronics and IT; India Code)",
-      "date": "2023",
-      "url": "https://www.meity.gov.in/",
-      "backs": "The data-protection law we say we will follow when we add accounts.",
-      "checked": "We could not open the Act. Find the gazette text on India Code or MeitY before quoting any section."
     }
   ],
   "estimates": [
     {
       "id": "E1",
-      "slides": [
-        2
-      ],
-      "claim": "30 to 40% more water than needed; 20 to 25% soil fertility lost in a decade; up to 30% higher input costs; 10 to 15% higher yield.",
-      "plan": "From the project brief. We found no published source for these figures, so the slides call them estimates. Related, sourced context: S3 (water use per tonne of grain) and S4 (up to 30% with AWD, not opened). Replace with pilot measurements or drop them."
+      "slides": [],
+      "claim": "Withdrawn from the slides: 30 to 40% more water than the crop needs; 20 to 25% soil fertility lost in a decade; up to 30% higher input costs; 10 to 15% higher yield.",
+      "plan": "These came from the project brief and we found no published source, so slide 2 now shows sourced figures instead (S3). Do not quote the withdrawn percentages. The pilot will measure water, fertiliser and yield."
     },
     {
       "id": "E2",
@@ -278,7 +221,7 @@
         6
       ],
       "claim": "Impact assumptions: 30% water saved, 1,200 mm of irrigation, 30 m lift, 40% pump efficiency, 25 kg urea avoided per acre.",
-      "plan": "Illustrative assumptions for paddy. The formulas are standard physics and S9 to S11 supply the emission factors, but the inputs must come from the pilot."
+      "plan": "Illustrative assumptions for paddy. The formulas are standard physics and S8 to S10 supply the emission factors, but the inputs must come from the pilot."
     },
     {
       "id": "E4",
@@ -304,6 +247,23 @@
       ],
       "claim": "Telugu advice text.",
       "plan": "Template-based and not reviewed by a native speaker. Needs review before any farmer sees it."
+    },
+    {
+      "id": "E7",
+      "slides": [
+        4
+      ],
+      "claim": "SMS length: 160 characters in the GSM 7-bit alphabet and 70 in UCS-2 (used for Telugu), which the console uses to count SMS parts.",
+      "plan": "A widely documented standard that we have not checked in the specification (3GPP TS 23.038). Check before quoting."
+    },
+    {
+      "id": "E8",
+      "slides": [
+        3,
+        8
+      ],
+      "claim": "Planned items: Telugu voice through Bhashini, an SMS gateway, trained LSTM and XGBoost models, and compliance with India's data-protection law when accounts are added.",
+      "plan": "These are plans, nothing is built, and we cite no source for them. Read the official terms (Bhashini, the Digital Personal Data Protection Act 2023) before relying on them."
     }
   ]
 }

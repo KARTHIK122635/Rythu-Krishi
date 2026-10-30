@@ -163,14 +163,14 @@ const probeTiles = (R, f) => probesOf(f).map(p => tile({id: p.id, v: p.readings[
 function primaryClass(code) { return {irrigate_now: "bad", irrigate_evening: "warn", check_sensor: "warn", fert_apply: "warn", wait_rain: "info", fert_hold: "info"}[code] || "good"; }
 
 /* ================= slide 2: challenge + solution ================= */
-const tagSrc = h => h.replace(/\[((?:[SE]\d+)(?:, [SE]\d+)*)(, not yet opened)?\]/g, (m, ids, extra) => ids.split(", ").map(id => `<button class="srcchip" data-src="${id}" style="font-size:17px;padding:0 8px"><i class="dot ${id[0] === "E" ? "est" : (id === "S4" ? "ptr" : "ok")}"></i>${id}</button>`).join(" ") + (extra ? " (not yet opened)" : ""));
+const tagSrc = h => h.replace(/\[((?:[SE]\d+)(?:, [SE]\d+)*)(, not yet opened)?\]/g, (m, ids, extra) => ids.split(", ").map(id => `<button class="srcchip" data-src="${id}" style="font-size:17px;padding:0 8px"><i class="dot ${id[0] === "E" ? "est" : "ok"}"></i>${id}</button>`).join(" ") + (extra ? " (not yet opened)" : ""));
 const STATS = [
-  "<b>30–40% more water than the crop needs.</b> <i>Our estimate</i>: we found no published source for this figure [E1]. Related and sourced: NITI Aayog says India uses 2–3 times the water per tonne of grain as China, Brazil or the USA [S3]; IRRI reports that alternate wetting and drying can cut rice irrigation by up to 30% [S4, not yet opened].",
-  "<b>20–25% soil fertility lost in a decade.</b> <i>Our estimate</i>: no published source found [E1], so do not quote it as a fact. The pilot will measure soil NPK against Soil Health Card lab tests [S12].",
-  "<b>Up to 30% higher input costs.</b> Farmers pay for water, power and fertiliser the crop never uses. <i>Our estimate</i>: no published source found [E1]; pilot data will replace it.",
-  "<b>Siloed data.</b> Soil, water and weather data are rarely combined for one small farmer's field. <i>Our observation</i>, not a measured figure: we have not surveyed existing precision-agriculture tools, so we make no claim about their cost or language [E1].",
+  "<b>2–3 times the water per tonne of grain</b> used in China, Brazil or the USA. NITI Aayog (Dec 2015) cites Hoekstra and Chapagain (2008) and says that at their efficiency India could save at least half of its irrigation water [S3]. Older data: newer estimates may exist.",
+  "<b>84% of India’s available water goes to irrigation</b>; industry uses about 12% and households about 4%. NITI Aayog, Dec 2015 [S3].",
+  "<b>16.2% of groundwater assessment units are over-exploited</b> (6,607 blocks, mandals or talukas), and a further 14% are critical or semi-critical, per the Central Groundwater Board as quoted by NITI Aayog [S3]. 2015 figures; we have not opened later assessments.",
+  "<b>Andhra Pradesh is one of six states that use proportionately more nitrogen than the best mix</b>, per an NIAP study quoted by NITI Aayog, which also says fertiliser must be calibrated to soil, crop and irrigation [S3]. That is the gap our nutrient advisor targets.",
 ];
-$("#statDetail").innerHTML = tagSrc("<b>Tap a card.</b> The three percentages are our estimates, not published facts. The 86% below is sourced [S1, S2].");
+$("#statDetail").innerHTML = tagSrc("<b>Tap a card.</b> Every figure here comes from NITI Aayog’s 2015 paper [S3]; the 86% below is from the Agriculture Census [S1, S2, S4]. We removed our earlier unsourced percentages.");
 $$("[data-stat]").forEach(b => b.onclick = () => { $$("[data-stat]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#statDetail").innerHTML = tagSrc(STATS[+b.dataset.stat]); });
 function waste() { const a = +$("#acres2").value; $("#acres2v").textContent = a + (a === 1 ? " acre" : " acres"); $("#waste2").textContent = fmtL(a * 1200 * ACRE * 0.30); }
 $("#acres2").addEventListener("input", waste); waste();
@@ -270,11 +270,11 @@ function impact() {
 ["w12", "mm12", "lift12", "eff12", "urea12", "farms12"].forEach(id => $("#" + id).addEventListener("input", impact));
 $("#reset12").onclick = () => { [["w12", 30], ["mm12", 1200], ["lift12", 30], ["eff12", 40], ["urea12", 25], ["farms12", 1000]].forEach(([id, v]) => $("#" + id).value = v); impact(); };
 const SDG = [
-  ["SDG 2", "Zero Hunger", "Aims at higher yields for small and marginal farmers (10–15% is our unproven estimate [E1]).", "Yield per acre, Kisan Mitra plots against control plots in the pilot.", "#DDA63A"],
-  ["SDG 6", "Clean Water", "Less irrigation water, easing groundwater depletion (30–40% is our unproven estimate [E1]).", "Litres from pump hours × flow rate, or a flow meter.", "#26BDE2"],
+  ["SDG 2", "Zero Hunger", "Aims at higher yields for small and marginal farmers.", "Yield per acre, Kisan Mitra plots against control plots in the pilot.", "#DDA63A"],
+  ["SDG 6", "Clean Water", "Less irrigation water, easing groundwater depletion.", "Litres from pump hours × flow rate, or a flow meter.", "#26BDE2"],
   ["SDG 12", "Responsible Use", "Fertiliser only where the soil needs it: less waste and runoff.", "Kilograms of urea applied against usual practice.", "#BF8B2E"],
   ["SDG 13", "Climate Action", "Less pumping energy and fewer N₂O emissions from excess urea.", "kWh saved and kg CO₂e: the calculator now, metered data later.", "#3F7E44"],
-  ["SDG 15", "Life on Land", "Aims to keep soil fertile (20–25% is our unproven estimate [E1]).", "Soil NPK trend checked against Soil Health Card lab tests.", "#56C02B"],
+  ["SDG 15", "Life on Land", "Aims to keep soil fertile through balanced fertiliser use.", "Soil NPK trend checked against Soil Health Card lab tests.", "#56C02B"],
   ["SDG 7", "Clean Energy", "Every sensor node runs off-grid on solar power.", "Share of nodes on solar; grid kWh avoided.", "#FCC30B"],
   ["SDG 1 & 10", "Fair Access", "Lower input costs and Telugu voice/SMS advice for those usually left out.", "Input cost per acre; share of farmers reached by SMS or voice.", "#E5243B"],
 ];
@@ -306,7 +306,7 @@ function business() {
 bind("share13", business); seg($("#pump13"), p => { pump = p; business(); });
 const FEAS = [
   ["Technical", "w", "Feasible", "Working software prototype: AI engine, Telugu advice, SMS view and impact tracking already run. Built on proven methods (FAO-56, ICAR limits); works with any low-cost sensor."],
-  ["Economic", "w", "Feasible", "~₹9,100 per field (~₹5,100 with a shared NPK probe). Saves ~₹5,700–11,700 per acre per season, so payback in 1–2 seasons (all our estimates [E4]). PM-KUSUM supports solar pumps [S13] and PMKSY pays 55% of micro-irrigation systems for small and marginal farmers [S14]; whether either could co-fund our kit has not been checked."],
+  ["Economic", "w", "Feasible", "~₹9,100 per field (~₹5,100 with a shared NPK probe). Saves ~₹5,700–11,700 per acre per season, so payback in 1–2 seasons (all our estimates [E4]). PM-KUSUM supports solar pumps [S12] and PMKSY pays 55% of micro-irrigation systems for small and marginal farmers [S13]; whether either could co-fund our kit has not been checked."],
   ["Operational", "w", "Feasible", "Installs in under an hour, solar so no wiring. Advice by app, SMS or voice, so no smartphone needed. FPO volunteers handle upkeep."],
   ["Social & environmental", "w", "Strong fit", "Telugu-first and built for small farmers. Cuts groundwater use, nitrogen runoff and emissions, with an e-waste take-back plan."],
   ["Risks", "n", "Managed", "Cheap NPK sensors drift → calibrate with Soil Health Card lab data. Weak network → edge AI + LoRa. Slow adoption → pilot results shown at FPO meetings."],

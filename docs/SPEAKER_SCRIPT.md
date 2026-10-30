@@ -19,8 +19,8 @@ Team KriSNaY, Apollo University. About 7 to 8 minutes for the 8 slides, plus 2 t
 ## Slide 2: Challenge and solution (1 min 15 s)
 
 **Say:**
-- "86% of India's farmers are small or marginal, farming under two hectares (Agriculture Census 2015 to 16). They decide on water and fertiliser by habit, because soil, water and weather data are in separate places."
-- "The result is over-irrigation and over-fertilising. We have figures for this, 30 to 40% extra water and 20 to 25% lost soil fertility, but these are estimates from the brief and we are still sourcing them, so we show them as estimates." (Tap a card to show the "how it is sourced" note.)
+- "About 86% of India's farm holdings are small or marginal, under two hectares (Agriculture Census 2015 to 16, quoted by PIB). They decide on water and fertiliser by habit, because soil, water and weather data are in separate places."
+- "The signs are in the data. NITI Aayog's 2015 paper says India uses two to three times the water per tonne of grain used in China, Brazil or the USA, and that irrigation takes 84% of available water. The Central Groundwater Board rated 16.2% of assessment units over-exploited. And a NIAP study puts Andhra Pradesh among six states using more nitrogen than the best mix." Say that these figures are from 2015. (Tap a card to show its source.)
 - "Take a one-acre paddy farm. Drag the slider: at 30% over-use that is about 14.6 lakh litres a season. This is an illustration, not a measurement."
 - "Kisan Mitra does three things. It **reads** moisture, nutrients, the 72-hour forecast and the Soil Health Card values. It **advises** when to irrigate and how much, which fertiliser and when, and it flags sensor data it does not trust. And the farmer **gets** one clear suggestion in Telugu, by voice, SMS or app, with the reason. The final decision stays with the farmer."
 - "It is software first. It works with any low-cost sensor, and even without one, from weather, crop and Soil Health Card data. The 9,100 rupee solar sensor node is an optional upgrade."
