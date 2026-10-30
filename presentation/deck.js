@@ -37,7 +37,7 @@ function buildOverview() {
 function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
 addEventListener("keydown", e => {
   const t = e.target.tagName;
-  if (e.key === "Escape") { toggle($("#overview"), false); toggle($("#cframe"), false); return; }
+  if (e.key === "Escape") { toggle($("#overview"), false); toggle($("#cframe"), false); toggle($("#srcpanel"), false); return; }
   if (["INPUT", "SELECT", "TEXTAREA"].includes(t)) return;
   if (t === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -46,11 +46,12 @@ addEventListener("keydown", e => {
   else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
   else if (k === "Home") go(0); else if (k === "End") go(slides.length - 1);
   else if (k === "o" || k === "O") toggle($("#overview"));
+  else if (k === "s" || k === "S") openSources();
   else if (k === "c" || k === "C") openConsole();
   else if (k === "f" || k === "F") toggleFull();
 });
 $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
-$("#tb-ov").onclick = () => toggle($("#overview"));
+$("#tb-ov").onclick = () => toggle($("#overview")); $("#tb-src").onclick = () => openSources();
 $("#tb-console").onclick = openConsole; $("#tb-full").onclick = toggleFull; $("#cclose").onclick = () => toggle($("#cframe"), false);
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-goto]"); if (g) go(+g.dataset.goto - 1);
@@ -162,14 +163,15 @@ const probeTiles = (R, f) => probesOf(f).map(p => tile({id: p.id, v: p.readings[
 function primaryClass(code) { return {irrigate_now: "bad", irrigate_evening: "warn", check_sensor: "warn", fert_apply: "warn", wait_rain: "info", fert_hold: "info"}[code] || "good"; }
 
 /* ================= slide 2: challenge + solution ================= */
+const tagSrc = h => h.replace(/\[((?:[SE]\d+)(?:, [SE]\d+)*)(, not yet opened)?\]/g, (m, ids, extra) => ids.split(", ").map(id => `<button class="srcchip" data-src="${id}" style="font-size:17px;padding:0 8px"><i class="dot ${id[0] === "E" ? "est" : (id === "S4" ? "ptr" : "ok")}"></i>${id}</button>`).join(" ") + (extra ? " (not yet opened)" : ""));
 const STATS = [
-  "<b>30–40% more water than the crop needs.</b> Fixed-schedule flood irrigation drains groundwater year after year. <i>Sourcing:</i> an estimate. Back it with CGWB groundwater reports and ICAR / NITI Aayog water-use studies, or say “estimated”.",
-  "<b>20–25% soil fertility lost in a decade.</b> Blanket fertiliser use degrades soil, and excess nitrogen pollutes water. <i>Sourcing:</i> an estimate. Cite ICAR / NITI Aayog work on soil-nutrient decline, or say “estimated”.",
-  "<b>Up to 30% higher input costs.</b> Farmers pay for water, power and fertiliser the crop never uses. <i>Sourcing:</i> an estimate; pilot data will replace it.",
-  "<b>Siloed data.</b> Soil, water and weather data are never combined for the farmer, and existing precision tools are costly and English-only.",
+  "<b>30–40% more water than the crop needs.</b> <i>Our estimate</i>: we found no published source for this figure [E1]. Related and sourced: NITI Aayog says India uses 2–3 times the water per tonne of grain as China, Brazil or the USA [S3]; IRRI reports that alternate wetting and drying can cut rice irrigation by up to 30% [S4, not yet opened].",
+  "<b>20–25% soil fertility lost in a decade.</b> <i>Our estimate</i>: no published source found [E1], so do not quote it as a fact. The pilot will measure soil NPK against Soil Health Card lab tests [S12].",
+  "<b>Up to 30% higher input costs.</b> Farmers pay for water, power and fertiliser the crop never uses. <i>Our estimate</i>: no published source found [E1]; pilot data will replace it.",
+  "<b>Siloed data.</b> Soil, water and weather data are rarely combined for one small farmer's field. <i>Our observation</i>, not a measured figure: we have not surveyed existing precision-agriculture tools, so we make no claim about their cost or language [E1].",
 ];
-$("#statDetail").innerHTML = "<b>Tap a card.</b> Each number is either sourced or flagged as an estimate.";
-$$("[data-stat]").forEach(b => b.onclick = () => { $$("[data-stat]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#statDetail").innerHTML = STATS[+b.dataset.stat]; });
+$("#statDetail").innerHTML = tagSrc("<b>Tap a card.</b> The three percentages are our estimates, not published facts. The 86% below is sourced [S1, S2].");
+$$("[data-stat]").forEach(b => b.onclick = () => { $$("[data-stat]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#statDetail").innerHTML = tagSrc(STATS[+b.dataset.stat]); });
 function waste() { const a = +$("#acres2").value; $("#acres2v").textContent = a + (a === 1 ? " acre" : " acres"); $("#waste2").textContent = fmtL(a * 1200 * ACRE * 0.30); }
 $("#acres2").addEventListener("input", waste); waste();
 enterHooks[1] = () => { const el = $("#big86"); let t0 = null; const step = ts => { t0 = t0 || ts; const p = Math.min(1, (ts - t0) / 900); el.textContent = Math.round(86 * (1 - Math.pow(1 - p, 3))) + "%"; if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
@@ -252,7 +254,7 @@ seg($("#tabs5"), showTab); showTab("irr"); slide7(); slide8(); renders.push(slid
 const IMP = {};
 function impact() {
   const pct = +$("#w12").value / 100, mm = +$("#mm12").value, lift = +$("#lift12").value, eff = +$("#eff12").value / 100, urea = +$("#urea12").value, farms = +$("#farms12").value;
-  const L = mm * ACRE * pct, kwh = L * 9.81 * lift / eff / 3.6e6, co2 = kwh * 0.727 + urea * 4.16;
+  const L = mm * ACRE * pct, kwh = L * 9.81 * lift / eff / 3.6e6, co2 = kwh * 0.675 + urea * 4.16;
   Object.assign(IMP, {L, urea, kwh, co2});
   $("#w12v").textContent = Math.round(pct * 100) + "%"; $("#mm12v").textContent = mm + " mm"; $("#lift12v").textContent = lift + " m"; $("#eff12v").textContent = Math.round(eff * 100) + "%"; $("#urea12v").textContent = urea + " kg"; $("#farms12v").textContent = fmt(farms);
   $("#k12w").textContent = "~" + fmtL(L).replace(" litres", " L"); $("#k12u").textContent = "~" + urea + " kg"; $("#k12e").textContent = "~" + fmt(Math.round(kwh / 10) * 10) + " kWh"; $("#k12c").textContent = "~" + (co2 / 1000).toFixed(1) + " t";
@@ -260,7 +262,7 @@ function impact() {
   $("#f12w").textContent = `${fmt(mm)} mm × ${ACREF} × ${Math.round(pct * 100)}%`;
   $("#f12u").textContent = "your assumption, kg per acre";
   $("#f12e").textContent = `${fmtL(L).replace(" litres", " L")} × 9.81 × ${lift} m ÷ ${Math.round(eff * 100)}% ÷ 3.6M`;
-  $("#f12c").textContent = `${fmt(Math.round(kwh))} kWh × 0.727 + ${urea} kg × 4.16`;
+  $("#f12c").textContent = `${fmt(Math.round(kwh))} kWh × 0.675 + ${urea} kg × 4.16`;
   $("#f12s").textContent = `per-acre result × ${fmt(farms)} farms`;
   $("#scale12").innerHTML = `<b>~${fmtL(L * farms).replace(" litres", " L")}</b> of water and <b>~${fmt(co2 * farms / 1000)} t CO₂e</b> saved every season`;
   stages();
@@ -268,17 +270,17 @@ function impact() {
 ["w12", "mm12", "lift12", "eff12", "urea12", "farms12"].forEach(id => $("#" + id).addEventListener("input", impact));
 $("#reset12").onclick = () => { [["w12", 30], ["mm12", 1200], ["lift12", 30], ["eff12", 40], ["urea12", 25], ["farms12", 1000]].forEach(([id, v]) => $("#" + id).value = v); impact(); };
 const SDG = [
-  ["SDG 2", "Zero Hunger", "10–15% higher yields for small and marginal farmers.", "Yield per acre, Kisan Mitra plots against control plots in the pilot.", "#DDA63A"],
-  ["SDG 6", "Clean Water", "30–40% less irrigation water, easing groundwater depletion.", "Litres from pump hours × flow rate, or a flow meter.", "#26BDE2"],
+  ["SDG 2", "Zero Hunger", "Aims at higher yields for small and marginal farmers (10–15% is our unproven estimate [E1]).", "Yield per acre, Kisan Mitra plots against control plots in the pilot.", "#DDA63A"],
+  ["SDG 6", "Clean Water", "Less irrigation water, easing groundwater depletion (30–40% is our unproven estimate [E1]).", "Litres from pump hours × flow rate, or a flow meter.", "#26BDE2"],
   ["SDG 12", "Responsible Use", "Fertiliser only where the soil needs it: less waste and runoff.", "Kilograms of urea applied against usual practice.", "#BF8B2E"],
   ["SDG 13", "Climate Action", "Less pumping energy and fewer N₂O emissions from excess urea.", "kWh saved and kg CO₂e: the calculator now, metered data later.", "#3F7E44"],
-  ["SDG 15", "Life on Land", "Keeps soil fertile instead of losing 20–25% in a decade.", "Soil NPK trend checked against Soil Health Card lab tests.", "#56C02B"],
+  ["SDG 15", "Life on Land", "Aims to keep soil fertile (20–25% is our unproven estimate [E1]).", "Soil NPK trend checked against Soil Health Card lab tests.", "#56C02B"],
   ["SDG 7", "Clean Energy", "Every sensor node runs off-grid on solar power.", "Share of nodes on solar; grid kWh avoided.", "#FCC30B"],
   ["SDG 1 & 10", "Fair Access", "Lower input costs and Telugu voice/SMS advice for those usually left out.", "Input cost per acre; share of farmers reached by SMS or voice.", "#E5243B"],
 ];
 const SDG_POS = [[650, 155, 155], [995, 245, 160], [1127, 592, 158], [960, 937, 160], [342, 937, 158], [168, 590, 157], [307, 248, 160]];   // circle centre and radius in the 1300 x 1105 picture, same order as SDG
 $("#sdgChips").innerHTML = SDG.map((s, i) => { const [x, y, r] = SDG_POS[i]; return `<button class="sdgh" data-sdg="${i}" aria-pressed="false" aria-label="${s[0]} ${s[1]}" style="left:${x / 13}%;top:${y / 11.05}%;width:${r * 2 / 13}%;height:${r * 2 / 11.05}%"></button>`; }).join("");
-$("#sdgChips").onclick = e => { const b = e.target.closest("[data-sdg]"); if (!b) return; $$("[data-sdg]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); const s = SDG[+b.dataset.sdg]; $("#sdgDetail").innerHTML = `<div><b>${s[0]} · ${s[1]}:</b> ${s[2]} <b>How we would measure it:</b> ${s[3]}</div>`; };
+$("#sdgChips").onclick = e => { const b = e.target.closest("[data-sdg]"); if (!b) return; $$("[data-sdg]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); const s = SDG[+b.dataset.sdg]; $("#sdgDetail").innerHTML = tagSrc(`<div><b>${s[0]} · ${s[1]}:</b> ${s[2]} <b>How we would measure it:</b> ${s[3]}</div>`); };
 
 /* ================= slide 7: business case + feasibility ================= */
 const COST = [["NPK sensor", 5000], ["Solar panel + battery", 2000], ["LoRa / GSM module", 900], ["ESP32 controller", 600], ["DHT22 air sensor", 350], ["Moisture probes ×3", 250]];
@@ -289,7 +291,7 @@ function business() {
   $("#cost13").innerHTML = items.map(([n, v]) => `<div class="bar" style="grid-template-columns:290px 1fr 110px;font-size:25px"><span>${n}</span><div class="track" style="height:22px"><div class="fill" style="width:${v / 5000 * 100}%"></div></div><span class="val">${rs(v)}</span></div>`).join("");
   $("#total13").textContent = "~" + rs(total);
   const sv = pump === "diesel" ? [["Yield", 5200], ["Diesel", 6000], ["Fertiliser", 500]] : [["Yield", 5200], ["Fertiliser", 500]], per = sv.reduce((a, x) => a + x[1], 0);
-  $("#sav13").innerHTML = sv.map(x => `${x[0]} <b>${rs(x[1])}</b>`).join(" + ") + ` = <b>${rs(per)}</b> per season. Chart: cumulative net savings per acre (₹).`;
+  $("#sav13").innerHTML = sv.map(x => `${x[0]} <b>${rs(x[1])}</b>`).join(" + ") + ` = <b>${rs(per)}</b> per season. Our estimates [E4]. Chart: cumulative net savings per acre (₹).`;
   const W = 560, H = 250, L = 70, Rr = 14, T = 14, B = 40, N = 6, ymin = -total * 1.1, ymax = Math.max(per * N - total, 1000) * 1.05;
   const X = s => L + s / N * (W - L - Rr), Y = v => T + (1 - (v - ymin) / (ymax - ymin)) * (H - T - B), pts = Array.from({length: N + 1}, (_, s) => [s, -total + per * s]);
   let g = `<line x1="${L}" x2="${W - Rr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#272525" stroke-width="2"/><text x="${L - 8}" y="${Y(0) + 6}" text-anchor="end" font-size="17" fill="#272525">₹0</text>`;
@@ -304,13 +306,13 @@ function business() {
 bind("share13", business); seg($("#pump13"), p => { pump = p; business(); });
 const FEAS = [
   ["Technical", "w", "Feasible", "Working software prototype: AI engine, Telugu advice, SMS view and impact tracking already run. Built on proven methods (FAO-56, ICAR limits); works with any low-cost sensor."],
-  ["Economic", "w", "Feasible", "~₹9,100 per field (~₹5,100 with a shared NPK probe). Saves ~₹5,700–11,700 per acre per season, so payback in 1–2 seasons. PMKSY and PM-KUSUM can co-fund."],
+  ["Economic", "w", "Feasible", "~₹9,100 per field (~₹5,100 with a shared NPK probe). Saves ~₹5,700–11,700 per acre per season, so payback in 1–2 seasons (all our estimates [E4]). PM-KUSUM supports solar pumps [S13] and PMKSY pays 55% of micro-irrigation systems for small and marginal farmers [S14]; whether either could co-fund our kit has not been checked."],
   ["Operational", "w", "Feasible", "Installs in under an hour, solar so no wiring. Advice by app, SMS or voice, so no smartphone needed. FPO volunteers handle upkeep."],
   ["Social & environmental", "w", "Strong fit", "Telugu-first and built for small farmers. Cuts groundwater use, nitrogen runoff and emissions, with an e-waste take-back plan."],
   ["Risks", "n", "Managed", "Cheap NPK sensors drift → calibrate with Soil Health Card lab data. Weak network → edge AI + LoRa. Slow adoption → pilot results shown at FPO meetings."],
 ];
 $("#feasChips").innerHTML = FEAS.map((f, i) => `<button class="chipb" data-feas="${i}" aria-pressed="${i === 0}">${f[0]} <span class="chip ${f[1]}" style="font-size:22px">${f[2]}</span></button>`).join("");
-function showFeas(i) { $$("[data-feas]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.feas === i))); $("#feasDetail").innerHTML = `<b>${FEAS[i][0]}:</b> ${FEAS[i][3]}`; }
+function showFeas(i) { $$("[data-feas]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.feas === i))); $("#feasDetail").innerHTML = tagSrc(`<b>${FEAS[i][0]}:</b> ${FEAS[i][3]}`); }
 $("#feasChips").onclick = e => { const b = e.target.closest("[data-feas]"); if (b) showFeas(+b.dataset.feas); };
 showFeas(0); business(); impact();
 
@@ -334,4 +336,34 @@ buildOverview(); applyScen("dry");
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 const h = parseInt(location.hash.slice(1), 10); go(Number.isFinite(h) ? h - 1 : 0, true);
 addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1, true); });
+
+/* ================= sources and validation ================= */
+const SRCD = window.__SOURCES, SBY = {};
+[...SRCD.sources, ...SRCD.estimates].forEach(x => SBY[x.id] = x);
+const stOf = x => x.status || "est";
+function renderSources() {
+  const meta = x => `<div class="meta">${esc(x.publisher)} · ${esc(x.date)}</div>`;
+  const items = SRCD.sources.map(s => `<div class="srcitem" id="si-${s.id}"><div class="top"><span class="id">${s.id}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><span class="badge"><i class="dot ${s.status}"></i>${esc(SRCD.statuses[s.status])}</span></div>${meta(s)}<p><b>Supports:</b> ${esc(s.backs)}</p><p><b>What we checked:</b> ${esc(s.checked)}</p><div class="url">${esc(s.url)}</div></div>`).join("");
+  const ests = SRCD.estimates.map(e => `<div class="srcitem" id="si-${e.id}"><div class="top"><span class="id">${e.id}</span><b>${esc(e.claim)}</b><span class="badge"><i class="dot est"></i>${esc(SRCD.statuses.est)}</span></div><p><b>Plan:</b> ${esc(e.plan)}</p></div>`).join("");
+  $("#srcwrap").innerHTML = `<button class="srcclose" id="srcclose">Close (Esc)</button><h2>Sources and how we checked them</h2><p>Checked ${esc(SRCD.checked)}. Every figure on the slides is either tied to one of these sources or labelled as our estimate.</p>
+  <h3>How we validated each source</h3><ol>${SRCD.method.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+  <div class="legend2">${Object.entries(SRCD.statuses).map(([k, v]) => `<span><i class="dot ${k}"></i>${esc(v)}</span>`).join("")}</div>
+  <h3>Sources</h3>${items}<h3>Numbers with no published source</h3>${ests}`;
+  $("#srcclose").onclick = () => toggle($("#srcpanel"), false);
+}
+function openSources(id) {
+  toggle($("#srcpanel"), true);
+  $$(".srcitem.hl").forEach(e => e.classList.remove("hl"));
+  const el = id && document.getElementById("si-" + id);
+  if (el) { el.classList.add("hl"); el.scrollIntoView({block: "center"}); } else $("#srcpanel").scrollTop = 0;
+}
+renderSources();
+slides.forEach((s, i) => {
+  const ids = [...SRCD.sources, ...SRCD.estimates].filter(x => (x.slides || []).includes(i + 1)).map(x => x.id);
+  if (!ids.length) return;
+  const bar = document.createElement("div"); bar.className = "srcbar";
+  bar.innerHTML = `<b>Sources:</b>` + ids.map(id => { const x = SBY[id]; return `<button class="srcchip" data-src="${id}" title="${esc(x.title || x.claim)}"><i class="dot ${stOf(x)}"></i>${id}</button>`; }).join("") + `<span style="margin-left:4px">· press S</span>`;
+  s.appendChild(bar);
+});
+document.addEventListener("click", e => { const c = e.target.closest("[data-src]"); if (c) openSources(c.dataset.src); });
 })();

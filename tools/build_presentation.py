@@ -25,6 +25,20 @@ def js_string(s: str) -> str:
     return json.dumps(s, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
+def sources_markdown() -> str:
+    d = json.loads((ROOT / "presentation" / "sources.json").read_text())
+    st = d["statuses"]
+    out = [f"# Sources and validation\n\nChecked {d['checked']}. Generated from `presentation/sources.json` by `tools/build_presentation.py`; the same list is shown in the presentation (key **S**).\n", "## How each source was checked\n"]
+    out += [f"{i}. {m}" for i, m in enumerate(d["method"], 1)]
+    out += ["", "## Sources\n", "| ID | Source | Publisher, date | Supports | What we checked | Status |", "|---|---|---|---|---|---|"]
+    for s in d["sources"]:
+        row = [s["id"], f"[{s['title']}]({s['url']})", f"{s['publisher']}, {s['date']}", s["backs"], s["checked"], st[s["status"]]]
+        out.append("| " + " | ".join(c.replace("|", "/") for c in row) + " |")
+    out += ["", "## Numbers with no published source (our estimates)\n", "| ID | Claim | Plan |", "|---|---|---|"]
+    out += [f"| {e['id']} | {e['claim']} | {e['plan']} |" for e in d["estimates"]]
+    return "\n".join(out) + "\n"
+
+
 def build() -> Path:
     P = ROOT / "presentation"
     console = (ROOT / "dist" / "kisan-mitra-console.html")
@@ -40,13 +54,16 @@ def build() -> Path:
         "/*__KMLOCAL__*/": build_standalone.km_local_js(),
         "/*__DECKJS__*/": (P / "deck.js").read_text(),
         '/*__CONSOLE__*/ ""': js_string(console.read_text()),
+        '/*__SOURCES__*/ {}': json.dumps(json.loads((P / "sources.json").read_text()), ensure_ascii=False).replace("</", "<\\/"),
     }
     for k, v in parts.items():
         assert k in html, k
         html = html.replace(k, v, 1)
-    assert not re.search(r"__[A-Z_]+__", html.replace("__CONSOLE__", "")), "unreplaced placeholder"
+    assert not re.search(r"__[A-Z_]+__", html.replace("__CONSOLE__", "").replace("__SOURCES__", "")), "unreplaced placeholder"
     out = ROOT / "dist" / "kisan-mitra-presentation.html"
     out.write_text(html)
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs" / "SOURCES.md").write_text(sources_markdown())
     return out
 
 

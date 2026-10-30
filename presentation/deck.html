@@ -21,9 +21,10 @@
 <button class="navbtn" id="next" aria-label="Next slide">›</button>
 <div class="toolbar">
   <button id="tb-ov" title="Overview (O)">Overview</button>
-  <button id="tb-console" title="Full live console (C)">Live console</button><button id="tb-full" title="Full screen (F)">Full screen</button>
+  <button id="tb-src" title="Sources and validation (S)">Sources</button><button id="tb-console" title="Full live console (C)">Live console</button><button id="tb-full" title="Full screen (F)">Full screen</button>
 </div>
 <div class="overlay" id="overview" role="dialog" aria-label="Slide overview"><div class="ovgrid" id="ovgrid"></div></div>
+<div class="overlay light" id="srcpanel" role="dialog" aria-label="Sources and validation"><div class="srcwrap" id="srcwrap"></div></div>
 <div class="cframe" id="cframe" role="dialog" aria-label="Kisan Mitra Field Console">
   <header><span>Kisan Mitra Field Console (runs offline inside this file)</span><button id="cclose">Close (Esc)</button></header>
   <iframe id="cif" title="Kisan Mitra Field Console"></iframe>
@@ -33,6 +34,7 @@
 </script>
 <script>
 window.__CONSOLE = /*__CONSOLE__*/ "";
+window.__SOURCES = /*__SOURCES__*/ {};
 </script>
 <script>
 /*__DECKJS__*/

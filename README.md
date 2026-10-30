@@ -91,3 +91,7 @@ IMD is the official source, but its APIs (https://api.imd.gov.in) are not open: 
 2. Sensor ingestion API and TimescaleDB storage; LSTM moisture forecaster trained on pilot data.
 3. SMS (DLT-registered) and Bhashini Telugu voice; React PWA.
 4. 1,000 farms in Chittoor via FPOs and Rythu Seva / Rythu Bharosa Kendras, then Andhra Pradesh.
+
+## Sources and validation
+
+Every figure in the presentation is tied to a source or labelled as our estimate. The register (what each source supports, what we checked, and its status) is `presentation/sources.json`; it is shown in the deck (key **S**) and written to `docs/SOURCES.md` when the presentation is built. Impact factors currently used: grid 0.675 kg CO2/kWh (CEA CO2 Baseline Database v22.0, FY 2025-26) and urea 4.16 kg CO2e/kg (our derivation from Fertilizers Europe / IFS Proceedings 805 and IPCC 2006 Vol. 4 Ch. 11; about 2.7 for continuously flooded paddy).
