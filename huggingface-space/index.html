@@ -367,7 +367,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-
     </section>
   </div>
 
-  <p class="foot">Standalone file: decisions are computed in your browser by a JavaScript port of the Python engine (parity-tested). Sensor data is simulated. Every decision comes from the Kisan Mitra API, so real ESP32 readings can replace the simulator later. How it works: water use = reference evapotranspiration (Hargreaves) × crop coefficient (FAO-56) + field losses; irrigation is advised when the forecast drops below the crop's refill point within 24 h and no useful rain (8 mm) is due. Fertiliser doses come from the gap to the crop-stage target band, capped per application, and are held back when 15 mm of rain is due within 48 h. Crop parameters are illustrative and Telugu text awaits native-speaker review. Impact: 0.2 kWh per 1,000 L pumped (≈30 m lift), 0.71 kg CO₂ per kWh, 4.2 kg CO₂e per kg urea.</p>
+  <p class="foot">Standalone file: decisions are computed in your browser by a JavaScript port of the Python engine (parity-tested). Sensor data is simulated. Every decision comes from the Kisan Mitra API, so real ESP32 readings can replace the simulator later. How it works: water use = reference evapotranspiration (Hargreaves) × crop coefficient (FAO-56) + field losses; irrigation is advised when the forecast drops below the crop's refill point within 24 h and no useful rain (8 mm) is due. Fertiliser doses come from the gap to the crop-stage target band, capped per application, and are held back when 15 mm of rain is due within 48 h. Crop parameters are illustrative and Telugu text awaits native-speaker review. Impact: 0.2 kWh per 1,000 L pumped (≈30 m lift), 0.727 kg CO₂ per kWh (CEA all-India grid average, FY 2023-24; check the latest release), 4.16 kg CO₂e per kg urea (our estimate: making the urea plus field emissions; source not yet verified).</p>
 </div>
 
 <script>
@@ -979,7 +979,7 @@ function renderPhone(D){
 function renderImpact(){
   const c = CROPS[S.crop], prog = Math.min(1, S.day / c.season_days);
   const seedW = 1460000 * prog * S.area, seedU = 25 * prog * S.area;   // per-acre season estimates from the project brief (unvalidated)
-  const w = seedW + S.saved.w, u = seedU + S.saved.u, kwh = w * 0.2 / 1000, co2 = kwh * 0.71 + u * 4.2;
+  const w = seedW + S.saved.w, u = seedU + S.saved.u, kwh = w * 0.2 / 1000, co2 = kwh * 0.727 + u * 4.16;
   el("k-w").textContent = fmtL(w); el("k-u").textContent = u.toFixed(1); el("k-e").textContent = fmt(kwh); el("k-c").textContent = fmt(co2);
   el("fb").textContent = `Feedback: ${S.fbDone + S.fbSkip} actions logged (${S.fbDone} done)`;
 }
