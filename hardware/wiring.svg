@@ -26,7 +26,7 @@
   <path class="g" d="M95 160V190H1100" /><text x="240" y="183" class="s">common ground to every module</text>
 
   <!-- rails -->
-  <rect class="pwr" x="640" y="200" width="200" height="60"/><text x="655" y="226" class="t h">3.3 V regulator</text><text x="655" y="246" class="s">on the ESP32 board</text>
+  <rect class="pwr" x="640" y="200" width="200" height="60"/><text x="655" y="226" class="t h">3.3 V low-dropout regulator</text><text x="655" y="246" class="s">external; feeds the 3V3 pin</text>
   <rect class="pwr" x="870" y="200" width="200" height="60"/><text x="885" y="226" class="t h">Boost 5 V to 12 V</text><text x="885" y="246" class="s">only if the NPK sensor needs it</text>
   <path class="p" d="M800 200V225H840" /><path class="p" d="M800 225H870"/>
 

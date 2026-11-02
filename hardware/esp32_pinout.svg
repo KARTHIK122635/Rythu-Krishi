@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1290" width="1560" height="1290">
+<rect width="1560" height="1290" fill="#ffffff"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ESP32 DevKit (30-pin): the pins Kisan Mitra node KM-01 uses</text>
+<text x="30" y="70" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Common 30-pin ESP32 DevKit V1 layout, USB connector at the bottom. Boards from different makers differ: match each wire to the labels printed on YOUR board.</text>
+<text x="30" y="92" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Pin numbers are the ESP32 GPIO numbers in firmware_lora/include/config_lora.h.</text>
+<rect x="580" y="130" width="400" height="970" rx="14" fill="#14343f" stroke="#0a1e25" stroke-width="4"/>
+<rect x="640" y="146" width="280" height="140" rx="6" fill="#d9dde0" stroke="#8a9096" stroke-width="2"/>
+<rect x="660" y="210" width="240" height="62" rx="4" fill="#2b2f33"/>
+<text x="780" y="248" font-size="17" font-weight="700" fill="#e8e8e8" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">ESP32-WROOM</text>
+<polyline points="660,156 674,174 688,156 702,174 716,156 730,174 744,156 758,174 772,156 786,174 800,156 814,174 828,156 842,174" fill="none" stroke="#b08d2e" stroke-width="4"/>
+<text x="780" y="196" font-size="12" font-weight="400" fill="#555" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">antenna: keep clear of metal</text>
+<rect x="700" y="1000" width="42" height="32" rx="6" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+<text x="721" y="1020" font-size="12" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">EN</text>
+<rect x="818" y="1000" width="42" height="32" rx="6" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+<text x="839" y="1020" font-size="12" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">BOOT</text>
+<rect x="735" y="1044" width="90" height="62" rx="4" fill="#a9afb4" stroke="#6c7378" stroke-width="2"/>
+<text x="780" y="1080" font-size="15" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">USB</text>
+<circle cx="620" cy="300" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="300" r="4" fill="#14343f"/>
+<text x="640" y="305" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">EN</text>
+<text x="686" y="305" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">reset</text>
+<path d="M620 300H460" stroke="#d84315" stroke-width="3"/>
+<rect x="100" y="283" width="360" height="34" rx="8" fill="#fbe9e7" stroke="#d84315" stroke-width="2"/>
+<text x="446" y="305" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">reset: leave alone</text>
+<circle cx="620" cy="346" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="346" r="4" fill="#14343f"/>
+<text x="640" y="351" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VP</text>
+<text x="686" y="351" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO36</text>
+<path d="M620 346H460" stroke="#1565c0" stroke-width="3"/>
+<rect x="100" y="329" width="360" height="34" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="446" y="351" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">battery divider  ·  input only</text>
+<circle cx="620" cy="392" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="392" r="4" fill="#14343f"/>
+<text x="640" y="397" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VN</text>
+<text x="686" y="397" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO39</text>
+<path d="M620 392H460" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="100" y="375" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="446" y="397" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">free  ·  input only</text>
+<circle cx="620" cy="438" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="438" r="4" fill="#14343f"/>
+<text x="640" y="443" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D34</text>
+<text x="686" y="443" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO34</text>
+<path d="M620 438H460" stroke="#2e7d32" stroke-width="3"/>
+<rect x="100" y="421" width="360" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="446" y="443" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">moisture probe 1  ·  input only</text>
+<circle cx="620" cy="484" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="484" r="4" fill="#14343f"/>
+<text x="640" y="489" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D35</text>
+<text x="686" y="489" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO35</text>
+<path d="M620 484H460" stroke="#2e7d32" stroke-width="3"/>
+<rect x="100" y="467" width="360" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="446" y="489" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">moisture probe 2  ·  input only</text>
+<circle cx="620" cy="530" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="530" r="4" fill="#14343f"/>
+<text x="640" y="535" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D32</text>
+<text x="686" y="535" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO32</text>
+<path d="M620 530H460" stroke="#2e7d32" stroke-width="3"/>
+<rect x="100" y="513" width="360" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="446" y="535" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">moisture probe 3  ·  ADC1</text>
+<circle cx="620" cy="576" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="576" r="4" fill="#14343f"/>
+<text x="640" y="581" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D33</text>
+<text x="686" y="581" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO33</text>
+<path d="M620 576H460" stroke="#5e35b1" stroke-width="3"/>
+<rect x="100" y="559" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="446" y="581" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">LoRa DIO1</text>
+<circle cx="620" cy="622" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="622" r="4" fill="#14343f"/>
+<text x="640" y="627" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D25</text>
+<text x="686" y="627" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO25</text>
+<path d="M620 622H460" stroke="#00838f" stroke-width="3"/>
+<rect x="100" y="605" width="360" height="34" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/>
+<text x="446" y="627" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 RX (from RO)</text>
+<circle cx="620" cy="668" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="668" r="4" fill="#14343f"/>
+<text x="640" y="673" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D26</text>
+<text x="686" y="673" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO26</text>
+<path d="M620 668H460" stroke="#00838f" stroke-width="3"/>
+<rect x="100" y="651" width="360" height="34" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/>
+<text x="446" y="673" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 TX (to DI)</text>
+<circle cx="620" cy="714" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="714" r="4" fill="#14343f"/>
+<text x="640" y="719" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D27</text>
+<text x="686" y="719" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO27</text>
+<path d="M620 714H460" stroke="#00838f" stroke-width="3"/>
+<rect x="100" y="697" width="360" height="34" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/>
+<text x="446" y="719" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 DE + RE</text>
+<circle cx="620" cy="760" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="760" r="4" fill="#14343f"/>
+<text x="640" y="765" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D14</text>
+<text x="686" y="765" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO14</text>
+<path d="M620 760H460" stroke="#5e35b1" stroke-width="3"/>
+<rect x="100" y="743" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="446" y="765" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">LoRa RESET  ·  pulses at boot</text>
+<circle cx="620" cy="806" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="806" r="4" fill="#14343f"/>
+<text x="640" y="811" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D12</text>
+<text x="686" y="811" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO12</text>
+<path d="M620 806H460" stroke="#d84315" stroke-width="3"/>
+<rect x="100" y="789" width="360" height="34" rx="8" fill="#fbe9e7" stroke="#d84315" stroke-width="2"/>
+<text x="446" y="811" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">avoid: boot pin  ·  low at boot</text>
+<circle cx="620" cy="852" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="852" r="4" fill="#14343f"/>
+<text x="640" y="857" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D13</text>
+<text x="686" y="857" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO13</text>
+<path d="M620 852H460" stroke="#2e7d32" stroke-width="3"/>
+<rect x="100" y="835" width="360" height="34" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="446" y="857" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">DHT22 data</text>
+<circle cx="620" cy="898" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="898" r="4" fill="#14343f"/>
+<text x="640" y="903" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND</text>
+<path d="M620 898H460" stroke="#222222" stroke-width="3"/>
+<rect x="100" y="881" width="360" height="34" rx="8" fill="#eeeeee" stroke="#222222" stroke-width="2"/>
+<text x="446" y="903" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">ground</text>
+<circle cx="620" cy="944" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="944" r="4" fill="#14343f"/>
+<text x="640" y="949" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VIN</text>
+<path d="M620 944H460" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="100" y="927" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="446" y="949" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">not used (see note)</text>
+<circle cx="940" cy="300" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="300" r="4" fill="#14343f"/>
+<text x="920" y="305" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D23</text>
+<text x="874" y="305" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO23</text>
+<path d="M940 300H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="283" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="305" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa MOSI</text>
+<circle cx="940" cy="346" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="346" r="4" fill="#14343f"/>
+<text x="920" y="351" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D22</text>
+<text x="874" y="351" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO22</text>
+<path d="M940 346H1100" stroke="#b07a00" stroke-width="3"/>
+<rect x="1100" y="329" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text x="1114" y="351" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">NPK power enable (Q2)</text>
+<circle cx="940" cy="392" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="392" r="4" fill="#14343f"/>
+<text x="920" y="397" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">TX0</text>
+<text x="874" y="397" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO1</text>
+<path d="M940 392H1100" stroke="#d84315" stroke-width="3"/>
+<rect x="1100" y="375" width="360" height="34" rx="8" fill="#fbe9e7" stroke="#d84315" stroke-width="2"/>
+<text x="1114" y="397" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">USB serial: leave free</text>
+<circle cx="940" cy="438" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="438" r="4" fill="#14343f"/>
+<text x="920" y="443" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RX0</text>
+<text x="874" y="443" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO3</text>
+<path d="M940 438H1100" stroke="#d84315" stroke-width="3"/>
+<rect x="1100" y="421" width="360" height="34" rx="8" fill="#fbe9e7" stroke="#d84315" stroke-width="2"/>
+<text x="1114" y="443" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">USB serial: leave free</text>
+<circle cx="940" cy="484" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="484" r="4" fill="#14343f"/>
+<text x="920" y="489" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D21</text>
+<text x="874" y="489" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO21</text>
+<path d="M940 484H1100" stroke="#b07a00" stroke-width="3"/>
+<rect x="1100" y="467" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text x="1114" y="489" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">sensor power switch (Q1)</text>
+<circle cx="940" cy="530" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="530" r="4" fill="#14343f"/>
+<text x="920" y="535" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D19</text>
+<text x="874" y="535" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO19</text>
+<path d="M940 530H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="513" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="535" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa MISO</text>
+<circle cx="940" cy="576" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="576" r="4" fill="#14343f"/>
+<text x="920" y="581" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D18</text>
+<text x="874" y="581" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO18</text>
+<path d="M940 576H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="559" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="581" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa SCK</text>
+<circle cx="940" cy="622" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="622" r="4" fill="#14343f"/>
+<text x="920" y="627" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D5</text>
+<text x="874" y="627" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO5</text>
+<path d="M940 622H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="605" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="627" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa NSS (chip select)  ·  pulses at boot</text>
+<circle cx="940" cy="668" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="668" r="4" fill="#14343f"/>
+<text x="920" y="673" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">TX2</text>
+<text x="874" y="673" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO17</text>
+<path d="M940 668H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="651" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="673" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
+<circle cx="940" cy="714" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="714" r="4" fill="#14343f"/>
+<text x="920" y="719" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RX2</text>
+<text x="874" y="719" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO16</text>
+<path d="M940 714H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="697" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="719" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
+<circle cx="940" cy="760" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="760" r="4" fill="#14343f"/>
+<text x="920" y="765" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D4</text>
+<text x="874" y="765" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO4</text>
+<path d="M940 760H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="743" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="765" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa DIO0</text>
+<circle cx="940" cy="806" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="806" r="4" fill="#14343f"/>
+<text x="920" y="811" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D2</text>
+<text x="874" y="811" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO2</text>
+<path d="M940 806H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="789" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="811" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free (onboard LED, boot pin)</text>
+<circle cx="940" cy="852" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="852" r="4" fill="#14343f"/>
+<text x="920" y="857" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D15</text>
+<text x="874" y="857" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO15</text>
+<path d="M940 852H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="835" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="857" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free (boot pin)</text>
+<circle cx="940" cy="898" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="898" r="4" fill="#14343f"/>
+<text x="920" y="903" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GND</text>
+<path d="M940 898H1100" stroke="#222222" stroke-width="3"/>
+<rect x="1100" y="881" width="360" height="34" rx="8" fill="#eeeeee" stroke="#222222" stroke-width="2"/>
+<text x="1114" y="903" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ground</text>
+<circle cx="940" cy="944" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="944" r="4" fill="#14343f"/>
+<text x="920" y="949" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">3V3</text>
+<path d="M940 944H1100" stroke="#c62828" stroke-width="3"/>
+<rect x="1100" y="927" width="360" height="34" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="1114" y="949" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3.3 V in, from the regulator</text>
+<text x="30" y="1140" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Colours</text>
+<rect x="30" y="1154" width="22" height="22" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="60" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">soil sensors</text>
+<rect x="170" y="1154" width="22" height="22" rx="5" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="200" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa radio</text>
+<rect x="296" y="1154" width="22" height="22" rx="5" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/>
+<text x="326" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">NPK sensor (RS485)</text>
+<rect x="478" y="1154" width="22" height="22" rx="5" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text x="508" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">power switches</text>
+<rect x="632" y="1154" width="22" height="22" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="662" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">battery check</text>
+<rect x="779" y="1154" width="22" height="22" rx="5" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="809" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3.3 V power</text>
+<rect x="912" y="1154" width="22" height="22" rx="5" fill="#eeeeee" stroke="#222222" stroke-width="2"/>
+<text x="942" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ground</text>
+<rect x="1010" y="1154" width="22" height="22" rx="5" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1040" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">unused: leave unconnected</text>
+<rect x="1241" y="1154" width="22" height="22" rx="5" fill="#fbe9e7" stroke="#d84315" stroke-width="2"/>
+<text x="1271" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">do not use (boot or USB serial)</text>
+<text x="30" y="1210" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Power: feed the 3V3 pin from a low-dropout 3.3 V regulator that runs from the battery. Do not put a 3.7 V lithium cell on VIN: the board&#x27;s own regulator needs about 1 V of headroom and wastes battery.</text>
+<text x="30" y="1234" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Inputs only: GPIO34, 35, 36 and 39 cannot be outputs. They are used here only as analogue inputs (moisture probes and battery), which is correct.</text>
+<text x="30" y="1258" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Boot pins (GPIO0, 2, 12, 15) affect start-up: keep them unconnected. GPIO5 and GPIO14 are known to output a short signal at boot; the LoRa chip-select and reset lines tolerate it, but watch for it when testing.</text>
+</svg>

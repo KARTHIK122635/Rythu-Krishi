@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 1330" width="1780" height="1330">
-<rect width="1780" height="1330" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 1360" width="1780" height="1360">
+<rect width="1780" height="1360" fill="#ffffff"/>
 <text x="30" y="42" font-size="28" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Kisan Mitra field node KM-01 (LoRaWAN): board connections</text>
 <text x="30" y="70" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Each line is one wire, drawn straight from the ESP32 pin to the module pin. Pin numbers are ESP32 GPIO numbers from firmware_lora/include/config_lora.h.</text>
 <text x="30" y="92" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Module pin names vary by maker: match them to your datasheet before wiring.</text>
@@ -190,5 +190,6 @@
 <text x="30" y="1208" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3. ESP32 pins are 3.3 V only. Never connect a 5 V signal to a GPIO. The RS485 transceiver must be a 3.3 V part.</text>
 <text x="30" y="1236" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">4. The NPK sensor may need 5 V to 12 V and draws more than a probe: power it from Q2 and the boost converter, not from the ESP32 3V3 pin.</text>
 <text x="30" y="1264" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">5. Q1 and Q2 are generic: use logic-level MOSFETs or load-switch ICs and follow their datasheets for pin names and high-side or low-side wiring.</text>
-<text x="30" y="1292" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">6. Cheap modules label pins differently (NSS may be CS, DO may be MISO). Match each wire to your module&#x27;s datasheet and test one module at a time.</text>
+<text x="30" y="1292" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">6. Power the 3V3 pin from a low-dropout 3.3 V regulator that runs from the battery. Do not put a 3.7 V lithium cell on VIN: the board regulator needs about 1 V of headroom.</text>
+<text x="30" y="1320" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">7. Cheap modules label pins differently (NSS may be CS, DO may be MISO). Match each wire to your module&#x27;s datasheet and test one module at a time.</text>
 </svg>

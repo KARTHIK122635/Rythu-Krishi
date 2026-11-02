@@ -7,7 +7,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-W, H = 1780, 1330
+W, H = 1780, 1360
 BX0, BX1 = 640, 1020                      # ESP32 board: left and right edge
 LX0, LX1 = 40, 400                        # left component boxes
 RX0, RX1 = 1160, 1460                     # right component boxes
@@ -156,7 +156,8 @@ notes = [
     "3. ESP32 pins are 3.3 V only. Never connect a 5 V signal to a GPIO. The RS485 transceiver must be a 3.3 V part.",
     "4. The NPK sensor may need 5 V to 12 V and draws more than a probe: power it from Q2 and the boost converter, not from the ESP32 3V3 pin.",
     "5. Q1 and Q2 are generic: use logic-level MOSFETs or load-switch ICs and follow their datasheets for pin names and high-side or low-side wiring.",
-    "6. Cheap modules label pins differently (NSS may be CS, DO may be MISO). Match each wire to your module's datasheet and test one module at a time.",
+    "6. Power the 3V3 pin from a low-dropout 3.3 V regulator that runs from the battery. Do not put a 3.7 V lithium cell on VIN: the board regulator needs about 1 V of headroom.",
+    "7. Cheap modules label pins differently (NSS may be CS, DO may be MISO). Match each wire to your module's datasheet and test one module at a time.",
 ]
 for i, n in enumerate(notes):
     text(30, ny0 + 32 + i * 28, n, 15)

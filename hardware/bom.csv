@@ -9,6 +9,7 @@ P1,Solar panel 6 V (about 3-6 W),1,Charging,2000,The deck's 2000 covers panel pl
 B1,Battery: 1 x protected 18650 Li-ion or a LiFePO4 cell,1,Storage,,Li-ion should not charge above about 45 C and a sealed box in the sun gets hotter. LiFePO4 is the safer choice outdoors; the charger must match the chemistry.
 U4,Solar charge controller for the chosen chemistry (for example CN3791 type MPPT board),1,Charges the battery from the panel,,Not in the deck's kit price.
 U5,Boost converter 5 V to 12 V (adjustable) if the NPK sensor needs it,1,Powers the NPK sensor,,Check the sensor's minimum supply. Some run from 5 V. Use an enable pin so it can be switched off.
+U6,Low-dropout 3.3 V regulator with low quiescent current (or a buck-boost converter),1,Powers the ESP32 3V3 pin from the battery,,"Not in the deck price. A 3.7 V lithium cell cannot run the dev board regulator (it needs about 1 V headroom), so feed the 3V3 pin from this part. Check its quiescent current and output current rating."
 Q1-Q2,Load switches or MOSFETs (logic level),2,Switch power to sensors and the NPK rail,,Cuts standby current. Pins 21 and 22 in config_lora.h. The radio sleeps by itself and needs no switch.
 R1-R2,Resistors 100k 1%,2,Battery voltage divider,,Gives battery volts x 0.5 at the ADC pin
 R3,Resistor 10k,1,DHT22 pull-up,,

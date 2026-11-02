@@ -8,7 +8,7 @@ What you are building: a solar-powered box that wakes every 30 minutes, reads th
 field node --LoRa 865 MHz--> gateway --4G or wired--> network server --HTTPS--> /api/lorawan/uplink --> data/readings.jsonl
 ```
 
-Files here: `board_connections.png` (pin-by-pin hookup picture; `.svg` is the editable version, made by `tools/make_board_diagram.py`), `wiring.svg` (block overview), `bom.csv` (node parts), `gateway_bom.csv`, `GATEWAY_GUIDE.md`, `firmware_lora/` (this node), `firmware_4g/` (an older design with a 4G modem on every node, kept as an alternative), `tools/` (fake node, NPK calibration fit, LoRa airtime calculator).
+Files here: `esp32_pinout.png` (the ESP32 board with the pins we use), `board_connections.png` (pin-by-pin hookup picture; `.svg` is the editable version, made by `tools/make_board_diagram.py`), `wiring.svg` (block overview), `bom.csv` (node parts), `gateway_bom.csv`, `GATEWAY_GUIDE.md`, `firmware_lora/` (this node), `firmware_4g/` (an older design with a 4G modem on every node, kept as an alternative), `tools/` (fake node, NPK calibration fit, LoRa airtime calculator).
 
 ---
 
@@ -43,6 +43,7 @@ See `bom.csv`. Things to know before you buy:
 - **The deck's kit price (about ₹9,100) covers only six items.** The list also needs a charge controller, load switches, a 3.3 V RS485 transceiver, a boost converter, a fuse, an enclosure, cable glands, a mounting pole, sealing material and wiring. These have no price in the deck, so the real node cost is higher. The **gateway** (`gateway_bom.csv`) is a further cost shared by all the nodes it serves. Get quotes and update the business case.
 - **Radio module:** buy the 865-868 MHz version, with a matching antenna. Never power it without the antenna connected.
 - **NPK sensor:** get its datasheet and note supply voltage, current, baud rate and register addresses. Tutorials disagree, so use your own datasheet.
+- **Powering the ESP32:** feed the 3V3 pin from a low-dropout 3.3 V regulator with low quiescent current that runs from the battery. Do not put a 3.7 V lithium cell on the dev board's VIN pin: its regulator needs about 1 V of headroom, so it stops working as the cell drains, and it wastes battery. A bare ESP32 module or a low-power board saves more.
 - **Voltage levels:** the ESP32 is 3.3 V. Use a 3.3 V RS485 transceiver; never put 5 V on a pin.
 
 ## 4. Power budget (assumptions to replace with your measurements)
