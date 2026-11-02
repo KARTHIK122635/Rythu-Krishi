@@ -107,8 +107,8 @@ def board(s, x, y, w, h, title, fill, sub=None, ty=22):
 
 # ====================================================================== 1. LoRa module
 def lora():
-    s = Scene(980, 640, "ESP32 LoRaWAN node: LoRa module (SX1276 / RFM95)",
-              "Kisan Mitra node KM-01. Module pin order and names differ between makers: follow the pin NAMES. Fit the antenna before power.")
+    s = Scene(860, 600, "ESP32 LoRaWAN node: LoRa module (SX1276 / RFM95)",
+              "Pin order and names differ between makers: follow the pin NAMES. Fit the antenna before power.")
     bx, by = 60, 80
     top, bot = s.esp32(bx, by)
     yb = bot[0][1]
@@ -196,7 +196,7 @@ def soil():
 
 # ====================================================================== 3. NPK sensor over RS485
 def npk():
-    s = Scene(1140, 800, "ESP32 NPK soil sensor: 3.3 V RS485 module + power switch Q2 with boost",
+    s = Scene(1140, 790, "ESP32 NPK soil sensor: 3.3 V RS485 module + power switch Q2 with boost",
               "Check your NPK sensor's datasheet: supply voltage, A/B polarity and wire colours differ between makers. Use a 3.3 V RS485 module.")
     bx, by = 60, 560
     top, bot = s.esp32(bx, by)
@@ -254,7 +254,7 @@ def npk():
 
 # ====================================================================== 4. power chain
 def power():
-    s = Scene(1180, 800, "Power chain: solar panel, charger, battery and 3.3 V regulator to the ESP32",
+    s = Scene(1120, 770, "Power chain: solar panel, charger, battery and 3.3 V regulator to the ESP32",
               "Pick a charger that matches your cell (Li-ion or LiFePO4) and an LDO with low quiescent current. Fuse on the battery + wire. Check polarity twice.")
     bx, by = 60, 70
     top, bot = s.esp32(bx, by)

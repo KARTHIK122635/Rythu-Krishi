@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Kisan Mitra wiring sheet A3</title><style>
+@page{size:420mm 297mm;margin:0}
+
+*{box-sizing:border-box} body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#222;background:#fff}
+img{display:block}
+
+.sheet{width:420mm;height:297mm;padding:7mm 9mm;display:flex;flex-direction:column;gap:3mm}
+h1{margin:0;font-size:9mm;line-height:1;color:#111} .sub{font-size:3.6mm;color:#555;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;flex:1;min-height:0}
+.cell{border:.3mm solid #cfcfcf;border-radius:2mm;display:flex;align-items:center;justify-content:center;padding:1mm;min-height:0;min-width:0}
+.cell img{max-width:100%;max-height:100%;object-fit:contain}
+.foot{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5mm;font-size:3.2mm;line-height:1.35;border-top:.4mm solid #333;padding-top:2mm}
+.foot h2{margin:0 0 1mm;font-size:3.6mm} table{border-collapse:collapse;width:100%} td{padding:.2mm 1mm;font-size:3mm} td.p{font-weight:700;white-space:nowrap}
+ul{margin:0;padding-left:4mm}
+</style></head><body><div class="sheet">
+<div><h1>Kisan Mitra field node KM-01: wiring sheet</h1><p class="sub">ESP32 DevKit (30-pin) with LoRa radio, soil sensors, NPK sensor and solar power. Pins follow hardware/firmware_lora/include/config_lora.h.</p></div>
+<div class="grid"><div class="cell"><img src="../diagrams/1_lora.svg" alt="1. LoRa radio"></div><div class="cell"><img src="../diagrams/2_soil_sensors.svg" alt="2. Soil sensors, DHT22, battery check, switch Q1"></div><div class="cell"><img src="../diagrams/3_npk_rs485.svg" alt="3. NPK sensor over RS485, switch Q2 + boost"></div><div class="cell"><img src="../diagrams/4_power.svg" alt="4. Power chain"></div></div>
+<div class="foot"><div><h2>Check before you power it</h2><ul><li>Fit the LoRa antenna before power.</li><li>Battery: fuse on the + wire, check polarity twice, charger must match the cell (Li-ion or LiFePO4).</li><li>ESP32 pins are 3.3 V only: no 5 V signal on any GPIO. Use a 3.3 V RS485 module.</li><li>Feed the 3V3 pin from a low-dropout regulator. Do not put a 3.7 V cell on VIN.</li><li>Module pin order and names differ between makers: follow the pin NAMES. Match the labels on YOUR ESP32 board.</li><li>NPK sensor: supply voltage, A/B polarity and wire colours come from its datasheet.</li><li>Wire and test one block at a time, in the order 1 to 4. Design only: not yet tested on hardware.</li></ul></div>
+<div><h2>ESP32 left-hand pins: sensors and switches</h2><table><tr><td class=p>GPIO34</td><td>moisture probe 1</td></tr><tr><td class=p>GPIO35</td><td>moisture probe 2</td></tr><tr><td class=p>GPIO32</td><td>moisture probe 3</td></tr><tr><td class=p>GPIO36 (VP)</td><td>battery divider</td></tr><tr><td class=p>GPIO13</td><td>DHT22 data</td></tr><tr><td class=p>GPIO14</td><td>Q1 enable (sensor power)</td></tr><tr><td class=p>GPIO33</td><td>Q2 enable (NPK power)</td></tr><tr><td class=p>GPIO25</td><td>RS485 RO (receive)</td></tr><tr><td class=p>GPIO26</td><td>RS485 DI (transmit)</td></tr><tr><td class=p>GPIO27</td><td>RS485 DE + RE</td></tr></table></div>
+<div><h2>ESP32 right-hand pins: LoRa radio, and power</h2><table><tr><td class=p>GPIO23</td><td>LoRa MOSI</td></tr><tr><td class=p>GPIO19</td><td>LoRa MISO</td></tr><tr><td class=p>GPIO18</td><td>LoRa SCK</td></tr><tr><td class=p>GPIO5</td><td>LoRa NSS (chip select)</td></tr><tr><td class=p>GPIO4</td><td>LoRa DIO0</td></tr><tr><td class=p>GPIO16 (RX2)</td><td>LoRa DIO1</td></tr><tr><td class=p>GPIO17 (TX2)</td><td>LoRa RESET</td></tr><tr><td class=p>3V3 pin</td><td>3.3 V in, from the LDO regulator</td></tr><tr><td class=p>GND</td><td>ground</td></tr></table></div></div>
+</div></body></html>

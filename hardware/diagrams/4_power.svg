@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800">
-<rect width="1180" height="800" fill="#ffffff"/>
-<text x="590" y="44" font-size="30" font-weight="700" fill="#d0021b" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Power chain: solar panel, charger, battery and 3.3 V regulator to the ESP32</text>
-<text x="590" y="784" font-size="13" font-weight="400" fill="#777" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Pick a charger that matches your cell (Li-ion or LiFePO4) and an LDO with low quiescent current. Fuse on the battery + wire. Check polarity twice.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="1120" height="770">
+<rect width="1120" height="770" fill="#ffffff"/>
+<text x="560" y="44" font-size="30" font-weight="700" fill="#d0021b" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Power chain: solar panel, charger, battery and 3.3 V regulator to the ESP32</text>
+<text x="560" y="754" font-size="13" font-weight="400" fill="#777" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Pick a charger that matches your cell (Li-ion or LiFePO4) and an LDO with low quiescent current. Fuse on the battery + wire. Check polarity twice.</text>
 <rect x="60" y="70" width="560" height="176" rx="10" fill="#16181b" stroke="#000" stroke-width="3"/>
 <rect x="44" y="134" width="30" height="48" rx="4" fill="#b9bec3" stroke="#6b7075" stroke-width="2"/>
 <rect x="164" y="140" width="38" height="36" rx="3" fill="#2a2d31" stroke="#000" stroke-width="1.5"/>

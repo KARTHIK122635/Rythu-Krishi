@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" width="980" height="640">
-<rect width="980" height="640" fill="#ffffff"/>
-<text x="490" y="44" font-size="30" font-weight="700" fill="#d0021b" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">ESP32 LoRaWAN node: LoRa module (SX1276 / RFM95)</text>
-<text x="490" y="624" font-size="13" font-weight="400" fill="#777" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Kisan Mitra node KM-01. Module pin order and names differ between makers: follow the pin NAMES. Fit the antenna before power.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" width="860" height="600">
+<rect width="860" height="600" fill="#ffffff"/>
+<text x="430" y="44" font-size="30" font-weight="700" fill="#d0021b" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">ESP32 LoRaWAN node: LoRa module (SX1276 / RFM95)</text>
+<text x="430" y="584" font-size="13" font-weight="400" fill="#777" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Pin order and names differ between makers: follow the pin NAMES. Fit the antenna before power.</text>
 <rect x="60" y="80" width="560" height="176" rx="10" fill="#16181b" stroke="#000" stroke-width="3"/>
 <rect x="44" y="144" width="30" height="48" rx="4" fill="#b9bec3" stroke="#6b7075" stroke-width="2"/>
 <rect x="164" y="150" width="38" height="36" rx="3" fill="#2a2d31" stroke="#000" stroke-width="1.5"/>
