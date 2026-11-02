@@ -40,23 +40,31 @@ class NodePacket(BaseModel):
     rssi: Optional[int] = Field(default=None, ge=-140, le=0)       # signal strength, dBm
 
 
-def _check_token(token: Optional[str]) -> None:
+def check_token(token: Optional[str]) -> None:
     expected = os.environ.get("KM_INGEST_TOKEN")
     if expected and token != expected:
         raise HTTPException(401, "bad or missing X-KM-Token")
+
+
+_check_token = check_token
+
+
+def store_packet(packet: NodePacket, extra: Optional[dict] = None) -> None:
+    """Validate and append one reading to the readings file. Used by the 4G intake and the LoRaWAN bridge."""
+    for v in packet.m:
+        if v is not None and not 0.0 <= v <= 100.0:
+            raise HTTPException(422, "moisture readings must be between 0 and 100 percent, or null for a failed probe")
+    READINGS_FILE.parent.mkdir(exist_ok=True)
+    row = {"received_at": datetime.now().isoformat(timespec="seconds"), **packet.model_dump(), **(extra or {})}
+    with READINGS_FILE.open("a") as f:
+        f.write(json.dumps(row) + "\n")
 
 
 @router.post("/api/ingest")
 def ingest(packet: NodePacket, x_km_token: Optional[str] = Header(default=None)):
     """Store one reading from a field node. Set KM_INGEST_TOKEN to require a shared secret."""
     _check_token(x_km_token)
-    for v in packet.m:
-        if v is not None and not 0.0 <= v <= 100.0:
-            raise HTTPException(422, "moisture readings must be between 0 and 100 percent, or null for a failed probe")
-    READINGS_FILE.parent.mkdir(exist_ok=True)
-    row = {"received_at": datetime.now().isoformat(timespec="seconds"), **packet.model_dump()}
-    with READINGS_FILE.open("a") as f:
-        f.write(json.dumps(row) + "\n")
+    store_packet(packet)
     return {"saved": True, "next_sleep_s": NEXT_SLEEP_S}
 
 

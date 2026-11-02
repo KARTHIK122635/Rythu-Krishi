@@ -8,3 +8,4 @@ data/feedback.jsonl
 data/readings.jsonl
 
 hardware/firmware/.pio/
+hardware/firmware_lora/include/secrets.h

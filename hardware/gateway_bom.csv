@@ -1,0 +1,7 @@
+ref,part,qty,role,notes_check_before_buying
+G1,Outdoor LoRaWAN gateway for the IN865 band with 4G or Ethernet backhaul (8-channel class),1,Hears every node in the village and forwards frames to the network server,"Buy a ready-made gateway, do not build one. Confirm it supports the Indian 865-867 MHz plan (IN865), is rated for outdoor use, and can run a packet forwarder that your network server accepts. Get quotes and check whether it needs any approval."
+G2,"Outdoor antenna for 865 MHz on a mast, with low-loss cable",1,Range,"Mount high with clear line of sight. Keep the cable short, because every metre costs signal. Add a lightning arrestor where lightning is common."
+G3,"Solar panel and battery sized for the gateway, or mains power where available",1,Power,"A gateway draws far more than a node, so size it from its datasheet current. Mains with a backup battery is more reliable if a building has power."
+G4,SIM with a data plan (4G backhaul) or a wired link,1,Backhaul,Gateway traffic is small. Check the operator's plan and the signal at mast height.
+G5,"Weatherproof box, surge protection, earthing kit and mast mount",1,Protection,Not optional in monsoon and lightning conditions.
+G6,"Network server: a small cloud server running ChirpStack, or an account on The Things Stack",1,Decrypts frames and forwards decoded packets to /api/lorawan/uplink,Self-hosting needs someone to maintain it. A hosted service has fair-use limits on airtime.

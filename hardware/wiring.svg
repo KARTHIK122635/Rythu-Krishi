@@ -13,7 +13,7 @@
       .d{stroke:#1565c0;stroke-width:2;fill:none} .sw{stroke:#6a1b9a;stroke-width:2;stroke-dasharray:6 4;fill:none}
     </style>
   </defs>
-  <text x="20" y="30" class="t h" font-size="20">KM-01 field node: block wiring (pin numbers match hardware/firmware/src/config.h)</text>
+  <text x="20" y="30" class="t h" font-size="20">KM-01 field node (LoRaWAN): block wiring (pins match hardware/firmware_lora/include/config_lora.h)</text>
   <text x="20" y="52" class="s">Red = power, blue = data, purple dashed = switched power (GPIO controls a load switch), black = ground. Check every sensor datasheet before connecting.</text>
 
   <!-- power chain -->
@@ -39,10 +39,10 @@
     <text x="395" y="394">GPIO13: DHT22 data</text>
     <text x="395" y="416">GPIO25 RX, GPIO26 TX: RS485 transceiver</text>
     <text x="395" y="438">GPIO27: RS485 direction (DE and RE)</text>
-    <text x="395" y="460">GPIO23: sensor power switch</text>
-    <text x="395" y="482">GPIO22: NPK power enable</text>
-    <text x="395" y="504">GPIO5: modem power switch</text>
-    <text x="395" y="526">GPIO16 RX, GPIO17 TX: modem UART</text>
+    <text x="395" y="460">GPIO21: sensor power switch (Q1)</text>
+    <text x="395" y="482">GPIO22: NPK power enable (Q2)</text>
+    <text x="395" y="504">GPIO18 SCK, 19 MISO, 23 MOSI, 5 NSS: LoRa SPI</text>
+    <text x="395" y="526">GPIO4 DIO0, 33 DIO1, 14 RESET: LoRa control</text>
     <text x="395" y="560">Sleeps between readings: 30 minutes.</text>
     <text x="395" y="582">3.3 V logic only: no 5 V signals on any pin.</text>
   </g>
@@ -53,7 +53,7 @@
   <rect class="sen" x="20" y="400" width="270" height="70"/><text x="35" y="426" class="t h">DHT22 air sensor</text><text x="35" y="448" class="s">10k pull-up to 3.3 V on the data line</text>
   <rect class="sen" x="20" y="500" width="270" height="70"/><text x="35" y="526" class="t h">Battery voltage divider</text><text x="35" y="548" class="s">100k + 100k from battery + to ground</text>
   <path class="d" d="M290 335H380"/><path class="d" d="M290 435H380"/><path class="d" d="M290 535H380"/>
-  <path class="sw" d="M205 232L205 285H150V300" /><rect class="pwr" x="20" y="205" width="185" height="55"/><text x="30" y="228" class="t h">Load switch Q1</text><text x="30" y="248" class="s">GPIO23 gates 3.3 V to probes + DHT22</text>
+  <path class="sw" d="M205 232L205 285H150V300" /><rect class="pwr" x="20" y="205" width="185" height="55"/><text x="30" y="228" class="t h">Load switch Q1</text><text x="30" y="248" class="s">GPIO21 gates 3.3 V to probes + DHT22</text>
 
   <!-- right: NPK -->
   <rect class="sen" x="760" y="330" width="320" height="86"/><text x="775" y="356" class="t h">NPK soil sensor (RS485 / Modbus RTU)</text><text x="775" y="378" class="s">supply and baud rate from its datasheet</text><text x="775" y="398" class="s">A and B lines to the transceiver</text>
@@ -62,10 +62,10 @@
   <rect class="pwr" x="905" y="270" width="165" height="0"/>
   <path class="sw" d="M970 260V330"/><text x="980" y="300" class="s">switched by Q2 (GPIO22)</text>
 
-  <!-- modem -->
-  <rect class="box" x="760" y="560" width="320" height="110"/><text x="775" y="586" class="t h">4G Cat-1 modem + antenna</text><text x="775" y="608" class="s">own supply from the battery rail through Q3 (GPIO5)</text><text x="775" y="628" class="s">needs a strong, low-impedance supply: current peaks</text><text x="775" y="648" class="s">during transmission. Put a large capacitor at its supply.</text>
-  <path class="d" d="M710 600H760"/><path class="sw" d="M805 190V545H850V560"/>
+  <!-- radio -->
+  <rect class="box" x="760" y="560" width="320" height="110"/><text x="775" y="586" class="t h">LoRa module (SX1276 / RFM95)</text><text x="775" y="608" class="s">865-867 MHz band. SPI to the ESP32, 3.3 V rail.</text><text x="775" y="628" class="s">Sleeps by itself, so it needs no power switch.</text><text x="775" y="648" class="s">Always connect the antenna before powering it.</text>
+  <path class="d" d="M710 600H760"/>
 
-  <text x="20" y="700" class="s">Not drawn: the 10k DHT22 pull-up, decoupling capacitors, and a ferrite or TVS on long sensor cables (add them on the real board).</text>
+  <text x="20" y="700" class="s">Not drawn: the 10k DHT22 pull-up, a 100 uF capacitor near the LoRa module, decoupling capacitors, and a ferrite or TVS on long sensor cables.</text>
   <text x="20" y="722" class="s">Mount the electronics above ground in the sealed box. Only the probes and the NPK sensor go in the soil.</text>
 </svg>

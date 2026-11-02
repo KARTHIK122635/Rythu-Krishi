@@ -1,154 +1,144 @@
-# Kisan Mitra field node KM-01: hardware build guide
+# Kisan Mitra field node KM-01 (LoRaWAN): hardware build guide
 
-Status: **first design, not yet built or tested on real hardware.** The server side (`/api/ingest`) and the calibration helper are tested; the wiring, firmware and power figures below are a starting design to be proved on your bench. Where a number is an assumption, it says so.
+Status: **first design, not yet built or tested on real hardware, and the firmware has not been compiled.** What has been tested: the 21-byte payload format (the C++ encoder and the Python decoder agree on shared test vectors), the server bridge that receives uplinks (`/api/lorawan/uplink`, 79 backend tests pass), and the airtime calculator. Wiring, firmware, power figures and radio range are a starting design to prove on your bench and in the field. Where a number is an assumption, it says so.
 
-What you are building: a solar-powered box in the field that wakes every 30 minutes, reads three soil-moisture probes, an NPK sensor, air temperature and humidity and its own battery, sends one small JSON packet to the Kisan Mitra server over 4G, and goes back to sleep.
+What you are building: a solar-powered box that wakes every 30 minutes, reads three soil-moisture probes, an NPK sensor, air temperature and humidity and its own battery, sends one 21-byte LoRaWAN message, and sleeps. A **village gateway** (see `GATEWAY_GUIDE.md`) hears it and forwards it, through a network server, to the Kisan Mitra backend.
 
-Files in this folder: `wiring.svg` (block wiring), `bom.csv` (parts), `firmware/` (ESP32 code, PlatformIO), `tools/simulate_node.py` (a fake node for testing the server) and `tools/fit_npk_calibration.py` (turns lab results into calibration numbers).
+```
+field node --LoRa 865 MHz--> gateway --4G or wired--> network server --HTTPS--> /api/lorawan/uplink --> data/readings.jsonl
+```
+
+Files here: `wiring.svg`, `bom.csv` (node parts), `gateway_bom.csv`, `GATEWAY_GUIDE.md`, `firmware_lora/` (this node), `firmware_4g/` (an older design with a 4G modem on every node, kept as an alternative), `tools/` (fake node, NPK calibration fit, LoRa airtime calculator).
 
 ---
 
-## 1. Decide the connection first
+## 1. Why this design
 
-| Option | Good for | Cost and catch |
+- **LoRaWAN** is a standard: every message is encrypted and signed per device, any compliant gateway can serve any node, and you can add gateways as you grow.
+- **One gateway per village** serves many nodes, so each node needs only a cheap radio and no SIM or data plan.
+- **The catch:** you must install and power a gateway, someone must maintain the network server, and a lost message is not retried (see section 8). Range depends on terrain and crops: walk-test before you commit.
+- The **865-868 MHz** band is licence-exempt in India under the 2021 DoT rules for low-power short-range devices ([rule text](https://www.thc.nic.in/Central%20Governmental%20Rules/use%20of%20low%20power%20Equipment%20in%20the%20frequency%20band%20865%20to%20868%20MHz%20for%20Short%20Range%20Devices%20Exemption%20from%20Licence%20Rules,2021.pdf), not opened by us). Sources disagree on the allowed power, so read the rule, and check whether selling the device needs type approval.
+
+## 2. The message
+
+The node sends 21 bytes on LoRaWAN port 10. The layout is in `firmware_lora/include/km_payload.h` and is decoded by `backend/app/lorawan.py`:
+
+| Bytes | Field | Notes |
 |---|---|---|
-| **A. 4G modem on every node (recommended for the pilot)** | 10 to 20 farms. No gateway to install. | Each node needs a modem and a data plan. Check 4G signal at the field before anything else. |
-| B. LoRa nodes plus one gateway per village | 100s of nodes, cheaper per node | Needs a gateway, its power and backhaul, and a bigger software build. Sensible after the pilot. The 865-868 MHz band is licence-exempt in India under the 2021 DoT rules for low-power short-range devices ([rule text](https://www.thc.nic.in/Central%20Governmental%20Rules/use%20of%20low%20power%20Equipment%20in%20the%20frequency%20band%20865%20to%20868%20MHz%20for%20Short%20Range%20Devices%20Exemption%20from%20Licence%20Rules,2021.pdf)); sources disagree on the power limit, so read the rule, and check whether commercial sale needs type approval. |
-| C. Wi-Fi | Demos only | Farms rarely have Wi-Fi. |
+| 0 | version | 1 |
+| 1-2 | sequence number | counts uplinks |
+| 3-8 | moisture x3 | percent x 100; 0xFFFF = probe failed |
+| 9-14 | N, P, K | raw mg/kg, or calibrated kg/ha when the flag is set; 0xFFFF = not available |
+| 15-16 | air temperature | tenths of a degree; 0x7FFF = failed |
+| 17 | humidity | percent; 0xFF = failed |
+| 18-19 | battery | millivolts |
+| 20 | flags | bit 0: NPK values are calibrated kg/ha |
 
-The pilot design below uses option A. Avoid 2G-only modules. First walk to the plot with a phone and check that mobile data works at ground level.
-
-## 2. How it fits together
-
-```
-solar panel -> charge controller -> battery -> fuse -> battery rail
-battery rail -> ESP32 board (3.3 V)
-             -> load switch Q1 -> 3 moisture probes + DHT22
-             -> boost converter + switch Q2 -> NPK sensor -> RS485 transceiver -> ESP32
-             -> load switch Q3 -> 4G modem -> mobile network -> server /api/ingest
-```
-
-See `wiring.svg` for pins. Every sensor is switched off between readings. That is the main way to make a small battery last.
-
-**The packet** (matches the simulated feed in the console, plus a few fields):
-
-```json
-{"node":"KM-01","fw":"0.1","seq":42,"m":[33.6,32.9,null],"n":null,"p":null,"k":null,
- "nr":150,"pr":12,"kr":90,"ta":31.2,"rh":55,"bat":3.92,"rssi":-97}
-```
-
-`m` is soil moisture percent for each probe. A failed probe is **null**, never 0, so the sensor-health checks can catch it. `n`, `p`, `k` are in kg/ha (Soil Health Card units) and only appear after calibration; until then the node sends the raw `nr`, `pr`, `kr` in mg/kg.
+A failed sensor is sent as "failed", never as zero, so the sensor-health checks can catch it. Signal strength is added by the gateway, not the node.
 
 ## 3. Parts
 
-The full list is in `bom.csv`. Things to know before you buy:
+See `bom.csv`. Things to know before you buy:
 
-- **The deck's kit price (about ₹9,100) covers six items only:** ESP32, modem, three probes, DHT22, NPK sensor, and a panel with battery. The list also needs a charge controller, load switches, a 3.3 V RS485 transceiver, a boost converter, a fuse, an enclosure, cable glands, a mounting pole, sealing material, wiring and a SIM data plan. Those have no price in the deck, so the real kit cost is higher. Get quotes and update the business case.
-- **NPK sensor:** buy one model, get its datasheet, and note the supply voltage, current draw, baud rate and register addresses. Tutorials disagree (for example on the default baud rate), so use your own datasheet.
-- **Voltage levels:** the ESP32 is 3.3 V. Use a 3.3 V RS485 transceiver module, and never feed 5 V into a pin.
+- **The deck's kit price (about ₹9,100) covers only six items.** The list also needs a charge controller, load switches, a 3.3 V RS485 transceiver, a boost converter, a fuse, an enclosure, cable glands, a mounting pole, sealing material and wiring. These have no price in the deck, so the real node cost is higher. The **gateway** (`gateway_bom.csv`) is a further cost shared by all the nodes it serves. Get quotes and update the business case.
+- **Radio module:** buy the 865-868 MHz version, with a matching antenna. Never power it without the antenna connected.
+- **NPK sensor:** get its datasheet and note supply voltage, current, baud rate and register addresses. Tutorials disagree, so use your own datasheet.
+- **Voltage levels:** the ESP32 is 3.3 V. Use a 3.3 V RS485 transceiver; never put 5 V on a pin.
 
-## 4. Power budget
-
-Measure these on your bench with a USB power meter or a series ammeter; do not trust datasheet figures alone. The numbers below are **assumptions to be replaced by measurements**:
+## 4. Power budget (assumptions to replace with your measurements)
 
 | Phase | Time | Average current (assumed) | Charge |
 |---|---|---|---|
 | Read sensors incl. NPK | 15 s | 150 mA | 0.63 mAh |
-| Modem session | 45 s | 300 mA | 3.75 mAh |
-| Deep sleep, everything switched off | about 1,740 s | 1 mA | 0.48 mAh |
-| **Per 30-minute cycle** | | | **about 4.9 mAh** |
+| Radio start-up and session restore | 2 s | 80 mA | 0.04 mAh |
+| Transmit and two receive windows | about 0.3 s at 100 mA, about 2 s at 15 mA | | 0.02 mAh |
+| Deep sleep, everything switched off | about 1,780 s | 1 mA | 0.49 mAh |
+| **Per 30-minute cycle** | | | **about 1.2 mAh** |
 
-That is about 233 mAh a day (48 cycles), or about 0.86 Wh. A 2,500 mAh cell would last roughly 8 days with no sun after a 20% reserve. If you assume 4 peak-sun-hours and 60% system efficiency, the panel must supply about 0.36 W on average, so a 3 W panel leaves a wide margin. The weak points are usually the dev-board sleep current (often much higher than the chip alone), modem current peaks, and dust on the panel. If sleep current is 10 mA instead of 1, the daily draw almost triples.
+That is about 57 mAh a day, or about 0.21 Wh. A 2,500 mAh cell would last about five weeks with no sun after a 20% reserve. With 4 peak-sun-hours and 60% system efficiency (assumptions), the panel must supply under 0.1 W on average, so a small 1-3 W panel leaves a wide margin. The weak points are the dev-board sleep current (often far above the chip's own; if it is 10 mA instead of 1 the daily draw is about six times higher), dust on the panel and battery ageing in heat. Without the 4G modem the power budget is much easier than in the 4G design.
+
+**Airtime.** Run `python hardware/tools/lora_airtime.py`. For our message at 48 uplinks a day: SF7 about 77 ms (4 s a day), SF9 about 250 ms (12 s), SF10 about 450 ms (22 s), SF12 about 1.8 s (87 s). Public networks such as The Things Network set a fair-use limit on daily airtime per device (it has been about 30 seconds a day; confirm the current policy). A node at the edge of range that falls back to SF11 or SF12 can exceed it, so either self-host the network server, report hourly, or place a gateway closer.
 
 ## 5. Build order: prove each stage before adding the next
 
-Use a breadboard first. Tool: `pio run` in `firmware/` builds, `pio run -t upload` flashes, `pio device monitor` shows the serial log.
+Breadboard first. Firmware: `pio run` in `firmware_lora/`, `pio run -t upload`, `pio device monitor`.
 
-1. **ESP32 alone.** Flash the firmware with nothing connected. It should print readings (moisture NAN, battery near zero) and sleep. Measure sleep current. Fix it now if it is above your budget.
-2. **Battery divider (GPIO36).** Connect 100k + 100k. Compare the printed battery voltage with a multimeter. Adjust `DIVIDER_RATIO` if they differ.
-3. **Moisture probes.** Connect one probe at a time. Record the raw value in dry air and in a glass of water, per probe, into `MOISTURE_RAW_DRY` and `MOISTURE_RAW_WET` in `config.h`. Unplug a probe: it must report failed (NAN), not a number.
-4. **DHT22.** Check temperature and humidity against a thermometer.
-5. **Power gating.** Switch the sensor rail with Q1 and confirm the sensors draw nothing while asleep.
-6. **NPK sensor.** Read its datasheet, set `NPK_BAUD` and the three register addresses, then set `NPK_REGISTERS_CONFIRMED` to 1. Put the sensor in a cup of damp soil and check you get plausible numbers. Wiring errors are the usual cause of silence.
-7. **Modem.** Put in the SIM, set `APN`, and watch the serial log for network registration and signal. Test from the real plot.
-8. **Server link.** Start the backend with a token, set `SERVER_HOST`, `SERVER_PORT` and `INGEST_TOKEN`, and watch `data/readings.jsonl`. Before the hardware is ready you can test the server with `python hardware/tools/simulate_node.py --token <token>`.
-9. **Enclosure and install.** See section 7.
-10. **Soak test.** Run on the bench in the sun for at least two weeks (section 8).
+1. **ESP32 alone.** Copy `include/secrets.example.h` to `include/secrets.h`. Flash with nothing connected: it should print readings (moisture failed), report that the radio is missing, and sleep. Measure the sleep current now; fix it if it is above budget.
+2. **Battery divider (GPIO36).** Compare the printed battery voltage with a multimeter. Adjust `DIVIDER_RATIO`.
+3. **Moisture probes.** One at a time: record the raw value in dry air and in water into `MOISTURE_RAW_DRY` and `MOISTURE_RAW_WET`. An unplugged probe must report failed.
+4. **DHT22.** Check against a thermometer.
+5. **Power gating.** Confirm the switched sensor rail draws nothing while asleep.
+6. **NPK sensor.** Read its datasheet, set `NPK_BAUD` and the register addresses in `config_lora.h`, then set `NPK_REGISTERS_CONFIRMED` to 1. Test in damp soil.
+7. **Radio.** Connect the LoRa module with its **antenna attached**. Confirm the node starts the radio without errors.
+8. **Gateway and network server.** Set up the gateway and register the node (see `GATEWAY_GUIDE.md`). Put the node 5-10 m from the gateway, with a wall in between if possible; very close nodes can overload the gateway receiver. Watch for the join and the first uplink in the network server's live view.
+9. **Server link.** Point the network server's HTTP integration at `/api/lorawan/uplink` with the `X-KM-Token` header; check `data/readings.jsonl`.
+10. **Field range test**, then **enclosure and install** (section 7), then a **two-week soak test** (section 9).
 
-Server for step 8:
-
-```bash
-cd backend && KM_INGEST_TOKEN=choose-a-long-random-string ../.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
-
-Use HTTPS (`USE_TLS 1`) in the field. With `USE_TLS 0` the token travels unencrypted.
+To test the server before any hardware exists: `python hardware/tools/simulate_node.py` (4G-style JSON packets) or post a sample uplink body to `/api/lorawan/uplink`; the tests in `backend/tests/test_lorawan.py` show the formats.
 
 ## 6. Calibration (do not skip: raw readings are not the truth)
 
-**Moisture.** The two-point calibration (dry air, water) gives a rough percent. Check it in your soil: take a sample, weigh it, dry it in an oven at 105 degrees C until the weight stops changing, and weigh again. Water content by weight times the soil's bulk density gives volume percent. Compare that with the probe at several wetness levels. If the probe is off by more than your tolerance, adjust per probe. Cheap probes differ from each other, so calibrate each one.
+**Moisture.** The two-point calibration (dry air, water) gives a rough percent. Check it in your soil: take a sample, weigh it, dry it in an oven at 105 degrees C until the weight stops changing, weigh again. Water content by weight times the soil's bulk density gives volume percent. Compare with the probe at several wetness levels and adjust per probe. Cheap probes differ from each other, so calibrate each one.
 
-**NPK.** This is the part to be most careful with.
-
-- Cheap sensors report **mg/kg** but the engine works in **kg/ha**. For a 15 cm layer of typical soil, 1 mg/kg is roughly 2 kg/ha, but that depends on bulk density and depth. The factor in `config.h` is a placeholder.
-- Collect at least 5 soils that span low to high, read each with the sensor, send the same soil to a Soil Health Card lab, and put the pairs in a CSV (`nutrient,sensor_mgkg,lab_kgha`). Run `python hardware/tools/fit_npk_calibration.py samples.csv`. It prints the `NPK_SCALE` and `NPK_OFFSET` lines and tells you if the fit is poor.
-- If the correlation is weak, **do not use the sensor for that nutrient.** Keep `NPK_CALIBRATED 0`; the node then sends only raw numbers, and the engine falls back to the farmer's Soil Health Card values.
-- Re-check at the start of each season. Cheap probes drift.
+**NPK.** Be most careful here.
+- Cheap sensors report **mg/kg**, but the engine works in **kg/ha**. For a 15 cm layer of typical soil, 1 mg/kg is roughly 2 kg/ha, but it depends on bulk density and depth.
+- Take at least 5 soils from low to high, read each with the sensor, send the same soils to a Soil Health Card lab, put the pairs in a CSV (`nutrient,sensor_mgkg,lab_kgha`), and run `python hardware/tools/fit_npk_calibration.py samples.csv`. It prints the `NPK_SCALE` and `NPK_OFFSET` lines and warns if the fit is poor.
+- If the correlation is weak, **do not use the sensor for that nutrient.** Keep `NPK_CALIBRATED 0`; the node then sends raw numbers (flag clear) and the server stores them but keeps them out of the advice.
+- Re-check at the start of each season; cheap probes drift.
 
 ## 7. Installing in the field
 
-- Bury the moisture probes at about 15 cm, in firm contact with the soil, with no air gap. Seal the board edge and cable joint with epoxy or conformal coating; the bare board edge is the usual failure.
-- Put the NPK sensor in undisturbed soil near the probes. Moist soil improves contact.
-- The electronics box stays above ground on a pole, shaded from direct sun if you can, with a breather plug so condensation can escape. Cable glands on every entry, with a drip loop in each cable.
-- Face the panel south, tilted about the latitude of the site (Tirupati is about 13.6 degrees), clear of shade.
-- Stake and label the plot and record the GPS position. Photograph the install.
-- Protect against animals and theft: bury or conduit the cables and use a locked box if you can.
+- Bury the moisture probes at about 15 cm in firm contact with the soil, with no air gap. Seal the board edge and cable joint with epoxy or conformal coating.
+- Put the NPK sensor in undisturbed soil near the probes.
+- The electronics box goes above ground on a pole, shaded if possible, with a breather plug. Cable glands on every entry, with a drip loop in each cable.
+- Mount the antenna upright, clear of metal and as high as practical; the radio range depends on it. Keep the antenna cable short.
+- Face the panel south, tilted about the site latitude (Tirupati is about 13.6 degrees), clear of shade.
+- Stake and label the plot, record the GPS position and photograph the install. Protect against animals and theft.
 
-## 8. Acceptance tests before any farm trial
+## 8. Behaviour to expect
 
-These pass marks are suggestions of ours, not standards; agree them with your agronomist.
+- **Lost messages are not retried.** The node sends unconfirmed uplinks, so a message the gateway misses is gone. The server should treat a reading older than a few hours as stale rather than use it (to add to the engine). A later version can send a confirmed uplink every Nth message.
+- **Class A:** the node only receives right after it sends, so changing its settings from the server is slow. This version does not act on downlinks.
+- **Sessions:** the node keeps its LoRaWAN session in RTC memory and the join nonces in flash, so it does not rejoin on every wake. After a power loss it rejoins automatically.
 
-- Two weeks outdoors with no manual reset: the node keeps reporting, the battery never falls below your cut-off, and no water gets in.
-- At least about 95% of expected packets arrive (the node queues up to 4 unsent packets and retries).
+## 9. Acceptance tests before any farm trial
+
+These pass marks are suggestions of ours; agree them with your agronomist.
+- Two weeks outdoors with no manual reset: the node keeps reporting, the battery stays above the cut-off, no water gets in.
+- At least about 90% of expected uplinks arrive at the server over those two weeks, with the gateway powered the whole time.
 - Moisture agrees with the oven-dry check within about 3 percentage points at three wetness levels.
-- A removed probe shows up as null, and the server's sensor-health check flags it.
+- A removed probe shows up as failed, and the server's sensor-health check flags it.
 - NPK agrees with the lab after calibration, or the node is documented as moisture-only.
+- Range: measure signal strength at the real field positions, not only at the bench.
 
-## 9. Safety
+## 10. Safety and compliance
 
-- Lithium cells need a protection circuit, a fuse on the positive wire, and charging that matches the chemistry. A sealed box in the sun can get hot; Li-ion should not be charged much above about 45 degrees C. LiFePO4 handles heat better.
-- Never short or puncture a cell; do not charge a damaged one.
-- Keep wiring dry and insulated. Switch off and disconnect the battery before changing wiring.
-- Keep all 12 V parts away from the 3.3 V signals.
-
-## 10. Compliance
-
-- A SIM for a node may need registration with the operator; ask for an IoT or M2M plan.
-- If you later use LoRa, see the band rule in section 1.
-- Check whether the finished device needs any approval before you sell it. Take advice from a lawyer or the operator.
-- Data from farms is personal data once it is tied to a person; follow the data-protection law when you add accounts.
+- Lithium cells need a protection circuit, a fuse on the positive wire and charging that matches the chemistry. A sealed box in the sun gets hot; Li-ion should not be charged much above about 45 degrees C, and LiFePO4 copes better. Never short or puncture a cell.
+- Switch off and disconnect the battery before changing wiring; keep 12 V parts away from 3.3 V signals.
+- Gateway mast and antenna: earthing and lightning protection are mandatory; see the gateway guide.
+- Check the band and approval rules in section 1 before deploying or selling devices. Data from farms is personal data once it is tied to a person; follow the data-protection law when you add accounts.
 
 ## 11. Troubleshooting
 
 | Symptom | Likely cause |
 |---|---|
-| Moisture always NAN | Probe unplugged or shorted, wrong ADC pin, sensor power switch not on |
-| Moisture jumps around | Poor soil contact, unsealed board, long unshielded cable, low supply |
-| NPK silent | Wrong baud rate or registers, A and B lines swapped, no supply, direction pin wrong |
-| NPK values nonsense | Sensor in dry soil or air, not calibrated, wrong register map |
-| Modem does not answer | No power (Q3), brown-out on supply, wrong TX/RX, wrong module macro in `config.h` |
-| No network | No SIM data, wrong APN, no coverage at ground level, antenna not attached |
+| Radio init fails | SPI wires, 3.3 V supply, reset pin, wrong module type |
+| Join never succeeds | No gateway in range, wrong band (not IN865), wrong keys, device registered with the wrong LoRaWAN version or region |
+| Join works, nothing on the server | Network server integration URL or token wrong; uplink port is not 10; check the server's response code |
 | Server returns 401 | Token differs from `KM_INGEST_TOKEN` |
-| Server returns 422 | Packet out of range, for example moisture over 100 |
-| Battery drains fast | Dev board sleep current, modem failing to attach and retrying, switch not cutting power |
+| Server returns 422 | Payload is not 21 bytes or has the wrong version |
+| Moisture always failed | Probe unplugged or shorted, wrong ADC pin, sensor power switch off |
+| Moisture jumps around | Poor soil contact, unsealed board, long unshielded cable |
+| NPK silent | Wrong baud rate or registers, A and B swapped, no supply, direction pin wrong |
+| Many missed uplinks | Weak signal (move the antenna or gateway), node too close and overloading the gateway, gateway power or backhaul down |
+| Battery drains fast | Dev-board sleep current, a sensor rail not switching off, repeated failed joins |
 
 ## 12. What is not tested yet
 
-- All hardware behaviour: wiring, sleep current, modem handling, NPK reading, and power figures.
-- HTTPS from the modem (`TinyGsmClientSecure`) with your module.
-- Long-term drift, enclosure sealing and animal or theft problems.
-
-**The firmware has not been compiled yet.** I started a build, but the ESP32 toolchain is a large download and it did not finish, so expect to fix a few compile errors the first time you run `pio run`. The server side is covered by automated tests (`backend/tests/test_ingest.py`) and the simulator.
+- All hardware behaviour: wiring, sleep current, radio range, session restore after sleep, NPK reading and the power figures.
+- The firmware has **not been compiled**: I started a build, but the ESP32 toolchain download did not finish. Expect a few compile errors on the first `pio run`. The code follows RadioLib 7.8.1's published interface (checked against its header: `IN865`, `beginOTAA`, `loadBuffers`, `activateOTAA`, `sendReceive` and the persistence callbacks).
+- The uplink body formats for ChirpStack v4 and The Things Stack were checked against their documentation; check them against the version you install.
 
 ## 13. After the pilot
 
-Move from breadboard to a small custom PCB, add LoRa and a village gateway if you need scale, add over-the-air updates, and design for easy field replacement. Do these only after the pilot proves the sensors are worth deploying.
+Move from breadboard to a small PCB, add confirmed uplinks and remote setting changes, add a second gateway for redundancy, add alerts for silent nodes and stale readings, and design the node for easy replacement in the field.
