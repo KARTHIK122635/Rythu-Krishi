@@ -147,7 +147,7 @@ These pass marks are suggestions of ours, not standards; agree them with your ag
 - HTTPS from the modem (`TinyGsmClientSecure`) with your module.
 - Long-term drift, enclosure sealing and animal or theft problems.
 
-The firmware has been compiled; see the notes in the repository for the result. The server side is covered by automated tests (`backend/tests/test_ingest.py`).
+**The firmware has not been compiled yet.** I started a build, but the ESP32 toolchain is a large download and it did not finish, so expect to fix a few compile errors the first time you run `pio run`. The server side is covered by automated tests (`backend/tests/test_ingest.py`) and the simulator.
 
 ## 13. After the pilot
 
