@@ -44,7 +44,7 @@ add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" 
 add(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(30, 42, "Kisan Mitra field node KM-01 (LoRaWAN): board connections", 28, "700")
 text(30, 70, "Each line is one wire, drawn straight from the ESP32 pin to the module pin. Pin numbers are ESP32 GPIO numbers from firmware_lora/include/config_lora.h.", 15, "400", "#555")
-text(30, 92, "Module pin names vary by maker: match them to your datasheet before wiring.", 15, "400", "#555")
+text(30, 92, "Drawn by function, not by the physical side of the board (see esp32_pinout.png for the side each pin is on). Module pin names vary by maker: match them to your datasheet.", 15, "400", "#555")
 lx = 30
 for c, d, label in [(SIG, False, "signal wire"), (PWR, False, "3.3 V or battery power"), (SW, True, "switched 3.3 V (sensors only)"), (GND, False, "ground")]:
     wire_d = ' stroke-dasharray="8 5"' if d else ""
@@ -67,12 +67,12 @@ text((BX0 + BX1) // 2, BY0 + 34, "ESP32 DevKit", 24, "700", "#2a1a5e", "middle")
 text((BX0 + BX1) // 2, BY1 - 18, "3.3 V logic only: no 5 V on any pin", 14, "400", "#555", "middle")
 
 left_pins = list(zip(Y_PROBE, [("GPIO34", "moisture 1"), ("GPIO35", "moisture 2"), ("GPIO32", "moisture 3")])) + [
-    (Y_DHT, ("GPIO13", "DHT22 data")), (Y_DIV, ("GPIO36", "battery divider")), (Y_Q1, ("GPIO21", "sensor power switch")),
+    (Y_DHT, ("GPIO13", "DHT22 data")), (Y_DIV, ("GPIO36", "battery divider")), (Y_Q1, ("GPIO14", "sensor power switch")),
     (Y_3V3L, ("3V3", "3.3 V rail")), (Y_GNDL, ("GND", "ground"))]
 right_pins = list(zip(Y_LORA, [("GPIO18", "SPI clock"), ("GPIO19", "SPI MISO"), ("GPIO23", "SPI MOSI"), ("GPIO5", "SPI chip select"),
-                                ("GPIO4", "radio DIO0"), ("GPIO33", "radio DIO1"), ("GPIO14", "radio reset")])) + [
+                                ("GPIO4", "radio DIO0"), ("GPIO16", "radio DIO1"), ("GPIO17", "radio reset")])) + [
     (Y_RS[0], ("GPIO26", "RS485 TX")), (Y_RS[1], ("GPIO25", "RS485 RX")), (Y_RS[2], ("GPIO27", "RS485 direction")),
-    (Y_Q2, ("GPIO22", "NPK power enable")), (Y_3V3R, ("3V3", "3.3 V rail")), (Y_GNDR, ("GND", "ground"))]
+    (Y_Q2, ("GPIO33", "NPK power enable")), (Y_3V3R, ("3V3", "3.3 V rail")), (Y_GNDR, ("GND", "ground"))]
 for y, (pin, role) in left_pins:
     text(BX0 + 16, y + 5, pin, 17, "700", "#2a1a5e")
     text(BX0 + 100, y + 5, role, 13, "400", "#555")
@@ -131,7 +131,7 @@ text(RX1 - 14, Y_RS[1] + 5, "B", 15, "700", "#222", "end")
 # ---- Q2 + boost
 box(RX0, Y_Q2 - 50, RX1, Y_Q2 + 90, "#fff4d6", "#b07a00")
 text(RX0 + 14, Y_Q2 - 26, "Load switch Q2 + boost converter", 17, "700")
-text(RX0 + 20, Y_Q2 + 5, "EN (from GPIO22)", 14)
+text(RX0 + 20, Y_Q2 + 5, "EN (from GPIO33)", 14)
 wire(BX1, RX0, Y_Q2, SIG)
 text(RX0 + 14, Y_Q2 + 34, "VIN: battery rail   GND: ground", 13, "400", "#555")
 text(RX0 + 14, Y_Q2 + 56, "OUT: 5-12 V, set per sensor", 13, "400", "#555")

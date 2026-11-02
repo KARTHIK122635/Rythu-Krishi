@@ -8,7 +8,7 @@ What you are building: a solar-powered box that wakes every 30 minutes, reads th
 field node --LoRa 865 MHz--> gateway --4G or wired--> network server --HTTPS--> /api/lorawan/uplink --> data/readings.jsonl
 ```
 
-Files here: `esp32_pinout.png` (the ESP32 board with the pins we use), `board_connections.png` (pin-by-pin hookup picture; `.svg` is the editable version, made by `tools/make_board_diagram.py`), `wiring.svg` (block overview), `bom.csv` (node parts), `gateway_bom.csv`, `GATEWAY_GUIDE.md`, `firmware_lora/` (this node), `firmware_4g/` (an older design with a 4G modem on every node, kept as an alternative), `tools/` (fake node, NPK calibration fit, LoRa airtime calculator).
+Files here: `breadboard_wiring.png` (picture-style hookup with coloured jumper wires and a wire list), `esp32_pinout.png` (the ESP32 board with the pins we use), `board_connections.png` (pin-by-pin hookup picture; `.svg` is the editable version, made by `tools/make_board_diagram.py`), `wiring.svg` (block overview), `bom.csv` (node parts), `gateway_bom.csv`, `GATEWAY_GUIDE.md`, `firmware_lora/` (this node), `firmware_4g/` (an older design with a 4G modem on every node, kept as an alternative), `tools/` (fake node, NPK calibration fit, LoRa airtime calculator).
 
 ---
 

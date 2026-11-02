@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1290" width="1560" height="1290">
 <rect width="1560" height="1290" fill="#ffffff"/>
 <text x="30" y="42" font-size="28" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ESP32 DevKit (30-pin): the pins Kisan Mitra node KM-01 uses</text>
-<text x="30" y="70" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Common 30-pin ESP32 DevKit V1 layout, USB connector at the bottom. Boards from different makers differ: match each wire to the labels printed on YOUR board.</text>
+<text x="30" y="70" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Left pins: soil sensors, battery check, RS485 and the two power switches. Right pins: the LoRa radio. USB connector at the bottom. Boards from different makers differ: match each wire to the labels printed on YOUR board.</text>
 <text x="30" y="92" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Pin numbers are the ESP32 GPIO numbers in firmware_lora/include/config_lora.h.</text>
 <rect x="580" y="130" width="400" height="970" rx="14" fill="#14343f" stroke="#0a1e25" stroke-width="4"/>
 <rect x="640" y="146" width="280" height="140" rx="6" fill="#d9dde0" stroke="#8a9096" stroke-width="2"/>
@@ -54,9 +54,9 @@
 <circle cx="620" cy="576" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="576" r="4" fill="#14343f"/>
 <text x="640" y="581" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D33</text>
 <text x="686" y="581" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO33</text>
-<path d="M620 576H460" stroke="#5e35b1" stroke-width="3"/>
-<rect x="100" y="559" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
-<text x="446" y="581" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">LoRa DIO1</text>
+<path d="M620 576H460" stroke="#b07a00" stroke-width="3"/>
+<rect x="100" y="559" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text x="446" y="581" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">NPK power enable (Q2)</text>
 <circle cx="620" cy="622" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="622" r="4" fill="#14343f"/>
 <text x="640" y="627" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D25</text>
 <text x="686" y="627" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO25</text>
@@ -78,9 +78,9 @@
 <circle cx="620" cy="760" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="760" r="4" fill="#14343f"/>
 <text x="640" y="765" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D14</text>
 <text x="686" y="765" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO14</text>
-<path d="M620 760H460" stroke="#5e35b1" stroke-width="3"/>
-<rect x="100" y="743" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
-<text x="446" y="765" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">LoRa RESET  ·  pulses at boot</text>
+<path d="M620 760H460" stroke="#b07a00" stroke-width="3"/>
+<rect x="100" y="743" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text x="446" y="765" font-size="14" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">sensor power switch (Q1)  ·  pulses at boot</text>
 <circle cx="620" cy="806" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="620" cy="806" r="4" fill="#14343f"/>
 <text x="640" y="811" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">D12</text>
 <text x="686" y="811" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO12</text>
@@ -112,9 +112,9 @@
 <circle cx="940" cy="346" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="346" r="4" fill="#14343f"/>
 <text x="920" y="351" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D22</text>
 <text x="874" y="351" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO22</text>
-<path d="M940 346H1100" stroke="#b07a00" stroke-width="3"/>
-<rect x="1100" y="329" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
-<text x="1114" y="351" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">NPK power enable (Q2)</text>
+<path d="M940 346H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="329" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="351" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
 <circle cx="940" cy="392" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="392" r="4" fill="#14343f"/>
 <text x="920" y="397" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">TX0</text>
 <text x="874" y="397" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO1</text>
@@ -130,9 +130,9 @@
 <circle cx="940" cy="484" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="484" r="4" fill="#14343f"/>
 <text x="920" y="489" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D21</text>
 <text x="874" y="489" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO21</text>
-<path d="M940 484H1100" stroke="#b07a00" stroke-width="3"/>
-<rect x="1100" y="467" width="360" height="34" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
-<text x="1114" y="489" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">sensor power switch (Q1)</text>
+<path d="M940 484H1100" stroke="#9e9e9e" stroke-width="3"/>
+<rect x="1100" y="467" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
+<text x="1114" y="489" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
 <circle cx="940" cy="530" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="530" r="4" fill="#14343f"/>
 <text x="920" y="535" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D19</text>
 <text x="874" y="535" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO19</text>
@@ -154,15 +154,15 @@
 <circle cx="940" cy="668" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="668" r="4" fill="#14343f"/>
 <text x="920" y="673" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">TX2</text>
 <text x="874" y="673" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO17</text>
-<path d="M940 668H1100" stroke="#9e9e9e" stroke-width="3"/>
-<rect x="1100" y="651" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
-<text x="1114" y="673" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
+<path d="M940 668H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="651" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="673" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa RESET</text>
 <circle cx="940" cy="714" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="714" r="4" fill="#14343f"/>
 <text x="920" y="719" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RX2</text>
 <text x="874" y="719" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO16</text>
-<path d="M940 714H1100" stroke="#9e9e9e" stroke-width="3"/>
-<rect x="1100" y="697" width="360" height="34" rx="8" fill="#f2f2f2" stroke="#9e9e9e" stroke-width="2"/>
-<text x="1114" y="719" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">free</text>
+<path d="M940 714H1100" stroke="#5e35b1" stroke-width="3"/>
+<rect x="1100" y="697" width="360" height="34" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+<text x="1114" y="719" font-size="14" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa DIO1</text>
 <circle cx="940" cy="760" r="10" fill="#c9a227" stroke="#7a6310" stroke-width="2"/><circle cx="940" cy="760" r="4" fill="#14343f"/>
 <text x="920" y="765" font-size="15" font-weight="700" fill="#ffffff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">D4</text>
 <text x="874" y="765" font-size="12" font-weight="400" fill="#9fc5d3" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO4</text>
@@ -212,5 +212,5 @@
 <text x="1271" y="1171" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">do not use (boot or USB serial)</text>
 <text x="30" y="1210" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Power: feed the 3V3 pin from a low-dropout 3.3 V regulator that runs from the battery. Do not put a 3.7 V lithium cell on VIN: the board&#x27;s own regulator needs about 1 V of headroom and wastes battery.</text>
 <text x="30" y="1234" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Inputs only: GPIO34, 35, 36 and 39 cannot be outputs. They are used here only as analogue inputs (moisture probes and battery), which is correct.</text>
-<text x="30" y="1258" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Boot pins (GPIO0, 2, 12, 15) affect start-up: keep them unconnected. GPIO5 and GPIO14 are known to output a short signal at boot; the LoRa chip-select and reset lines tolerate it, but watch for it when testing.</text>
+<text x="30" y="1258" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Boot pins (GPIO0, 2, 12, 15) affect start-up: keep them unconnected. GPIO5 and GPIO14 are known to output a short signal at boot: the LoRa chip-select tolerates it, and on GPIO14 it only powers the sensors briefly.</text>
 </svg>

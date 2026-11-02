@@ -43,11 +43,11 @@ LEFT = [
     ("D34", "GPIO34", "moist", "moisture probe 1", "input only"),
     ("D35", "GPIO35", "moist", "moisture probe 2", "input only"),
     ("D32", "GPIO32", "moist", "moisture probe 3", "ADC1"),
-    ("D33", "GPIO33", "radio", "LoRa DIO1", ""),
+    ("D33", "GPIO33", "pwrsw", "NPK power enable (Q2)", ""),
     ("D25", "GPIO25", "rs485", "RS485 RX (from RO)", ""),
     ("D26", "GPIO26", "rs485", "RS485 TX (to DI)", ""),
     ("D27", "GPIO27", "rs485", "RS485 DE + RE", ""),
-    ("D14", "GPIO14", "radio", "LoRa RESET", "pulses at boot"),
+    ("D14", "GPIO14", "pwrsw", "sensor power switch (Q1)", "pulses at boot"),
     ("D12", "GPIO12", "avoid", "avoid: boot pin", "low at boot"),
     ("D13", "GPIO13", "moist", "DHT22 data", ""),
     ("GND", "", "gnd", "ground", ""),
@@ -55,15 +55,15 @@ LEFT = [
 ]
 RIGHT = [
     ("D23", "GPIO23", "radio", "LoRa MOSI", ""),
-    ("D22", "GPIO22", "pwrsw", "NPK power enable (Q2)", ""),
+    ("D22", "GPIO22", "free", "free", ""),
     ("TX0", "GPIO1", "avoid", "USB serial: leave free", ""),
     ("RX0", "GPIO3", "avoid", "USB serial: leave free", ""),
-    ("D21", "GPIO21", "pwrsw", "sensor power switch (Q1)", ""),
+    ("D21", "GPIO21", "free", "free", ""),
     ("D19", "GPIO19", "radio", "LoRa MISO", ""),
     ("D18", "GPIO18", "radio", "LoRa SCK", ""),
     ("D5", "GPIO5", "radio", "LoRa NSS (chip select)", "pulses at boot"),
-    ("TX2", "GPIO17", "free", "free", ""),
-    ("RX2", "GPIO16", "free", "free", ""),
+    ("TX2", "GPIO17", "radio", "LoRa RESET", ""),
+    ("RX2", "GPIO16", "radio", "LoRa DIO1", ""),
     ("D4", "GPIO4", "radio", "LoRa DIO0", ""),
     ("D2", "GPIO2", "free", "free (onboard LED, boot pin)", ""),
     ("D15", "GPIO15", "free", "free (boot pin)", ""),
@@ -74,7 +74,7 @@ RIGHT = [
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
 add(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 text(30, 42, "ESP32 DevKit (30-pin): the pins Kisan Mitra node KM-01 uses", 28, "700")
-text(30, 70, "Common 30-pin ESP32 DevKit V1 layout, USB connector at the bottom. Boards from different makers differ: match each wire to the labels printed on YOUR board.", 15, "400", "#555")
+text(30, 70, "Left pins: soil sensors, battery check, RS485 and the two power switches. Right pins: the LoRa radio. USB connector at the bottom. Boards from different makers differ: match each wire to the labels printed on YOUR board.", 15, "400", "#555")
 text(30, 92, "Pin numbers are the ESP32 GPIO numbers in firmware_lora/include/config_lora.h.", 15, "400", "#555")
 
 # ---- the board
@@ -142,7 +142,7 @@ for k in ["moist", "radio", "rs485", "pwrsw", "batt", "power", "gnd", "free", "a
 notes = [
     "Power: feed the 3V3 pin from a low-dropout 3.3 V regulator that runs from the battery. Do not put a 3.7 V lithium cell on VIN: the board's own regulator needs about 1 V of headroom and wastes battery.",
     "Inputs only: GPIO34, 35, 36 and 39 cannot be outputs. They are used here only as analogue inputs (moisture probes and battery), which is correct.",
-    "Boot pins (GPIO0, 2, 12, 15) affect start-up: keep them unconnected. GPIO5 and GPIO14 are known to output a short signal at boot; the LoRa chip-select and reset lines tolerate it, but watch for it when testing.",
+    "Boot pins (GPIO0, 2, 12, 15) affect start-up: keep them unconnected. GPIO5 and GPIO14 are known to output a short signal at boot: the LoRa chip-select tolerates it, and on GPIO14 it only powers the sensors briefly.",
 ]
 for i, n in enumerate(notes):
     text(30, ly + 70 + i * 24, n, 14)

@@ -15,8 +15,8 @@
 #define LORA_MOSI  23
 #define LORA_NSS    5
 #define LORA_DIO0   4
-#define LORA_DIO1  33
-#define LORA_RST   14
+#define LORA_DIO1  16        // RX2 pin: free on the 30-pin DevKit
+#define LORA_RST   17        // TX2 pin: free on the 30-pin DevKit
 
 // ---- sensors (ESP32 DevKit). Moisture and battery use ADC1 pins. ----------------------------------
 const int MOISTURE_PINS[3]   = {34, 35, 32};
@@ -24,8 +24,8 @@ const int MOISTURE_PINS[3]   = {34, 35, 32};
 #define PIN_BATTERY     36    // through a 100k / 100k divider (battery volts = pin volts x 2)
 #define DIVIDER_RATIO   2.0f
 #define PIN_DHT         13
-#define PIN_SENSOR_PWR  21    // switches 3.3 V to the moisture probes and the DHT22
-#define PIN_NPK_PWR     22    // enables the NPK sensor's supply rail
+#define PIN_SENSOR_PWR  14    // switches 3.3 V to the moisture probes and the DHT22
+#define PIN_NPK_PWR     33    // enables the NPK sensor's supply rail
 #define PIN_RS485_RX    25
 #define PIN_RS485_TX    26
 #define PIN_RS485_DE_RE 27    // driver / receiver enable of the RS485 transceiver (HIGH = transmit)
