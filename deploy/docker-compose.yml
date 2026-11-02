@@ -1,0 +1,88 @@
+# Kisan Mitra pilot server: ChirpStack (LoRaWAN network server, IN865) + the Kisan Mitra backend + HTTPS.
+# Based on the official chirpstack-docker example, with the changes a pilot needs:
+#   - IN865 only; secrets from .env; only Caddy (80/443) and the gateway UDP port are published;
+#   - the database, Redis and MQTT broker are reachable only inside the Docker network.
+# STATUS: not yet run: check it on a test server before relying on it.
+services:
+  chirpstack:
+    image: chirpstack/chirpstack:4
+    command: -c /etc/chirpstack
+    restart: unless-stopped
+    volumes:
+      - ./chirpstack:/etc/chirpstack
+    depends_on: [postgres, mosquitto, redis]
+    environment:
+      - MQTT_BROKER_HOST=mosquitto
+      - REDIS_HOST=redis
+      - POSTGRESQL_HOST=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - CHIRPSTACK_API_SECRET=${CHIRPSTACK_API_SECRET}
+
+  chirpstack-gateway-bridge:
+    # Receives the Semtech UDP packet-forwarder traffic from the village gateway (port 1700).
+    # UDP has no authentication: restrict this port to the gateway's address in the firewall (see README).
+    image: chirpstack/chirpstack-gateway-bridge:4
+    restart: unless-stopped
+    ports:
+      - "1700:1700/udp"
+    volumes:
+      - ./chirpstack-gateway-bridge:/etc/chirpstack-gateway-bridge
+    environment:
+      - INTEGRATION__MQTT__EVENT_TOPIC_TEMPLATE=in865/gateway/{{ .GatewayID }}/event/{{ .EventType }}
+      - INTEGRATION__MQTT__STATE_TOPIC_TEMPLATE=in865/gateway/{{ .GatewayID }}/state/{{ .StateType }}
+      - INTEGRATION__MQTT__COMMAND_TOPIC_TEMPLATE=in865/gateway/{{ .GatewayID }}/command/#
+    depends_on: [mosquitto]
+
+  postgres:
+    image: postgres:14-alpine
+    restart: unless-stopped
+    volumes:
+      - ./postgres/initdb:/docker-entrypoint-initdb.d
+      - postgresqldata:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=chirpstack
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=chirpstack
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save 300 1 --save 60 100 --appendonly no
+    volumes:
+      - redisdata:/data
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto:/mosquitto/config
+
+  km-backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      - KM_INGEST_TOKEN=${KM_INGEST_TOKEN}
+    volumes:
+      - kmdata:/app/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - CHIRP_HOST=${CHIRP_HOST}
+      - API_HOST=${API_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [chirpstack, km-backend]
+
+volumes:
+  postgresqldata:
+  redisdata:
+  kmdata:
+  caddydata:

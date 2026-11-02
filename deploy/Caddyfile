@@ -1,0 +1,10 @@
+# Caddy obtains and renews the HTTPS certificates. The host names come from .env and must resolve to this server.
+{$CHIRP_HOST} {
+	encode gzip
+	reverse_proxy chirpstack:8080
+}
+
+{$API_HOST} {
+	encode gzip
+	reverse_proxy km-backend:8000
+}

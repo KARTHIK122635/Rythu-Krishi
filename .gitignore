@@ -9,3 +9,5 @@ data/readings.jsonl
 
 hardware/firmware/.pio/
 hardware/firmware_lora/include/secrets.h
+deploy/.env
+deploy/backups/

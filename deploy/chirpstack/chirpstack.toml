@@ -1,0 +1,36 @@
+# ChirpStack v4 configuration for the Kisan Mitra pilot: IN865 only.
+# Based on the official chirpstack-docker example; secrets come from environment variables ($NAME is substituted
+# by ChirpStack when the variable is set).
+[logging]
+  level="info"
+
+[postgresql]
+  dsn="postgres://chirpstack:$POSTGRES_PASSWORD@$POSTGRESQL_HOST/chirpstack?sslmode=disable"
+  max_open_connections=10
+  min_idle_connections=0
+
+[redis]
+  servers=[
+    "redis://$REDIS_HOST/",
+  ]
+  tls_enabled=false
+  cluster=false
+
+[network]
+  # A private network: the example NetID is fine while you only use your own gateways and devices.
+  net_id="000000"
+  enabled_regions=[
+    "in865",
+  ]
+
+[api]
+  bind="0.0.0.0:8080"
+  # Generate with:  openssl rand -base64 32     Changing it signs everyone out.
+  secret="$CHIRPSTACK_API_SECRET"
+
+[integration]
+  enabled=["mqtt"]
+
+  [integration.mqtt]
+    server="tcp://$MQTT_BROKER_HOST:1883/"
+    json=true

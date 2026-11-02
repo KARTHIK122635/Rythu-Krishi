@@ -12,6 +12,8 @@ nodes (865 MHz) -> gateway (antenna on a mast) -> 4G or wired link -> network se
 
 One gateway can serve many nodes in line of sight. Two gateways covering the same area add redundancy.
 
+**Decision: self-host ChirpStack for the pilot.** The ready-to-adapt server kit, with the step-by-step set-up, is in `deploy/` (see `deploy/README.md`). It is written from ChirpStack's official example and documentation but has not been run yet. The rest of this guide stays valid; steps 3 and 4 below are described in more detail there.
+
 ## 2. Choose a network server
 
 | | ChirpStack (self-hosted) | The Things Stack (hosted) |
@@ -28,7 +30,7 @@ Both forward uplinks to an HTTP address. Our bridge accepts either format.
 1. **Gateway.** Install it, give it power and a backhaul link, set its region to the Indian 865-867 MHz plan (IN865), and register it on the network server. Confirm the server shows it "last seen" recently.
 2. **Application and device.** Create an application, then register the node with **OTAA**: region IN865, class A. RadioLib's starter notes recommend registering the device as LoRaWAN 1.1.0 with an all-zero JoinEUI; let the console generate the DevEUI, AppKey and NwkKey. Give the device a short name made of letters, digits, dashes or underscores (for example `KM-01`); that name becomes the node ID in our readings.
 3. **Keys.** Copy the DevEUI, AppKey and NwkKey into `hardware/firmware_lora/include/secrets.h` (kept out of git). Never commit keys. Use different keys for every node.
-4. **Forwarding.** Add an HTTP integration (ChirpStack) or a webhook for uplink messages (Things Stack) pointing at `https://<your-server>/api/lorawan/uplink`, with a custom header `X-KM-Token` carrying the value of `KM_INGEST_TOKEN`. ChirpStack also posts join and status events to the same address; the bridge ignores everything except uplinks on port 10.
+4. **Forwarding.** Add an HTTP integration (ChirpStack; its API definition confirms a headers list, JSON or Protobuf encoding, and a single event endpoint that receives `?event=up` and other event types) or a webhook for uplink messages (Things Stack) pointing at `https://<your-server>/api/lorawan/uplink`, with a custom header `X-KM-Token` carrying the value of `KM_INGEST_TOKEN`. ChirpStack also posts join and status events to the same address; the bridge ignores everything except uplinks on port 10.
 5. **Check.** Power the node, watch the live view for the join and the first uplink, then look at `data/readings.jsonl` or `GET /api/nodes/<name>/latest`.
 
 Always use HTTPS between the network server and our backend, because the token travels in the header.

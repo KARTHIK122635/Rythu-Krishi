@@ -99,3 +99,7 @@ Every figure in the presentation is tied to a source or labelled as our estimate
 ## Hardware (field node)
 
 `hardware/` holds the first design of the solar-powered LoRaWAN field node and the village gateway: `BUILD_GUIDE.md`, `GATEWAY_GUIDE.md`, `bom.csv`, `gateway_bom.csv`, `wiring.svg`, ESP32 firmware (`firmware_lora/`, PlatformIO) and helper scripts (fake node, NPK calibration fit, LoRa airtime). A node sends a 21-byte message; the network server (ChirpStack or The Things Stack) forwards it to `POST /api/lorawan/uplink`, which decodes it and stores it in `data/readings.jsonl` (`GET /api/nodes/{node}/latest` reads it back). Set `KM_INGEST_TOKEN` to require a token. `POST /api/ingest` accepts JSON packets from the older 4G design (`hardware/firmware_4g/`). **Status: designed, not yet built or tested on real hardware, and the firmware has not been compiled.** The payload codec (C++ and Python), the server bridge (79 backend tests) and the airtime calculator are tested. The deck's kit price (about 9,100 rupees) leaves out the charge controller, enclosure, mounting, wiring and the gateway.
+
+## Pilot server (ChirpStack)
+
+`deploy/` holds a Docker Compose kit for a self-hosted ChirpStack LoRaWAN network server (IN865), the Kisan Mitra backend and Caddy for HTTPS, with a runbook (`deploy/README.md`), a backup script and hardening notes. **Status: written from ChirpStack's official example and documentation, not yet run** (Docker was not available where it was written); try it on a test server first.
