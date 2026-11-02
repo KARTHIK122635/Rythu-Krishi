@@ -16,6 +16,7 @@ from .crops import CROPS, STAGES
 from .engine import decide
 from .messages import build_advice
 from .imd import RAIN_CLASSES, SOURCE_NAME, forecast_from_imd
+from .ingest import router as ingest_router
 from .weather import LOCATIONS, accuweather_configured, fetch_forecast
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -189,6 +190,8 @@ def impact(acres: float = 1.0, seasons: float = 1.0):
     return {"estimate": True, "basis": "paddy, per acre per season, unvalidated",
             **{key: round(v * k, 2) for key, v in IMPACT_PER_ACRE.items()}}
 
+
+app.include_router(ingest_router)
 
 app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
 

@@ -1,0 +1,21 @@
+ref,part,qty,role,deck_estimate_inr,notes_check_before_buying
+U1,ESP32 development board (ESP32-WROOM-32),1,Controller. Wakes every 30 min.,600,"Dev boards waste battery in sleep (USB chip, regulator). Measure sleep current; use a low-quiescent board or module for the field."
+U2,4G Cat-1 modem module with antenna (SIMCom SIM7600 or A76xx family),1,Sends readings to the server,900,"The deck's 900 covers a LoRa/GSM module. Check the price and band support (Indian 4G bands) with the supplier. Avoid 2G-only modules."
+SIM1,Data SIM / IoT data plan,1,Mobile data,,Recurring cost not in the deck's kit price. Get a quote from an operator; check IoT or M2M plans.
+S1-S3,Capacitive soil moisture probe (analogue),3,Soil moisture at 15 cm,250,"Needs sealing at the board edge and per-probe calibration. Cheap modules vary a lot; test each one."
+S4,RS485 soil NPK sensor (3-in-1 or 7-in-1),1,"Nitrogen, phosphorus, potassium",5000,"Get the vendor datasheet: supply voltage, current, baud rate and register addresses. Reads mg/kg; needs calibration against lab results."
+S5,DHT22 air temperature and humidity sensor,1,Air temperature and humidity,350,Keep it in a ventilated shade. Needs a 10k pull-up on the data line.
+U3,3.3 V RS485 transceiver module (MAX3485 or SP3485 type),1,Connects the ESP32 to the NPK sensor,,"Use a 3.3 V part. A 5 V MAX485 module can damage the ESP32 pins."
+P1,Solar panel 6 V (about 3-6 W),1,Charging,2000,"The deck's 2000 covers panel plus battery. Size from the power budget in the build guide."
+B1,Battery: 1 x protected 18650 Li-ion or a LiFePO4 cell,1,Storage,,"Li-ion should not charge above about 45 C and a sealed box in the sun gets hotter. LiFePO4 is the safer choice outdoors; the charger must match the chemistry."
+U4,Solar charge controller for the chosen chemistry (for example CN3791 type MPPT board),1,Charges the battery from the panel,,Not in the deck's kit price.
+U5,Boost converter 5 V to 12 V (adjustable) if the NPK sensor needs it,1,Powers the NPK sensor,,"Check the sensor's minimum supply. Some run from 5 V. Use an enable pin so it can be switched off."
+Q1-Q3,Load switches or MOSFETs (logic level),3,"Switch power to sensors, NPK rail and modem",,Cuts standby current. Pins 23, 22 and 5 in config.h.
+R1-R2,Resistors 100k 1%,2,Battery voltage divider,,Gives battery volts x 0.5 at the ADC pin
+R3,Resistor 10k,1,DHT22 pull-up,,
+F1,Fuse 2 A (resettable or inline),1,Protects the battery wiring,,Not optional with lithium cells
+E1,IP65 or IP67 enclosure (about 150 x 100 x 70 mm),1,Houses electronics,,Not in the deck's kit price. Add a breather vent or gore plug against condensation.
+E2,Cable glands (PG7 or PG9),4,"Probe, NPK, solar and antenna cables",,Not in the deck's kit price
+E3,Mounting pole and clamp or a stake,1,Mounts panel and enclosure,,Not in the deck's kit price
+E4,Conformal coating or epoxy and heat-shrink,1,Seals probe edges and joints,,
+W1,Wire and connectors (screw terminals or sealed connectors),1,Wiring,,Soldered joints plus strain relief

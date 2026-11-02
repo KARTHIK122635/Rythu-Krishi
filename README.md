@@ -95,3 +95,7 @@ IMD is the official source, but its APIs (https://api.imd.gov.in) are not open: 
 ## Sources and validation
 
 Every figure in the presentation is tied to a source or labelled as our estimate. The register (what each source supports, what we checked, and its status) is `presentation/sources.json`; it is shown in the deck (key **S**) and written to `docs/SOURCES.md` when the presentation is built. Impact factors currently used: grid 0.675 kg CO2/kWh (CEA CO2 Baseline Database v22.0, FY 2025-26) and urea 4.16 kg CO2e/kg (our derivation from Fertilizers Europe / IFS Proceedings 805 and IPCC 2006 Vol. 4 Ch. 11; about 2.7 for continuously flooded paddy).
+
+## Hardware (field node)
+
+`hardware/` holds the first design of the solar-powered field node: `BUILD_GUIDE.md` (build order, power budget, calibration, field install), `bom.csv`, `wiring.svg`, ESP32 firmware (`firmware/`, PlatformIO) and two helper scripts. The node posts packets to `POST /api/ingest` (set `KM_INGEST_TOKEN` to require a token; readings go to `data/readings.jsonl`; `GET /api/nodes/{node}/latest` reads them back). `python hardware/tools/simulate_node.py` sends fake packets so the server can be tested without hardware. **Status: designed, not yet built or tested on real hardware.** The deck's kit price (about 9,100 rupees) leaves out the charge controller, enclosure, mounting, wiring and the SIM data plan.
