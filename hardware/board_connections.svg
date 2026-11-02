@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 1330" width="1780" height="1330">
+<rect width="1780" height="1330" fill="#ffffff"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Kisan Mitra field node KM-01 (LoRaWAN): board connections</text>
+<text x="30" y="70" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Each line is one wire, drawn straight from the ESP32 pin to the module pin. Pin numbers are ESP32 GPIO numbers from firmware_lora/include/config_lora.h.</text>
+<text x="30" y="92" font-size="15" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Module pin names vary by maker: match them to your datasheet before wiring.</text>
+<path d="M30 122H80" stroke="#1565c0" stroke-width="4"/>
+<text x="90" y="127" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">signal wire</text>
+<path d="M228 122H278" stroke="#c62828" stroke-width="4"/>
+<text x="288" y="127" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3.3 V or battery power</text>
+<path d="M514 122H564" stroke="#6a1b9a" stroke-width="4" stroke-dasharray="8 5"/>
+<text x="574" y="127" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">switched 3.3 V (sensors only)</text>
+<path d="M856 122H906" stroke="#222222" stroke-width="4"/>
+<text x="916" y="127" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ground</text>
+<rect x="640" y="150" width="380" height="920" rx="16" fill="#ede7f6" stroke="#5e35b1" stroke-width="4"/>
+<text x="830" y="184" font-size="24" font-weight="700" fill="#2a1a5e" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">ESP32 DevKit</text>
+<text x="830" y="1052" font-size="14" font-weight="400" fill="#555" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">3.3 V logic only: no 5 V on any pin</text>
+<text x="656" y="205" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO34</text>
+<text x="740" y="205" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">moisture 1</text>
+<text x="656" y="245" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO35</text>
+<text x="740" y="245" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">moisture 2</text>
+<text x="656" y="285" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO32</text>
+<text x="740" y="285" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">moisture 3</text>
+<text x="656" y="375" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO13</text>
+<text x="740" y="375" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DHT22 data</text>
+<text x="656" y="465" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO36</text>
+<text x="740" y="465" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">battery divider</text>
+<text x="656" y="555" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GPIO21</text>
+<text x="740" y="555" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">sensor power switch</text>
+<text x="656" y="655" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3V3</text>
+<text x="740" y="655" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3.3 V rail</text>
+<text x="656" y="705" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND</text>
+<text x="740" y="705" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ground</text>
+<text x="1004" y="205" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO18</text>
+<text x="920" y="205" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">SPI clock</text>
+<text x="1004" y="245" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO19</text>
+<text x="920" y="245" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">SPI MISO</text>
+<text x="1004" y="285" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO23</text>
+<text x="920" y="285" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">SPI MOSI</text>
+<text x="1004" y="325" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO5</text>
+<text x="920" y="325" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">SPI chip select</text>
+<text x="1004" y="365" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO4</text>
+<text x="920" y="365" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">radio DIO0</text>
+<text x="1004" y="405" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO33</text>
+<text x="920" y="405" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">radio DIO1</text>
+<text x="1004" y="445" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO14</text>
+<text x="920" y="445" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">radio reset</text>
+<text x="1004" y="625" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO26</text>
+<text x="920" y="625" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 TX</text>
+<text x="1004" y="665" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO25</text>
+<text x="920" y="665" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 RX</text>
+<text x="1004" y="705" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO27</text>
+<text x="920" y="705" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">RS485 direction</text>
+<text x="1004" y="865" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GPIO22</text>
+<text x="920" y="865" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">NPK power enable</text>
+<text x="1004" y="985" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">3V3</text>
+<text x="920" y="985" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">3.3 V rail</text>
+<text x="1004" y="1025" font-size="17" font-weight="700" fill="#2a1a5e" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GND</text>
+<text x="920" y="1025" font-size="13" font-weight="400" fill="#555" text-anchor="end" font-family="Helvetica, Arial, sans-serif">ground</text>
+<rect x="40" y="160" width="360" height="160" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="54" y="186" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3 x capacitive moisture probe</text>
+<text x="54" y="208" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">each probe: VCC to switched 3.3 V,</text>
+<text x="54" y="227" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND to ground</text>
+<text x="386" y="205" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">probe 1 AOUT</text>
+<path d="M400 200H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="200" r="5" fill="#1565c0"/>
+<circle cx="640" cy="200" r="5" fill="#1565c0"/>
+<text x="386" y="245" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">probe 2 AOUT</text>
+<path d="M400 240H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="240" r="5" fill="#1565c0"/>
+<circle cx="640" cy="240" r="5" fill="#1565c0"/>
+<text x="386" y="285" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">probe 3 AOUT</text>
+<path d="M400 280H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="280" r="5" fill="#1565c0"/>
+<circle cx="640" cy="280" r="5" fill="#1565c0"/>
+<rect x="40" y="330" width="360" height="80" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="54" y="356" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DHT22 air sensor</text>
+<text x="54" y="378" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VCC: switched 3.3 V, GND: ground</text>
+<text x="54" y="397" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">10k between DATA and VCC</text>
+<text x="386" y="375" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">DATA</text>
+<path d="M400 370H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="370" r="5" fill="#1565c0"/>
+<circle cx="640" cy="370" r="5" fill="#1565c0"/>
+<rect x="40" y="420" width="360" height="80" rx="12" fill="#eef3ff" stroke="#3a4ab8" stroke-width="2.5"/>
+<text x="54" y="446" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Battery voltage divider</text>
+<text x="54" y="468" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">battery + --100k--o--100k-- GND</text>
+<text x="386" y="465" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">middle point (o)</text>
+<path d="M400 460H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="460" r="5" fill="#1565c0"/>
+<circle cx="640" cy="460" r="5" fill="#1565c0"/>
+<rect x="40" y="510" width="360" height="90" rx="12" fill="#fff4d6" stroke="#b07a00" stroke-width="2.5"/>
+<text x="54" y="536" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Load switch Q1: sensor power</text>
+<text x="54" y="558" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">IN = 3V3, OUT = switched 3.3 V</text>
+<text x="54" y="577" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">(to probes and DHT22), GND</text>
+<text x="386" y="555" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">EN (enable)</text>
+<path d="M400 550H640" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="400" cy="550" r="5" fill="#1565c0"/>
+<circle cx="640" cy="550" r="5" fill="#1565c0"/>
+<text x="386" y="655" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">3.3 V rail (Q1 IN, radio, RS485)</text>
+<path d="M420 650H640" stroke="#c62828" stroke-width="3.5" fill="none"/>
+<circle cx="420" cy="650" r="5" fill="#c62828"/>
+<circle cx="640" cy="650" r="5" fill="#c62828"/>
+<text x="386" y="705" font-size="14" font-weight="400" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">ground rail</text>
+<path d="M420 700H640" stroke="#222222" stroke-width="3.5" fill="none"/>
+<circle cx="420" cy="700" r="5" fill="#222222"/>
+<circle cx="640" cy="700" r="5" fill="#222222"/>
+<rect x="1160" y="150" width="300" height="402" rx="12" fill="#eef3ff" stroke="#3a4ab8" stroke-width="2.5"/>
+<text x="1174" y="174" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">LoRa module SX1276 / RFM95</text>
+<text x="1180" y="205" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">SCK</text>
+<path d="M1020 200H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="200" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="200" r="5" fill="#1565c0"/>
+<text x="1180" y="245" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">MISO</text>
+<path d="M1020 240H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="240" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="240" r="5" fill="#1565c0"/>
+<text x="1180" y="285" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">MOSI</text>
+<path d="M1020 280H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="280" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="280" r="5" fill="#1565c0"/>
+<text x="1180" y="325" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">NSS (CS)</text>
+<path d="M1020 320H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="320" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="320" r="5" fill="#1565c0"/>
+<text x="1180" y="365" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DIO0</text>
+<path d="M1020 360H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="360" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="360" r="5" fill="#1565c0"/>
+<text x="1180" y="405" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DIO1</text>
+<path d="M1020 400H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="400" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="400" r="5" fill="#1565c0"/>
+<text x="1180" y="445" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">RESET</text>
+<path d="M1020 440H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="440" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="440" r="5" fill="#1565c0"/>
+<text x="1174" y="478" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3V3: 3.3 V rail    GND: ground rail</text>
+<text x="1174" y="502" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">ANT: 865 MHz antenna, fitted FIRST</text>
+<text x="1174" y="526" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">100 uF capacitor across 3V3 and GND</text>
+<rect x="1160" y="570" width="300" height="220" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="1174" y="594" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3.3 V RS485 transceiver</text>
+<text x="1180" y="625" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DI  (from GPIO26 TX)</text>
+<path d="M1020 620H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="620" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="620" r="5" fill="#1565c0"/>
+<text x="1180" y="665" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">RO  (to GPIO25 RX)</text>
+<path d="M1020 660H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="660" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="660" r="5" fill="#1565c0"/>
+<text x="1180" y="705" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">DE and RE joined (GPIO27)</text>
+<path d="M1020 700H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="700" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="700" r="5" fill="#1565c0"/>
+<text x="1174" y="740" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VCC: 3.3 V rail    GND: ground rail</text>
+<text x="1174" y="762" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">A and B leave on the right to the sensor</text>
+<text x="1446" y="625" font-size="15" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">A</text>
+<text x="1446" y="665" font-size="15" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">B</text>
+<rect x="1160" y="810" width="300" height="140" rx="12" fill="#fff4d6" stroke="#b07a00" stroke-width="2.5"/>
+<text x="1174" y="834" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Load switch Q2 + boost converter</text>
+<text x="1180" y="865" font-size="14" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">EN (from GPIO22)</text>
+<path d="M1020 860H1160" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1020" cy="860" r="5" fill="#1565c0"/>
+<circle cx="1160" cy="860" r="5" fill="#1565c0"/>
+<text x="1174" y="894" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">VIN: battery rail   GND: ground</text>
+<text x="1174" y="916" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">OUT: 5-12 V, set per sensor</text>
+<text x="1446" y="865" font-size="15" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">OUT</text>
+<text x="1446" y="905" font-size="15" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">GND</text>
+<rect x="1560" y="540" width="200" height="410" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="1574" y="568" font-size="17" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">NPK soil sensor</text>
+<text x="1574" y="588" font-size="13" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">RS485 / Modbus</text>
+<text x="1580" y="625" font-size="15" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">A+</text>
+<path d="M1460 620H1560" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1460" cy="620" r="5" fill="#1565c0"/>
+<circle cx="1560" cy="620" r="5" fill="#1565c0"/>
+<text x="1580" y="665" font-size="15" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">B-</text>
+<path d="M1460 660H1560" stroke="#1565c0" stroke-width="3.5" fill="none"/>
+<circle cx="1460" cy="660" r="5" fill="#1565c0"/>
+<circle cx="1560" cy="660" r="5" fill="#1565c0"/>
+<text x="1580" y="865" font-size="15" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">V+</text>
+<path d="M1460 860H1560" stroke="#c62828" stroke-width="3.5" fill="none"/>
+<circle cx="1460" cy="860" r="5" fill="#c62828"/>
+<circle cx="1560" cy="860" r="5" fill="#c62828"/>
+<text x="1580" y="905" font-size="15" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND</text>
+<path d="M1460 900H1560" stroke="#222222" stroke-width="3.5" fill="none"/>
+<circle cx="1460" cy="900" r="5" fill="#222222"/>
+<circle cx="1560" cy="900" r="5" fill="#222222"/>
+<text x="1574" y="932" font-size="12" font-weight="400" fill="#555" text-anchor="start" font-family="Helvetica, Arial, sans-serif">check its datasheet for voltage</text>
+<text x="30" y="1120" font-size="20" font-weight="700" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Check before you power it</text>
+<text x="30" y="1152" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">1. Fit the LoRa antenna before power. Transmitting without an antenna can damage the radio.</text>
+<text x="30" y="1180" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">2. Battery wiring: panel -&gt; charge controller -&gt; battery -&gt; 2 A fuse -&gt; battery rail. Check polarity twice; a battery connected backwards can destroy the board.</text>
+<text x="30" y="1208" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">3. ESP32 pins are 3.3 V only. Never connect a 5 V signal to a GPIO. The RS485 transceiver must be a 3.3 V part.</text>
+<text x="30" y="1236" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">4. The NPK sensor may need 5 V to 12 V and draws more than a probe: power it from Q2 and the boost converter, not from the ESP32 3V3 pin.</text>
+<text x="30" y="1264" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">5. Q1 and Q2 are generic: use logic-level MOSFETs or load-switch ICs and follow their datasheets for pin names and high-side or low-side wiring.</text>
+<text x="30" y="1292" font-size="15" font-weight="400" fill="#222" text-anchor="start" font-family="Helvetica, Arial, sans-serif">6. Cheap modules label pins differently (NSS may be CS, DO may be MISO). Match each wire to your module&#x27;s datasheet and test one module at a time.</text>
+</svg>
