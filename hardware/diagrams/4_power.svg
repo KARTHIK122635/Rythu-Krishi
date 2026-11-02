@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800">
+<rect width="1180" height="800" fill="#ffffff"/>
+<text x="590" y="44" font-size="30" font-weight="700" fill="#d0021b" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Power chain: solar panel, charger, battery and 3.3 V regulator to the ESP32</text>
+<text x="590" y="784" font-size="13" font-weight="400" fill="#777" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Pick a charger that matches your cell (Li-ion or LiFePO4) and an LDO with low quiescent current. Fuse on the battery + wire. Check polarity twice.</text>
+<rect x="60" y="70" width="560" height="176" rx="10" fill="#16181b" stroke="#000" stroke-width="3"/>
+<rect x="44" y="134" width="30" height="48" rx="4" fill="#b9bec3" stroke="#6b7075" stroke-width="2"/>
+<rect x="164" y="140" width="38" height="36" rx="3" fill="#2a2d31" stroke="#000" stroke-width="1.5"/>
+<rect x="220" y="134" width="34" height="24" rx="4" fill="#d0d3d6" stroke="#555" stroke-width="1.5"/>
+<text x="237" y="150" font-size="9" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">EN</text>
+<rect x="220" y="166" width="34" height="24" rx="4" fill="#d0d3d6" stroke="#555" stroke-width="1.5"/>
+<text x="237" y="182" font-size="9" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">BOOT</text>
+<rect x="292" y="132" width="232" height="52" rx="3" fill="#cfd3d6" stroke="#8a9096" stroke-width="2"/>
+<rect x="322" y="144" width="150" height="28" rx="3" fill="#2b2f33" stroke="#000" stroke-width="1.5"/>
+<text x="397" y="163" font-size="12" font-weight="700" fill="#ddd" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">ESP-WROOM-32</text>
+<polyline points="538,136 546,162 554,136 562,162 570,136 578,162" fill="none" stroke="#c9a227" stroke-width="3"/>
+<circle cx="96" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="96" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="100" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 100 100)">VIN</text>
+<circle cx="131" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="131" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="135" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 135 100)">GND</text>
+<circle cx="166" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="166" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="170" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 170 100)">D13</text>
+<circle cx="201" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="201" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="205" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 205 100)">D12</text>
+<circle cx="236" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="236" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="240" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 240 100)">D14</text>
+<circle cx="271" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="271" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="275" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 275 100)">D27</text>
+<circle cx="306" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="306" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="310" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 310 100)">D26</text>
+<circle cx="341" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="341" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="345" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 345 100)">D25</text>
+<circle cx="376" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="376" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="380" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 380 100)">D33</text>
+<circle cx="411" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="411" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="415" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 415 100)">D32</text>
+<circle cx="446" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="446" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="450" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 450 100)">D35</text>
+<circle cx="481" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="481" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="485" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 485 100)">D34</text>
+<circle cx="516" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="516" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="520" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 520 100)">VN</text>
+<circle cx="551" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="551" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="555" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 555 100)">VP</text>
+<circle cx="586" cy="84" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="586" cy="84" r="3.5" fill="#3a2f0b"/>
+<text x="590" y="100" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(90 590 100)">EN</text>
+<circle cx="96" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="96" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="100" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 100 216)">3V3</text>
+<circle cx="131" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="131" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="135" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 135 216)">GND</text>
+<circle cx="166" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="166" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="170" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 170 216)">D15</text>
+<circle cx="201" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="201" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="205" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 205 216)">D2</text>
+<circle cx="236" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="236" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="240" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 240 216)">D4</text>
+<circle cx="271" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="271" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="275" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 275 216)">RX2</text>
+<circle cx="306" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="306" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="310" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 310 216)">TX2</text>
+<circle cx="341" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="341" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="345" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 345 216)">D5</text>
+<circle cx="376" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="376" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="380" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 380 216)">D18</text>
+<circle cx="411" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="411" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="415" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 415 216)">D19</text>
+<circle cx="446" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="446" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="450" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 450 216)">D21</text>
+<circle cx="481" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="481" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="485" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 485 216)">RX0</text>
+<circle cx="516" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="516" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="520" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 520 216)">TX0</text>
+<circle cx="551" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="551" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="555" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 555 216)">D22</text>
+<circle cx="586" cy="232" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="586" cy="232" r="3.5" fill="#3a2f0b"/>
+<text x="590" y="216" font-size="11" font-weight="700" fill="#f0f0f0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 590 216)">D23</text>
+<rect x="60" y="348" width="256" height="120" rx="8" fill="#6a1b9a" stroke="#10202a" stroke-width="2.5"/>
+<text x="188" y="406" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">3.3 V LDO regulator</text>
+<text x="188" y="424" font-size="11" font-weight="400" fill="#e0eef5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">low quiescent current</text>
+<circle cx="96" cy="360" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="96" cy="360" r="3.5" fill="#3a2f0b"/>
+<text x="96" y="384" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">VOUT</text>
+<circle cx="131" cy="360" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="131" cy="360" r="3.5" fill="#3a2f0b"/>
+<text x="131" y="384" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">GND</text>
+<circle cx="166" cy="360" r="7" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="166" cy="360" r="3.5" fill="#3a2f0b"/>
+<text x="166" y="384" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">VIN</text>
+<circle cx="131" cy="468" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="131" cy="468" r="2.5" fill="#3a2f0b"/>
+<text x="141" y="460" font-size="10" font-weight="700" fill="#fff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND</text>
+<path d="M96 232 L96 360" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96 232 L96 360" fill="none" stroke="#d32f2f" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96" cy="232" r="5" fill="#d32f2f" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="96" cy="360" r="5" fill="#d32f2f" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M131 232 L131 360" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M131 232 L131 360" fill="none" stroke="#1a1a1a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="131" cy="232" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="131" cy="360" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<text x="86" y="268" font-size="12" font-weight="700" fill="#d32f2f" text-anchor="end" font-family="Helvetica, Arial, sans-serif">3V3 pin</text>
+<text x="143" y="268" font-size="12" font-weight="700" fill="#111" text-anchor="start" font-family="Helvetica, Arial, sans-serif">GND pin</text>
+<rect x="50" y="560" width="200" height="120" rx="6" fill="#1c3f8f" stroke="#0b1e4d" stroke-width="3"/>
+<line x1="100" y1="560" x2="100" y2="680" stroke="#7fa0e8" stroke-width="2"/>
+<line x1="150" y1="560" x2="150" y2="680" stroke="#7fa0e8" stroke-width="2"/>
+<line x1="200" y1="560" x2="200" y2="680" stroke="#7fa0e8" stroke-width="2"/>
+<line x1="50" y1="600" x2="250" y2="600" stroke="#7fa0e8" stroke-width="2"/>
+<line x1="50" y1="640" x2="250" y2="640" stroke="#7fa0e8" stroke-width="2"/>
+<text x="150" y="708" font-size="14" font-weight="700" fill="#222" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Solar panel 6 V</text>
+<circle cx="250" cy="595" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="250" cy="595" r="2.5" fill="#3a2f0b"/>
+<circle cx="250" cy="645" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="250" cy="645" r="2.5" fill="#3a2f0b"/>
+<text x="236" y="599" font-size="16" font-weight="700" fill="#fff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">+</text>
+<text x="236" y="649" font-size="16" font-weight="700" fill="#fff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">-</text>
+<rect x="330" y="540" width="220" height="160" rx="8" fill="#00796b" stroke="#10202a" stroke-width="2.5"/>
+<text x="440" y="566" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Solar charge controller</text>
+<text x="440" y="584" font-size="11" font-weight="400" fill="#e0eef5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">matches the battery type</text>
+<rect x="405" y="620" width="70" height="44" rx="3" fill="#2b2f33" stroke="#000" stroke-width="1.5"/>
+<circle cx="330" cy="600" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="330" cy="600" r="2.5" fill="#3a2f0b"/>
+<text x="342" y="604" font-size="11" font-weight="700" fill="#fff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">IN+</text>
+<circle cx="330" cy="650" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="330" cy="650" r="2.5" fill="#3a2f0b"/>
+<text x="342" y="654" font-size="11" font-weight="700" fill="#fff" text-anchor="start" font-family="Helvetica, Arial, sans-serif">IN-</text>
+<circle cx="550" cy="600" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="550" cy="600" r="2.5" fill="#3a2f0b"/>
+<text x="538" y="604" font-size="11" font-weight="700" fill="#fff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">BAT+</text>
+<circle cx="550" cy="650" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="550" cy="650" r="2.5" fill="#3a2f0b"/>
+<text x="538" y="654" font-size="11" font-weight="700" fill="#fff" text-anchor="end" font-family="Helvetica, Arial, sans-serif">BAT-</text>
+<path d="M250 595 L290 595 L290 600 L330 600" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 595 L290 595 L290 600 L330 600" fill="none" stroke="#d32f2f" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="595" r="5" fill="#d32f2f" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="330" cy="600" r="5" fill="#d32f2f" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M250 645 L270 645 L270 650 L330 650" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 645 L270 645 L270 650 L330 650" fill="none" stroke="#1a1a1a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="645" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="330" cy="650" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="640" y="580" width="90" height="40" rx="8" fill="#e0e0e0" stroke="#777" stroke-width="2"/>
+<text x="685" y="606" font-size="12" font-weight="700" fill="#333" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Fuse 2 A</text>
+<circle cx="640" cy="600" r="5" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="640" cy="600" r="1.5" fill="#3a2f0b"/>
+<circle cx="730" cy="600" r="5" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="730" cy="600" r="1.5" fill="#3a2f0b"/>
+<rect x="810" y="530" width="200" height="130" rx="18" fill="#2e4a8a" stroke="#0b1e4d" stroke-width="3"/>
+<rect x="1010" y="575" width="14" height="40" rx="3" fill="#9aa0a6" stroke="#555" stroke-width="2"/>
+<text x="910" y="584" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">Battery cell</text>
+<text x="910" y="606" font-size="11" font-weight="400" fill="#d8e2ff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">18650 Li-ion or LiFePO4</text>
+<text x="910" y="626" font-size="11" font-weight="400" fill="#d8e2ff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">with protection circuit</text>
+<circle cx="1024" cy="595" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="1024" cy="595" r="2.5" fill="#3a2f0b"/>
+<text x="1036" y="600" font-size="18" font-weight="700" fill="#c62828" text-anchor="start" font-family="Helvetica, Arial, sans-serif">+</text>
+<circle cx="810" cy="640" r="6" fill="#d9b13b" stroke="#6d5410" stroke-width="2"/><circle cx="810" cy="640" r="2.5" fill="#3a2f0b"/>
+<text x="798" y="646" font-size="18" font-weight="700" fill="#222" text-anchor="end" font-family="Helvetica, Arial, sans-serif">-</text>
+<path d="M550 600 L640 600" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550 600 L640 600" fill="none" stroke="#f57c00" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="550" cy="600" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="640" cy="600" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M730 600 L730 500 L1050 500 L1050 595 L1024 595" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M730 600 L730 500 L1050 500 L1050 595 L1024 595" fill="none" stroke="#f57c00" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730" cy="600" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="1024" cy="595" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M810 640 L790 640 L790 735 L30 735 L30 500 L131 500 L131 468" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M810 640 L790 640 L790 735 L30 735 L30 500 L131 500 L131 468" fill="none" stroke="#1a1a1a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="810" cy="640" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="131" cy="468" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M550 650 L560 650 L560 735" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M550 650 L560 650 L560 735" fill="none" stroke="#1a1a1a" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="550" cy="650" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="560" cy="735" r="5" fill="#1a1a1a" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M730 500 L730 300 L166 300 L166 360" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M730 500 L730 300 L166 300 L166 360" fill="none" stroke="#f57c00" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730" cy="500" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="166" cy="360" r="5" fill="#f57c00" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+<text x="740" y="120" font-size="14" font-weight="700" fill="#333" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Feed the ESP32 3V3 pin from this regulator.</text>
+<text x="740" y="144" font-size="13" font-weight="400" fill="#333" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Do not put the 3.7 V cell on VIN: the board&#x27;s</text>
+<text x="740" y="162" font-size="13" font-weight="400" fill="#333" text-anchor="start" font-family="Helvetica, Arial, sans-serif">regulator needs about 1 V of headroom.</text>
+<text x="740" y="196" font-size="13" font-weight="400" fill="#333" text-anchor="start" font-family="Helvetica, Arial, sans-serif">BAT (orange) also goes to the battery divider</text>
+<text x="740" y="214" font-size="13" font-weight="400" fill="#333" text-anchor="start" font-family="Helvetica, Arial, sans-serif">and to the Q2 boost converter input.</text>
+</svg>
