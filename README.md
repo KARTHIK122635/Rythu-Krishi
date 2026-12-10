@@ -1,105 +1,217 @@
-# Kisan Mitra - AI-Powered Soil & Water Intelligence for Small Farmers
+# Rythu Krishi (Kisan Mitra Prototype)
 
-Team **KriSNaY** (Kavya Chevuru, Nidiginti Yeswanth, Anandha Lakshmi, Naveen Babu Jasti, R. Sriroop Reddy) - Apollo University, Chittoor / Tirupati, Andhra Pradesh.
-SDGs 2, 6, 12, 13, 15 (plus 7, 1/10).
+**Rythu Krishi** is an AI-powered agricultural intelligence platform designed to help farmers make smarter farming decisions through soil health monitoring, intelligent irrigation recommendations, nutrient management, weather forecasting, and Telugu voice-assisted guidance. Features separate, user-friendly **Farmer** and **Admin / Technician** dashboards built atop Team KriSNaY's Kisan Mitra engine.
 
-An advisor that **reads** field and weather data, **decides** what to do about water and fertiliser, and **tells** the farmer one clear action in Telugu (voice, SMS or app), always with the reason and Done/Skip feedback.
+> **Current Prototype Status:** Sensor inputs and demo scenarios are simulated by default, crop and nutrient parameters are illustrative (awaiting ANGRAU / KVK agronomist validation), and decisions come from a deterministic rule-based Python engine (FAO-56 water balance + ICAR-style split-capped nutrient rules). No trained ML models, live SMS gateway, or Bhashini speech server are active yet.
 
-> **Status: working prototype.** Sensor and weather inputs in the demo are simulated. The engine is rule-based. No trained ML models, no real SMS/voice integration, and no field data yet.
+---
 
-## Run the demo
+## 1. Problem Statement
 
-Requires Python 3.9+.
+Small and marginal farmers (under 2 hectares) make up roughly 86–89% of agricultural holdings in India and face recurring water and nutrient stress:
 
+- Flood irrigation and calendar-based watering often waste scarce groundwater even when rain is imminent or soil moisture is adequate.
+- Blanket fertiliser application increases input cost and causes nutrient runoff when applied ahead of heavy rain.
+- Existing agricultural telemetry consoles are built for engineers—requiring farmers with limited literacy or English proficiency to interpret percentages, NPK numbers, and technical charts.
+
+---
+
+## 2. Project Objectives
+
+- Deliver **one clear, actionable recommendation** (water, fertiliser, or sensor check) in **spoken-style Telugu and English** with a plain-language reason.
+- Provide **two genuinely distinct interfaces**: a mobile-first, voice-assisted **Farmer Mode** and a data-rich **Admin / Technician Mode**.
+- Enforce **strict data provenance and agricultural safety**: label simulated data as `DEMO`, withhold unsupported precise doses when sensor readings are missing/stale/faulty, and never automate physical pump switching.
+- Keep the **Python decision engine as the single source of truth**, paired with a parity-tested JavaScript standalone port for offline/static previews.
+
+---
+
+## 3. Main Features
+
+- **Soil Health Monitoring:** Multi-probe volumetric soil moisture tracking with cross-probe anomaly detection (missing, out-of-range, stuck, and median-outlier checks).
+- **Intelligent Irrigation Recommendations:** Hourly FAO-56 bucket water balance using Hargreaves $ET_0$, crop coefficients ($K_c$), seepage loss, 80% rain efficiency, and 24-hour lookahead (with evening 18:00 scheduling where safe).
+- **Nutrient Management:** Soil Health Card–style N/P/K comparisons (kg/ha) against crop-stage target bands, calculating Urea / DAP / MOP doses per acre with split-application caps and 48-hour heavy-rain hold logic ($\ge 15\text{ mm}$).
+- **Weather Forecasting:** Live 72–96 hour forecasts via **Open-Meteo** (free, no key required) or optional **AccuWeather** API, manual **India Meteorological Department (IMD)** district category entry (conservative lower-bound rain for irrigation, upper-bound rain for fertiliser hold), plus simulated sliders for testing.
+- **Sensor Health Monitoring:** Automatic exclusion of faulty probes and suppression of advice (`no_data`) when no reliable probe remains or real node readings are stale.
+- **Telugu Farmer Assistance & Voice Interaction:** Telugu-first mobile cards, agricultural SVG illustrations, Web Speech API microphone input (`మాట్లాడండి`) and text-to-speech (`వినండి`) where supported by the browser, plus preset tap chips, typed question fallback, and honest capability/permission warnings.
+- **Farmer Dashboard & Onboarding:** Welcome role selection, 4-tab mobile navigation (`హోమ్`, `నా పొలం`, `సలహాలు`, `చరిత్ర`), 8-step visual field registration (plus technician-assisted registration), and basic-phone SMS formatting with UCS-2 / GSM-7 segment counts.
+- **Admin / Technician Dashboard:** KPI cards, 7 simulated demo scenarios, 72-hour soil moisture and weather SVG charts, NPK target-band bars, real `/api/ingest` & LoRaWAN node table, feedback monitoring, system capability matrix, operational logs, and passcode-protected configuration.
+
+---
+
+## 4. Dual Interfaces
+
+### Farmer Mode
+- **Target user:** Rural farmer in Andhra Pradesh using a budget Android phone on variable connectivity.
+- **Experience:** Opens in Telugu by default with large typography (`Noto Sans Telugu`), natural green (`#246B39`) on cream (`#F4F6F1`) contrast, clear status badge (`బాగుంది` / `జాగ్రత్త` / `అత్యవసరం`), large touch buttons (`వినండి`, `చేశాను`, `తర్వాత చేస్తాను`, `సహాయం కావాలి`), and zero NPK sliders or raw diagnostic graphs.
+- **Offline caching:** Caches active farmer profile, last successful advice, and live weather in `localStorage` with prominent cached timestamps and a `Retry` control on API failure.
+
+### Admin / Technician Mode
+- **Target user:** Agricultural technicians, researchers, and system operators.
+- **Experience:** Responsive sidebar layout with 4 sections:
+  1. **Overview & AI Engine:** System KPIs, 72-h FAO-56 forecast trajectory, NPK target bands, farmer output/SMS preview, and unvalidated brief impact estimates.
+  2. **Sensor Monitoring:** Interactive moisture/NPK sliders, probe fault simulation, missing/stale safety testing, live packet stream, and real `/api/nodes` packet inspection.
+  3. **Weather Monitoring:** Simulated, Live (Open-Meteo / AccuWeather), and IMD manual bulletin entry with 72-h temperature/rain chart.
+  4. **System & Admin Tools:** Farmer/field registry, technician-assisted onboarding, self-reported feedback table, active-vs-planned capability status, operational logs, and passcode-protected configuration (`X-KM-Admin-Passcode`).
+
+---
+
+## 5. System Architecture
+
+```text
+Browser (Welcome Gate -> Farmer Mode / Admin Mode)
+  frontend/index.html + ES modules in frontend/src/
+          │  JSON / HTTP (/api/*)
+          ▼
+FastAPI Application (backend/app/main.py)
+  ├── Engine (Source of Truth): engine.py, crops.py, messages.py, imd.py, weather.py
+  ├── Dual-Mode & Safety:       profiles.py, system.py, assistant.py
+  └── Hardware Intake:          ingest.py, lorawan.py
+          │
+          ▼
+Local File Storage (data/, gitignored runtime files)
+  farmers.json · feedback.jsonl · history.jsonl · readings.jsonl · admin_config.json
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full endpoint schemas, data-provenance rules, and frontend module layout, and [docs/SOURCES.md](docs/SOURCES.md) for cited agricultural and emission sources.
+
+---
+
+## 6. Technology Stack
+
+Detected directly in the repository:
+
+- **Backend:** Python 3.9+ (tested on Python 3.14), FastAPI (`>=0.110`), Pydantic, Uvicorn (`>=0.29`), Python standard library (`urllib`, `math`, `statistics`, `json`, `struct`).
+- **Frontend:** Vanilla HTML5, CSS3 (custom design tokens + `Noto Sans Telugu` / `IBM Plex Sans` / `Bricolage Grotesque`), native browser ES modules (`frontend/src/`), inline SVG charts & illustrations, Web Speech API (`SpeechRecognition` / `speechSynthesis`), `localStorage`.
+- **Standalone & Parity Tooling:** Python build scripts (`tools/build_standalone.py`, `tools/build_presentation.py`), JavaScript engine port (`frontend/km-local.js`), Node.js (`v24+`) parity verifier (`tools/parity_test.mjs`).
+- **Testing:** `pytest` + `httpx` / FastAPI `TestClient`.
+- **Deployment Configs (reference / unexecuted):** Docker (`deploy/Dockerfile`), Docker Compose (`deploy/docker-compose.yml`), Caddy (`deploy/Caddyfile`), ChirpStack v4, Mosquitto, PostgreSQL 14, Redis 7.
+- **Hardware Firmware (reference / uncompiled):** PlatformIO C++ for ESP32 (`hardware/firmware_lora/`, `hardware/firmware_4g/`).
+
+---
+
+## 7. Installation & Setup
+
+### Requirements
+- Python 3.9 or higher
+- Optional: Node.js (to run JS–Python parity verification)
+
+### Backend Setup
+
+**macOS / Linux:**
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r backend/requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip install -r backend\requirements.txt
+```
+
+### Frontend Setup
+No separate `npm install` or bundler step is required. FastAPI serves `frontend/index.html` at `/` and native ES modules from `/static/src/...`.
+
+---
+
+## 8. Environment Configuration
+
+Copy variables from [.env.example](.env.example) (or [deploy/.env.example](deploy/.env.example) for Docker deployment) into your environment—never commit `.env` or real keys:
+
+| Variable | Purpose | Required |
+|---|---|---|
+| `ACCUWEATHER_API_KEY` | Enables official AccuWeather API in `Live` weather mode (falls back to Open-Meteo if unset) | Optional |
+| `KM_INGEST_TOKEN` | Enforces `X-KM-Token` header auth on `/api/ingest`, `/api/nodes/{node}/latest`, and `/api/lorawan/uplink` | Optional |
+| `KM_ADMIN_PASSCODE` | Passcode for `X-KM-Admin-Passcode` on `/api/admin/config` and `DELETE /api/farmers/{id}` (defaults to demo passcode `krisnay-admin` if unset) | Optional |
+
+---
+
+## 9. How to Run the Application
+
+**macOS / Linux:**
+```bash
 cd backend
 ../.venv/bin/uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000 - the **Field Console**: field inputs (sliders, simulated probes) -> AI engine (72 h forecast, nutrient advisor, sensor health) -> what the farmer gets (Telugu/English phone view and SMS). The simulated clock advances 1 hour every 2 s; pick one of the 7 scenarios, drag any slider, switch English / తెలుగు, press Listen (browser speech), Done / Skip (logged to `data/feedback.jsonl`). Every slider change is sent to `POST /api/advice`, so the browser holds no decision logic.
-API docs: http://localhost:8000/docs
-
-**AccuWeather (optional).** accuweather.com web pages cannot be scraped (their terms forbid it), so the console uses their official API. Get a key at https://developer.accuweather.com, then start the server with it:
-
-```bash
-export ACCUWEATHER_API_KEY="your-key"
-cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
+**Windows (PowerShell):**
+```powershell
+cd backend
+..\.venv\Scripts\uvicorn app.main:app --port 8000
 ```
 
-In Live mode every water and fertiliser message cites the forecast it used (source, location, sync time, rain in 24/48 h, high temperature), in English and Telugu, and the AI engine panels show the same inputs with a link to the source. Choose *Provider: AccuWeather* in the Weather Forecast card. The AccuWeather code path follows the published API docs and is unit-tested against sample payloads, but has **not been run against a live key**. The free tier gives 12 hourly + 5 daily forecasts, so hours after +12 h are estimated from daily rain totals (the console says so). Without a key, or if AccuWeather fails, it falls back to Open-Meteo and shows a warning. Check current API terms and quotas on their site.
+Open `http://localhost:8000` (interactive API docs at `http://localhost:8000/docs`).
 
-**Single-file version (no server needed):** `dist/kisan-mitra-console.html` is the whole console plus an in-browser JavaScript port of the engine. Double-click it, or send it to anyone; only the optional Live forecast needs internet (AccuWeather needs the Python server and a key, so the file falls back to Open-Meteo). Rebuild it after any change to the engine or UI:
-
-```bash
-.venv/bin/python tools/build_standalone.py
-```
-
-The JS port (`frontend/km-local.js`) must match the Python engine, which stays the source of truth. Check with the parity test (randomised requests through both engines, outputs compared exactly):
+**Standalone Single-File Build (No Python Server):**
+Open `dist/kisan-mitra-console.html` directly in a browser (runs the parity-tested JS engine port in `frontend/km-local.js`; only optional live Open-Meteo weather requires internet). Rebuild standalone and presentation bundles after UI/engine updates:
 
 ```bash
-.venv/bin/python tools/gen_parity_cases.py /tmp/cases.json && node tools/parity_test.mjs /tmp/cases.json
+python tools/build_standalone.py && python tools/build_presentation.py
 ```
 
-Tests:
+---
 
+## 10. API Integration Overview
+
+- **Core Decision & Scenarios:** `GET /api/health`, `GET /api/crops`, `GET /api/scenarios`, `GET /api/scenarios/{scenario_id}`, `POST /api/advice`, `GET /api/impact`
+- **Farmer Mode & Provenance:** `GET/POST /api/farmers`, `PUT/DELETE /api/farmers/{farmer_id}`, `POST /api/farmer/advice`, `POST /api/farmer/ask`, `GET/POST /api/feedback`, `GET /api/history`
+- **Weather:** `GET /api/weather/live`, `GET /api/weather/locations`, `GET /api/imd/rain-classes`, `POST /api/weather/imd`
+- **Hardware & Admin Operations:** `POST /api/ingest`, `GET /api/nodes`, `GET /api/nodes/{node}/latest`, `POST /api/lorawan/uplink`, `GET /api/system/status`, `GET /api/admin/logs`, `POST /api/admin/verify`, `GET/POST /api/admin/config`
+
+---
+
+## 11. Hardware Integration Overview
+
+`hardware/` contains a reference design for a solar-powered ESP32 field node (`KM-01`) and village gateway:
+- `hardware/firmware_lora/`: Compact 21-byte binary LoRaWAN payload (IN865), decoded in `backend/app/lorawan.py` from ChirpStack v4 or The Things Stack webhooks (`/api/lorawan/uplink`).
+- `hardware/firmware_4g/`: Alternative JSON-over-HTTP node design posting to `/api/ingest`.
+- `hardware/BUILD_GUIDE.md` & `hardware/GATEWAY_GUIDE.md`: Wiring diagrams (`diagrams/`, `print/`), BOM CSVs, and calibration helpers (`hardware/tools/`).
+
+> **Hardware Status:** Designed as a reference architecture; **not yet built, compiled, or field-tested on physical hardware.** The 21-byte payload decoder and ingestion APIs are tested via unit tests.
+
+---
+
+## 12. Testing Instructions
+
+**Backend unit & API tests:**
 ```bash
-cd backend && ../.venv/bin/python -m pytest -q
+cd backend
+pytest -q
 ```
 
-## What is implemented
+**JS–Python engine parity verification:**
+```bash
+python tools/gen_parity_cases.py cases.json
+node tools/parity_test.mjs cases.json
+```
 
-| Component | Where | How it works |
+---
+
+## 13. Current Implementation Status
+
+| Category | Status | Details |
 |---|---|---|
-| Irrigation forecaster | `backend/app/engine.py` | FAO-56 bucket model, hourly. Hargreaves ET0 x crop coefficient + seepage loss, 80% rain efficiency. Irrigate only if moisture crosses the refill point within 24 h **and** < 8 mm rain is due in 24 h. Outputs litres, pump minutes, evening start. |
-| Nutrient advisor | `engine.py` | Compares N/P/K (kg/ha, Soil Health Card style) with the crop-stage band. Urea / DAP / MOP dose, capped per application. Holds fertiliser if >= 15 mm rain due within 48 h. |
-| Sensor health monitor | `engine.py` | Range, stuck-reading and cross-probe outlier checks. Faulty probe excluded; farmer gets a "check sensor" alert. If no probe is trustworthy, no advice is issued. |
-| Telugu / English messages | `backend/app/messages.py` | Action + reason, SMS text with segment count (Telugu = 70 chars/SMS). |
-| Weather forecast | `backend/app/weather.py` | Live 96 h hourly forecast + daily summary for Tirupati / Chittoor / Madanapalle. **Open-Meteo** by default (free, no key); **AccuWeather** official API when `ACCUWEATHER_API_KEY` is set. Console has a Simulated / Live switch, a temperature + rain graph, and re-syncs every 15 min. |
-| Field Console UI | `frontend/index.html` | Three-column console: inputs, AI engine, farmer phone/SMS; impact tracker and simulated LoRa data feed. |
+| FAO-56 irrigation & nutrient rules | **Working** | Deterministic Python implementation (`engine.py`) + exact JS port (`km-local.js`) |
+| Cross-probe sensor health monitor | **Working** | Detects missing, out-of-range, stuck, and median-outlier probes |
+| Dual-mode Farmer & Admin UI | **Working** | Bilingual Telugu/English responsive UI backed by FastAPI + `localStorage` fallback cache |
+| Weather integrations | **Working / Partial** | Open-Meteo live sync & IMD manual entry verified; AccuWeather tested on fixtures (no live key run) |
+| Node intake & LoRaWAN decoder | **Working (API)** | `/api/ingest` and `/api/lorawan/uplink` unit-tested; no live field hardware connected |
+| Browser speech (STT / TTS) | **Browser-dependent** | Uses Web Speech API with explicit fallback chips/text input and honest unsupported/permission warnings |
+| Sensor readings & crop bands | **Simulated / Illustrative** | Scenario simulator (`KM-01`) and illustrative `crops.py` / `IMPACT_PER_ACRE` values awaiting pilot validation |
+| ML models, Bhashini, SMS, TimescaleDB | **Planned (Not Built)** | LSTM, XGBoost, Isolation Forest, Bhashini speech server, DLT SMS gateway, and DB storage are roadmap items |
 
-Scenarios: Normal, Dry spell, Rain coming, Low N, Low N + heavy rain, Faulty sensor, Critical dry.
+---
 
-API: `GET /api/crops`, `GET /api/scenarios` and `/api/scenarios/{id}` (fixtures used by the tests), `POST /api/advice`, `GET /api/weather/live` and `/api/weather/locations`, `POST /api/feedback`, `GET /api/impact`.
+## 14. Future Enhancements
 
-## India Meteorological Department (IMD) data
+1. Field pilot across 10–20 farms in Tirupati / Chittoor to calibrate crop parameters and collect real sensor and yield data.
+2. Native-speaker review of all Telugu advisories with local KVK / RBK agronomists.
+3. Integration of Bhashini server-side Telugu ASR/TTS and DLT-registered SMS alerts.
+4. PostgreSQL + TimescaleDB telemetry storage and trained ML models (LSTM moisture forecasting, XGBoost nutrient advisor) once pilot data exists.
 
-IMD is the official source, but its APIs (https://api.imd.gov.in) are not open: IMD's own API note says organisations must follow IMD's terms and contact its nodal officer, and access uses JWT credentials and IP whitelisting. Without credentials the endpoints return 401, so **no automatic IMD feed is wired in**, and the web pages are not scraped. What the console does today:
+---
 
-- **IMD tab** in the Weather Forecast card: type in the district forecast from https://mausam.imd.gov.in (Forecast -> District-wise) or the KVK / District Agromet Unit advisory (issued Tuesdays and Fridays): max/min temperature and IMD's rain category for up to 4 days. The whole engine then runs on it and cites "official IMD forecast ... bulletin of <date>".
-- **IMD rainfall categories** (very light 0.1-2.4 mm, light 2.5-15.5, moderate 15.6-64.4, heavy 64.5-115.5, very heavy 115.6-204.4, extremely heavy above that, per 24 h) label the rain in the engine panel. Verify the thresholds on the IMD site.
-- Because IMD gives a category, not mm, irrigation uses the category's **lower** bound (never skip watering on rain that may not come) and the fertiliser-wash-off hold uses the **upper** bound (never fertilise ahead of possibly heavy rain). Rain is spread evenly over each day.
-- API: `POST /api/weather/imd`, `GET /api/imd/rain-classes`.
+## 15. Contributors
 
-**To automate it:** email IMD's nodal officer for API access (contact in the IMD API note: https://mausam.imd.gov.in/Forecast/marquee_data/API_doc.pdf), then add an IMD provider in `backend/app/weather.py` using the field names in https://api.imd.gov.in/public/api_reference.html. The rest of the console needs no change.
-
-## Honest limitations
-
-- **Crop and nutrient parameters are illustrative** (`backend/app/crops.py`): Kc, refill points, root depth, nutrient bands and split caps are placeholders that must be validated against FAO-56, ANGRAU / ICAR guidance and the Soil Health Card before any field use.
-- **Telugu text has not been reviewed by a native speaker.** Review `messages.py` before the pilot.
-- Crops: paddy, groundnut, tomato, maize (all parameters illustrative).
-- **Paddy** is modelled with a soil-moisture refill point (alternate wetting and drying style), a simplification of flooded-field practice.
-- **Impact figures** (water ~14.6 lakh L, urea ~25 kg, ~300 kWh, ~0.3 t CO2e per acre per season) come from the project brief and are **unvalidated estimates**.
-- Sensor ingestion from ESP32/LoRa nodes, SMS gateway (DLT), Bhashini voice, database, authentication and the LSTM / XGBoost models are **planned, not built**.
-- The name "Kisan e-Mitra" is an existing government chatbot - check trademark/name clash before launch.
-- Verify scheme and regulatory details (PMKSY, PM-KUSUM, Soil Health Card, DPDP Act 2023) on official sites.
-
-## Roadmap
-
-1. Pilot of 10-20 farms near Tirupati (one season, control plots) to collect real data.
-2. Sensor ingestion API and TimescaleDB storage; LSTM moisture forecaster trained on pilot data.
-3. SMS (DLT-registered) and Bhashini Telugu voice; React PWA.
-4. 1,000 farms in Chittoor via FPOs and Rythu Seva / Rythu Bharosa Kendras, then Andhra Pradesh.
-
-## Sources and validation
-
-Every figure in the presentation is tied to a source or labelled as our estimate. The register (what each source supports, what we checked, and its status) is `presentation/sources.json`; it is shown in the deck (key **S**) and written to `docs/SOURCES.md` when the presentation is built. Impact factors currently used: grid 0.675 kg CO2/kWh (CEA CO2 Baseline Database v22.0, FY 2025-26) and urea 4.16 kg CO2e/kg (our derivation from Fertilizers Europe / IFS Proceedings 805 and IPCC 2006 Vol. 4 Ch. 11; about 2.7 for continuously flooded paddy).
-
-## Hardware (field node)
-
-`hardware/` holds the first design of the solar-powered LoRaWAN field node and the village gateway: `BUILD_GUIDE.md`, `GATEWAY_GUIDE.md`, `bom.csv`, `gateway_bom.csv`, wiring pictures (`diagrams/*.png` in a Fritzing-like style, `breadboard_wiring.png`, `esp32_pinout.png`, `board_connections.png`, `wiring.svg`), ESP32 firmware (`firmware_lora/`, PlatformIO) and helper scripts (fake node, NPK calibration fit, LoRa airtime). A node sends a 21-byte message; the network server (ChirpStack or The Things Stack) forwards it to `POST /api/lorawan/uplink`, which decodes it and stores it in `data/readings.jsonl` (`GET /api/nodes/{node}/latest` reads it back). Set `KM_INGEST_TOKEN` to require a token. `POST /api/ingest` accepts JSON packets from the older 4G design (`hardware/firmware_4g/`). **Status: designed, not yet built or tested on real hardware, and the firmware has not been compiled.** The payload codec (C++ and Python), the server bridge (79 backend tests) and the airtime calculator are tested. The deck's kit price (about 9,100 rupees) leaves out the charge controller, enclosure, mounting, wiring and the gateway.
-
-## Pilot server (ChirpStack)
-
-`deploy/` holds a Docker Compose kit for a self-hosted ChirpStack LoRaWAN network server (IN865), the Kisan Mitra backend and Caddy for HTTPS, with a runbook (`deploy/README.md`), a backup script and hardening notes. **Status: written from ChirpStack's official example and documentation, not yet run** (Docker was not available where it was written); try it on a test server first.
+- **Team KriSNaY** (The Apollo University, Chittoor / Tirupati, Andhra Pradesh): Kavya Chevuru, Nidiginti Yeswanth, Anandha Lakshmi, Naveen Babu Jasti, R. Sriroop Reddy
+- **Rythu Krishi Redesign & Repository Maintainer:** [KARTHIK122635](https://github.com/KARTHIK122635)

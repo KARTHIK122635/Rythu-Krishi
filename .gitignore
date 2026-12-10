@@ -1,13 +1,69 @@
+# Python
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
 .pytest_cache/
-.DS_Store
-data/feedback.jsonl
-.claude/
-data/readings.jsonl
+.mypy_cache/
+.ruff_cache/
 
-hardware/firmware/.pio/
-hardware/firmware_lora/include/secrets.h
+# Frontend dependencies
+node_modules/
+.next/
+.nuxt/
+coverage/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+token.json
+credentials.json
+service-account*.json
 deploy/.env
+hardware/firmware_lora/include/secrets.h
+
+# Generated files & caches
+*.log
+*.tmp
+.cache/
+**/.pio/
+hardware/firmware/.pio/
 deploy/backups/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime & private farmer/sensor data
+data/feedback.jsonl
+data/readings.jsonl
+data/farmers.json
+data/history.jsonl
+data/admin_config.json
+data/raw/
+data/processed/
+data/external/
+
+# Generated model files
+*.pt
+*.pth
+*.h5
+*.onnx
+*.safetensors
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local IDE & agent settings
+.idea/
+.vscode/
+.claude/

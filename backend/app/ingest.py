@@ -56,7 +56,7 @@ def store_packet(packet: NodePacket, extra: Optional[dict] = None) -> None:
             raise HTTPException(422, "moisture readings must be between 0 and 100 percent, or null for a failed probe")
     READINGS_FILE.parent.mkdir(exist_ok=True)
     row = {"received_at": datetime.now().isoformat(timespec="seconds"), **packet.model_dump(), **(extra or {})}
-    with READINGS_FILE.open("a") as f:
+    with READINGS_FILE.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row) + "\n")
 
 
@@ -75,7 +75,7 @@ def latest(node: str, limit: int = 10, x_km_token: Optional[str] = Header(defaul
     if not READINGS_FILE.exists():
         return {"node": node, "readings": []}
     rows = []
-    with READINGS_FILE.open() as f:
+    with READINGS_FILE.open("r", encoding="utf-8") as f:
         for line in f:
             try:
                 r = json.loads(line)

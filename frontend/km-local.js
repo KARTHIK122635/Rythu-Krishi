@@ -38,7 +38,15 @@ function pyRound(x, nd = 0) {              // Python round(): correctly rounded,
 const pyFixed = (x, nd) => pyRound(x, nd).toFixed(nd);                   // f"{x:.{nd}f}"
 const pf = x => (Number.isInteger(x) ? x.toFixed(1) : String(x));         // str(float)
 const median = xs => { const a = [...xs].sort((p, q) => p - q), n = a.length; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; };
-const sum = xs => xs.reduce((a, b) => a + b, 0);
+const sum = xs => {
+  let s = 0, c = 0;
+  for (const x of xs) {
+    const t = s + x;
+    c += Math.abs(s) >= Math.abs(x) ? (s - t) + x : (x - t) + s;
+    s = t;
+  }
+  return s + c;
+};
 const pad2 = n => String(n).padStart(2, "0");
 const parseLocal = iso => { const m = iso.match(/^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)(?::(\d+))?/); return new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)); };
 const isoLocal = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
@@ -357,16 +365,125 @@ function runAdvice(req) {
   const decision = decide(f, req.probes, req.npk || null, weather);
   return json({decision, advice: buildAdvice(decision), field: f});
 }
+function loadStore(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function saveStore(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+function computeStageLocal(crop, sowingDate) {
+  const season = (CROPS[crop] && CROPS[crop].season_days) || 120;
+  let day = Math.min(40, season);
+  if (sowingDate) {
+    const d = new Date(sowingDate.slice(0, 10) + "T00:00:00");
+    if (!Number.isNaN(d.getTime())) day = Math.max(1, Math.min(season, Math.floor((Date.now() - d.getTime()) / 864e5)));
+  }
+  const f = day / season;
+  return { day_of_season: day, stage: f < 0.17 ? "initial" : f < 0.45 ? "development" : f < 0.75 ? "mid" : "late" };
+}
+function defaultFarmersLocal() {
+  const sd = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10);
+  return [{
+    id: "demo-ramaiah", name: "Ramaiah", name_te: "రామయ్య", village: "Chandragiri", village_te: "చంద్రగిరి",
+    location: "tirupati", language: "te", field_name: "Main Paddy Plot (Demo)", field_name_te: "వరి పొలం (నమూనా)",
+    crop: "paddy", area_acres: 0.5, sowing_date: sd, irrigation_method: "flood", pump_lpm: 540,
+    node_id: "KM-01", sensor_mode: "simulated", is_demo: true, assisted_by_technician: false, ...computeStageLocal("paddy", sd),
+  }];
+}
+function farmerAdviceLocal(req) {
+  const f = { latitude: 13.63, irrigation_efficiency: 0.75, ...req.field }, w = req.weather;
+  const srcObj = w.source || null;
+  const wxKind = srcObj ? (String(srcObj.name || "").includes("IMD") ? "imd" : "live") : "simulated";
+  const wxProv = srcObj ? (srcObj.name || "Live") : "Simulated";
+  const nowIso = isoLocal(new Date());
+  const weather = { source: srcObj, start: parseLocal(w.start), tmax: w.tmax, tmin: w.tmin, rain_mm_hourly: w.rain_mm_hourly, rain_upper_mm_hourly: w.rain_upper_mm_hourly || null };
+  let sSrc = req.sensor_source || "simulated";
+  if (sSrc === "real") sSrc = "missing"; // standalone HTML has no server packet store unless localStorage nodes exist
+  if (sSrc === "missing" || sSrc === "stale") {
+    const wref = weatherReference(weather, f.latitude);
+    const isStale = sSrc === "stale";
+    return json({
+      decision: { primary: "no_data", irrigation: { action: "no_data", trajectory: [], trajectory_with_irrigation: null }, nutrients: { action: "no_data", doses: [], rain_next_48h_mm: wref.rain_48h_mm }, sensor_health: { status: "insufficient", healthy_ids: [], faulty: [], moisture_now: null }, weather_ref: wref },
+      advice: { code: "no_data", en: { title: isStale ? "Sensor data is outdated" : "No field sensor connected", text: isStale ? "Latest reading is outdated; exact quantities withheld." : "No live sensor data available; quantities withheld.", why: "Reliable soil readings are required." }, te: { title: isStale ? "సెన్సార్ సమాచారం పాతది" : "సెన్సార్ సమాచారం లేదు", text: isStale ? "చివరి సెన్సార్ రీడింగ్ పాతది అయినందున ఖచ్చితమైన మోతాదు ఆపాము." : "ఈ పొలానికి లైవ్ సెన్సార్ లేదు, కాబట్టి మోతాదులు ఆపాము.", why: "తాజా నేల సెన్సార్ రీడింగ్ అవసరం." }, messages: [], sms: { en: { text: "", chars: 0, segments: 1 }, te: { text: "", chars: 0, segments: 1 } }, buttons: BUTTONS },
+      field: f,
+      provenance: { sensor_source: sSrc, sensor_updated_at: isStale ? nowIso : null, sensor_stale: isStale, weather_source: wxKind, weather_provider: wxProv, is_demo: wxKind === "simulated", agronomic_validation_required: true, automated_pump_control: false },
+      farmer_summary: { status_level: "unavailable", moisture_level: "unknown", moisture_now: null, weather_condition: wref.rain_24h_mm >= 8 ? "rain" : (wref.rain_24h_mm > 0 ? "cloudy" : "sunny") },
+    });
+  }
+  const decision = decide(f, req.probes || [], req.npk || null, weather);
+  const advice = buildAdvice(decision);
+  const mNow = decision.sensor_health.moisture_now, c = CROPS[f.crop];
+  const mLvl = mNow == null ? "unknown" : (mNow <= c.refill_point ? "low" : (mNow >= c.field_capacity - 1.5 ? "high" : "normal"));
+  const stLvl = decision.primary === "irrigate_now" || decision.primary === "no_data" ? "urgent" : (decision.primary === "wait" ? "good" : "attention");
+  const prov = { sensor_source: sSrc, sensor_updated_at: nowIso, sensor_stale: false, weather_source: wxKind, weather_provider: wxProv, is_demo: sSrc === "simulated" || wxKind === "simulated", agronomic_validation_required: true, automated_pump_control: false };
+  if (req.record_history) {
+    const h = loadStore("km-history", []);
+    h.push({ ts: nowIso, farmer_id: req.farmer_id || "demo-ramaiah", crop: f.crop, stage: f.stage, code: advice.code, title_en: advice.en.title, title_te: advice.te.title, text_en: advice.en.text, text_te: advice.te.text, is_demo: prov.is_demo, sensor_source: sSrc, weather_source: wxKind });
+    saveStore("km-history", h.slice(-200));
+  }
+  return json({ decision, advice, field: f, provenance: prov, farmer_summary: { status_level: stLvl, moisture_level: mLvl, moisture_now: mNow, weather_condition: decision.weather_ref.rain_24h_mm >= 8 ? "rain" : (decision.weather_ref.rain_24h_mm > 0 ? "cloudy" : "sunny") } });
+}
+function farmerAskLocal(body) {
+  const q = String(body.question || "").toLowerCase(), d = body.decision || {}, adv = body.advice || {}, prov = body.provenance || {};
+  const intent = /వర్ష|వాతావరణ|ఎండ|rain|weather|forecast/.test(q) ? "rain" : /ఎరువ|యూరియా|డిఏపి|పొటాష్|fert|urea|dap|mop|npk/.test(q) ? "fertilizer" : /నీరు|నీళ్ళు|పంపు|water|irrigat|pump|moisture/.test(q) ? "irrigation" : /సహాయ|help|officer|kvk/.test(q) ? "help" : "status";
+  const note = prov.is_demo ? { te: "గమనిక: ఇది నమూనా (DEMO) డేటా ఆధారంగా ఇచ్చిన సలహా.", en: "Note: Based on simulated DEMO data." } : { te: "గమనిక: స్థానిక నిపుణుల సలహా తీసుకోండి.", en: "Note: Validate with an agronomist." };
+  if (intent === "help") return json({ intent, tone: "info", answer_te: "దయచేసి మీ సమీప RBK / KVK వ్యవసాయ అధికారిని సంప్రదించండి.", answer_en: "Please contact your local KVK / RBK agricultural officer.", provenance_note: note });
+  const wref = d.weather_ref || {};
+  if (intent === "rain") return json({ intent, tone: (wref.rain_24h_mm || 0) >= 8 ? "info" : "good", answer_te: `వచ్చే 24 గంటల్లో సుమారు ${wref.rain_24h_mm ?? 0} మి.మీ. వర్షం అంచనా ఉంది (గరిష్ఠ ఉష్ణోగ్రత ${wref.tmax_today ?? "--"}°C).`, answer_en: `About ${wref.rain_24h_mm ?? 0} mm rain expected in 24h (high ~${wref.tmax_today ?? "--"}°C).`, provenance_note: note });
+  if (prov.sensor_source === "missing" || prov.sensor_source === "stale" || (d.sensor_health && d.sensor_health.status === "insufficient")) {
+    return json({ intent, tone: "warn", answer_te: "సెన్సార్ రీడింగ్‌లు లేకపోవడం వల్ల ఖచ్చితమైన మోతాదు చెప్పలేము.", answer_en: "Sensor readings are unavailable; exact quantities withheld.", provenance_note: note });
+  }
+  const msgs = Object.fromEntries((adv.messages || []).map(m => [m.domain, m]));
+  if (intent === "irrigation" && msgs.water) return json({ intent, tone: "warn", answer_te: `${msgs.water.te.text} ${msgs.water.te.why}`, answer_en: `${msgs.water.en.text} ${msgs.water.en.why}`, provenance_note: note });
+  if (intent === "fertilizer" && msgs.nutrient) return json({ intent, tone: "warn", answer_te: `${msgs.nutrient.te.text} ${msgs.nutrient.te.why}`, answer_en: `${msgs.nutrient.en.text} ${msgs.nutrient.en.why}`, provenance_note: note });
+  return json({ intent: "status", tone: "good", answer_te: `${(adv.te && adv.te.text) || ""} ${(adv.te && adv.te.why) || ""}`.trim(), answer_en: `${(adv.en && adv.en.text) || ""} ${(adv.en && adv.en.why) || ""}`.trim(), provenance_note: note });
+}
 async function route(url, init) {
   const u = new URL(url, "http://local"), path = u.pathname, method = ((init && init.method) || "GET").toUpperCase();
   const body = init && init.body ? JSON.parse(init.body) : null;
   try {
+    if (path === "/api/health") return json({ ok: true, version: "standalone-local" });
     if (path === "/api/crops") return json(CROPS);
     if (path === "/api/imd/rain-classes") return json({classes: RAIN_CLASSES, source: "India Meteorological Department"});
     if (path === "/api/advice" && method === "POST") return runAdvice(body);
+    if (path === "/api/farmer/advice" && method === "POST") return farmerAdviceLocal(body);
+    if (path === "/api/farmer/ask" && method === "POST") return farmerAskLocal(body);
+    if (path === "/api/farmers" && method === "GET") return json({ farmers: loadStore("km-farmers", defaultFarmersLocal()).map(r => ({ ...r, ...computeStageLocal(r.crop, r.sowing_date) })) });
+    if (path === "/api/farmers" && method === "POST") {
+      const rows = loadStore("km-farmers", defaultFarmersLocal());
+      const rec = { id: "farmer-" + Date.now(), name: body.name, name_te: body.name_te || body.name, village: body.village, village_te: body.village_te || body.village, location: body.location || "tirupati", language: body.language || "te", field_name: body.field_name, field_name_te: body.field_name_te || body.field_name, crop: body.crop || "paddy", area_acres: +body.area_acres || 1, sowing_date: body.sowing_date || isoLocal(new Date()).slice(0, 10), irrigation_method: body.irrigation_method || "flood", pump_lpm: +body.pump_lpm || 540, node_id: body.node_id || null, sensor_mode: body.node_id ? (body.sensor_mode || "real") : "none", is_demo: false, assisted_by_technician: !!body.assisted_by_technician, ...computeStageLocal(body.crop || "paddy", body.sowing_date) };
+      rows.push(rec); saveStore("km-farmers", rows); return json({ saved: true, farmer: rec });
+    }
+    if (path.startsWith("/api/farmers/") && method === "DELETE") {
+      const id = decodeURIComponent(path.split("/").pop());
+      const rows = loadStore("km-farmers", defaultFarmersLocal()).filter(x => x.id !== id);
+      saveStore("km-farmers", rows); return json({ deleted: true, id });
+    }
     if (path === "/api/feedback" && method === "POST") {
-      try { const k = "km-feedback", a = JSON.parse(localStorage.getItem(k) || "[]"); a.push({ts: isoLocal(new Date()), ...body}); localStorage.setItem(k, JSON.stringify(a.slice(-500))); } catch (e) { /* storage unavailable */ }
+      const a = loadStore("km-feedback", []); a.push({ts: isoLocal(new Date()), ...body, self_reported: true, verified_outcome: false}); saveStore("km-feedback", a.slice(-500));
       return json({saved: true});
+    }
+    if (path === "/api/feedback" && method === "GET") {
+      const items = loadStore("km-feedback", []).slice().reverse();
+      const counts = { total: items.length, done: 0, skip: 0, later: 0, help: 0 };
+      items.forEach(x => { if (x.response in counts) counts[x.response]++; });
+      return json({ items, counts });
+    }
+    if (path === "/api/history") {
+      const fid = u.searchParams.get("farmer_id");
+      let recs = loadStore("km-history", []).slice().reverse(), fbs = loadStore("km-feedback", []).slice().reverse();
+      if (fid) { recs = recs.filter(r => r.farmer_id === fid); fbs = fbs.filter(x => !x.farmer_id || x.farmer_id === fid); }
+      return json({ recommendations: recs, feedback: fbs });
+    }
+    if (path === "/api/nodes") return json({ nodes: [], stale_threshold_minutes: 120 });
+    if (path === "/api/admin/logs") return json({ logs: [] });
+    if (path === "/api/admin/config") return json({ config: loadStore("km-config", { default_location: "tirupati", stale_threshold_minutes: 120, allow_demo_in_farmer_mode: true, require_expert_banner: true }) });
+    if (path === "/api/admin/verify" && method === "POST") {
+      if ((body && body.passcode) !== "krisnay-admin") return err(403, "Invalid administrator passcode");
+      return json({ authorised: true });
+    }
+    if (path === "/api/system/status") {
+      return json({ ok: true, timestamp: isoLocal(new Date()), python_version: "standalone-browser", capabilities: { fao56_irrigation_engine: "active_rule_based_js_port", nutrient_advisor: "active_rule_based_illustrative_bands", sensor_health_monitor: "active_rule_based", lstm_moisture_model: "planned_not_built", xgboost_nutrient_model: "planned_not_built", bhashini_voice_api: "planned_not_built", sms_gateway: "planned_not_built" } });
     }
     if (path === "/api/weather/imd" && method === "POST") {
       const loc = body.location || "tirupati";

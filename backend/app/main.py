@@ -12,12 +12,15 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import scenarios
+from .assistant import router as assistant_router
 from .crops import CROPS, STAGES
 from .engine import decide
 from .messages import build_advice
 from .imd import RAIN_CLASSES, SOURCE_NAME, forecast_from_imd
 from .ingest import router as ingest_router
 from .lorawan import router as lorawan_router
+from .profiles import router as profiles_router
+from .system import log_event, router as system_router
 from .weather import LOCATIONS, accuweather_configured, fetch_forecast
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,7 +77,13 @@ class AdviceRequest(BaseModel):
 class Feedback(BaseModel):
     scenario_id: Optional[str] = None
     advice_code: str
-    response: str = Field(pattern="^(done|skip)$")
+    response: str = Field(pattern="^(done|skip|later|help)$")
+    farmer_id: Optional[str] = None
+    field_name: Optional[str] = None
+    domain: Optional[str] = None
+    action_title: Optional[str] = None
+    note: Optional[str] = None
+    is_demo: Optional[bool] = None
 
 
 def _run(field: dict, probes: list, npk: Optional[dict], weather: dict) -> dict:
@@ -132,6 +141,7 @@ def live_weather(location: str = "tirupati", provider: str = "auto"):
     try:
         return fetch_forecast(location, provider)
     except Exception as e:  # network down at the demo venue is likely; fail clearly
+        log_event("error", "weather", f"Live forecast failed ({location}/{provider}): {e}")
         raise HTTPException(503, f"weather service unreachable: {e}")
 
 
@@ -173,11 +183,17 @@ def weather_locations():
 
 @app.post("/api/feedback")
 def feedback(fb: Feedback):
-    """Done/Skip responses. Stored locally as JSON lines; used later for model retraining."""
+    """Done/Skip/Later/Help self-reported responses. Stored locally as JSON lines."""
     FEEDBACK_FILE.parent.mkdir(exist_ok=True)
-    row = {"ts": datetime.now().isoformat(timespec="seconds"), **fb.model_dump()}
-    with FEEDBACK_FILE.open("a") as f:
-        f.write(json.dumps(row) + "\n")
+    row = {
+        "ts": datetime.now().isoformat(timespec="seconds"),
+        **fb.model_dump(),
+        "self_reported": True,
+        "verified_outcome": False,
+    }
+    with FEEDBACK_FILE.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    log_event("info", "feedback", f"Logged {fb.response} for {fb.advice_code}")
     return {"saved": True}
 
 
@@ -194,6 +210,9 @@ def impact(acres: float = 1.0, seasons: float = 1.0):
 
 app.include_router(ingest_router)
 app.include_router(lorawan_router)
+app.include_router(profiles_router)
+app.include_router(assistant_router)
+app.include_router(system_router)
 
 app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
 

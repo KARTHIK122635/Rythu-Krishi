@@ -33,7 +33,10 @@ ACTIONABLE = {"irrigate_now", "irrigate_evening", "wait_rain", "fert_apply", "fe
 
 
 def _clock(iso: str) -> str:
-    return datetime.fromisoformat(iso).strftime("%-I:%M %p")
+    dt = datetime.fromisoformat(iso)
+    h = dt.hour % 12 or 12
+    ampm = "AM" if dt.hour < 12 else "PM"
+    return f"{h}:{dt.minute:02d} {ampm}"
 
 
 def _sms_stats(lang: str, body: str) -> dict:
@@ -173,7 +176,7 @@ def _reference(domain: str, ref: dict) -> Optional[Dict[str, str]]:
     src = ref.get("source")
     if not ref.get("live") or not src or domain not in ("water", "nutrient"):
         return None
-    when = datetime.fromisoformat(src["fetched_at"]).strftime("%-I:%M %p") if src.get("fetched_at") else ""
+    when = _clock(src["fetched_at"]) if src.get("fetched_at") else ""
     label = src["name"] if "forecast" in src["name"].lower() else f'{src["name"]} forecast'
     tag_en = f'{label}, {src["location"]}' + (f", synced {when}" if when else "")
     tag_te = f'{src["location"]} వాతావరణ అంచనా ({src["name"]})' + (f", {when}" if when else "")

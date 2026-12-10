@@ -26,7 +26,7 @@ def js_string(s: str) -> str:
 
 
 def sources_markdown() -> str:
-    d = json.loads((ROOT / "presentation" / "sources.json").read_text())
+    d = json.loads((ROOT / "presentation" / "sources.json").read_text(encoding="utf-8"))
     st = d["statuses"]
     out = [f"# Sources and validation\n\nChecked {d['checked']}. Generated from `presentation/sources.json` by `tools/build_presentation.py`; the same list is shown in the presentation (key **S**).\n", "## How each source was checked\n"]
     out += [f"{i}. {m}" for i, m in enumerate(d["method"], 1)]
@@ -44,26 +44,26 @@ def build() -> Path:
     console = (ROOT / "dist" / "kisan-mitra-console.html")
     if not console.exists():
         build_standalone.build()
-    slides = (P / "slides.html").read_text()
+    slides = (P / "slides.html").read_text(encoding="utf-8")
     slides = slides.replace("__IMG_COVER__", data_uri(P / "assets" / "cover.jpg"))
     slides = slides.replace("__IMG_SDG__", data_uri(P / "assets" / "sdg.jpg"))
-    html = (P / "deck.html").read_text()
+    html = (P / "deck.html").read_text(encoding="utf-8")
     parts = {
-        "/*__CSS__*/": (P / "deck.css").read_text(),
+        "/*__CSS__*/": (P / "deck.css").read_text(encoding="utf-8"),
         "<!--__SLIDES__-->": slides,
         "/*__KMLOCAL__*/": build_standalone.km_local_js(),
-        "/*__DECKJS__*/": (P / "deck.js").read_text(),
-        '/*__CONSOLE__*/ ""': js_string(console.read_text()),
-        '/*__SOURCES__*/ {}': json.dumps(json.loads((P / "sources.json").read_text()), ensure_ascii=False).replace("</", "<\\/"),
+        "/*__DECKJS__*/": (P / "deck.js").read_text(encoding="utf-8"),
+        '/*__CONSOLE__*/ ""': js_string(console.read_text(encoding="utf-8")),
+        '/*__SOURCES__*/ {}': json.dumps(json.loads((P / "sources.json").read_text(encoding="utf-8")), ensure_ascii=False).replace("</", "<\\/"),
     }
     for k, v in parts.items():
         assert k in html, k
         html = html.replace(k, v, 1)
     assert not re.search(r"__[A-Z_]+__", html.replace("__CONSOLE__", "").replace("__SOURCES__", "")), "unreplaced placeholder"
     out = ROOT / "dist" / "kisan-mitra-presentation.html"
-    out.write_text(html)
+    out.write_text(html, encoding="utf-8")
     (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "SOURCES.md").write_text(sources_markdown())
+    (ROOT / "docs" / "SOURCES.md").write_text(sources_markdown(), encoding="utf-8")
     return out
 
 
